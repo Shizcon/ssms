@@ -1,6 +1,6 @@
 # Shizcon School Management System
 
-Live demo: https://chattertoon9-ai.github.io/shizcon-school-management-system/
+Live demo: https://shizcon.github.io/ssms/
 
 A school management system for Shizcon School — Glass Tilt theme.
 
