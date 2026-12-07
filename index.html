@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       :root {
@@ -118,6 +120,16 @@
         padding: 5px 13px; font-size: 12.5px; font-weight: 800;
       }
       .demo-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+      .cloud-chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 13px; font-size: 12.5px; font-weight: 800;
+        box-shadow: var(--shadow); white-space: nowrap;
+      }
+      .cloud-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+      .cloud-chip.synced i { background: var(--green); }
+      .cloud-chip.offline i { background: var(--red); }
       .admin-chip { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 6px; box-shadow: var(--shadow); }
       .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex: none; }
       .admin-chip b { font-size: 13.5px; display: block; line-height: 1.15; }
@@ -332,6 +344,18 @@
       .ocr-note { background: #fdf0d5; color: #8a6410; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 13.5px; line-height: 1.55; margin: 10px 0 0; }
       .ocr-note[hidden] { display: none !important; }
 
+      /* ---------- Account approvals (Head / Owner) ---------- */
+      .approval-list { display: flex; flex-direction: column; gap: 10px; }
+      .approval-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+      .approval-item .who { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 11px; }
+      .approval-item .who b { display: block; line-height: 1.25; }
+      .approval-item .who span { font-size: 12.5px; color: var(--ink-3); font-weight: 700; display: block; }
+      .approval-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .approval-empty { margin: 0; color: var(--ink-3); font-weight: 700; font-size: 14px; }
+      .approval-decided { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+      .approval-decided .decided-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+      .approval-decided .decided-row b { color: var(--ink); }
+
       /* ---------- Teachers ---------- */
       .teacher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .teacher { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
@@ -537,7 +561,7 @@
       }
 
       /* ---------- Frosted glass surfaces ---------- */
-      .card, .stat, .table-card, .form-card, .teacher, .class-card, .admin-chip, .print-bar {
+      .card, .stat, .table-card, .form-card, .teacher, .class-card, .admin-chip, .cloud-chip, .print-bar {
         background: var(--surface);
         border: 1px solid rgba(255, 255, 255, .22);
         backdrop-filter: blur(14px) saturate(1.3);
@@ -926,7 +950,7 @@
           <div class="login-error" id="signupError" role="alert"></div>
           <div class="signup-success" id="signupSuccess" role="status"></div>
           <button class="btn" type="submit" id="signupSubmit">Create Account</button>
-          <p class="login-note" style="margin-top:2px;">A sign-up account is saved in this browser, so you can log in again with the same account on your next visit.</p>
+          <p class="login-note" style="margin-top:2px;">Har naya account pehle Head (Owner) ki approval ke liye jata hai — approve hone ke baad hi login hoga. Account is device par aur cloud par save hota hai, taake doosre device par bhi wahi approval status mile.</p>
         </form>
         <p class="login-note">Demo preview — these are sample demo logins for trying the app. Anything you save here is stored in this browser on this device, so it is still here when you reopen the page.</p>
       </div>
@@ -978,6 +1002,7 @@
             <div class="date-line" id="todayLine">Tuesday, 24 November 2026</div>
           </div>
           <span class="demo-chip"><i></i>Demo Preview</span>
+          <span class="cloud-chip" id="cloudChip" role="status"><i></i><span id="cloudChipText">Cloud: Connecting…</span></span>
           <div class="admin-chip"><span class="avatar" id="userAvatar" aria-hidden="true">AR</span><span><b id="userName">Admin — Shizcon</b><span id="userRole">Principal Office</span></span></div>
           <button class="btn ghost small logout-btn" id="logoutBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button>
         </div>
@@ -1002,6 +1027,21 @@
             <div class="stat"><div class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div><b>14</b><span>Teachers &amp; Staff</span><small>11 class teachers, 3 support</small></div></div>
             <div class="stat"><div class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b id="statAttendance">—</b><span>Present Today</span><small id="statAttendanceSub">Mark attendance to update</small></div></div>
             <div class="stat"><div class="ic ic-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><b id="statFees">—</b><span>Fees Collected · Nov</span><small id="statFeesSub">See Fees section</small></div></div>
+          </div>
+
+          <div class="card" id="accountApprovalsCard" style="margin-bottom:20px;">
+            <div class="card-head">
+              <div>
+                <h3>Account Approvals</h3>
+                <div class="sub">Head (Owner) approval — naye sign-up accounts yahan aate hain. Approve karne par account active ho jata hai aur user login kar sakta hai; reject karne par login band rehta hai.</div>
+              </div>
+              <span class="pill pending" id="approvalCount">No pending</span>
+            </div>
+            <div class="approval-list" id="approvalList"></div>
+            <div class="approval-decided" id="approvalDecided"></div>
+            <div class="form-actions">
+              <button class="btn ghost small" type="button" id="approvalRefreshBtn">Refresh from Cloud</button>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -2037,6 +2077,13 @@
         // Role limits: the Owner and Management can add students; only the Owner posts notices
         $("admissionCard").style.display = (roleKey === "owner" || roleKey === "management") ? "" : "none";
         $("noticeFormCard").style.display = roleKey === "owner" ? "" : "none";
+        // Account Approvals panel — only the Head (Owner) sees and decides sign-ups
+        var apprCard = $("accountApprovalsCard");
+        if (apprCard) apprCard.style.display = roleKey === "owner" ? "" : "none";
+        if (roleKey === "owner") {
+          try { renderApprovals(); } catch (e) { /* approvals render again after cloud sync */ }
+          try { cloudRefreshAccounts(function () { try { renderApprovals(); } catch (e) {} }); } catch (e) { /* offline — local list is shown */ }
+        }
         // Parents see only their child's register, read-only
         var parentView = roleKey === "parents";
         $("attAllPresent").style.display = parentView ? "none" : "";
@@ -2074,25 +2121,94 @@
         e.preventDefault();
         var email = $("loginEmail").value.trim().toLowerCase();
         var pass = $("loginPassword").value;
+        /* Demo accounts (teacher@, student@, parent@, owner@, management@)
+           are always Active — the approval flow never applies to them. */
         var found = null;
         Object.keys(ROLES).forEach(function (k) { if (ROLES[k].email === email) found = k; });
-        if (!found) {
-          var acct = signupAccounts[email];
-          if (acct) {
-            if (pass !== acct.password) { showLoginError("Wrong password for this account. Use the password you chose when you signed up."); return; }
-            doLogin(acct.role, profileFor(acct));
-            return;
-          }
-          showLoginError("This email is not registered. Use a demo email shown above, tap Try Demo, or create an account with Sign Up.");
+        if (found) {
+          if (pass !== DEMO_PASSWORD) { showLoginError("Wrong password. The demo password is " + DEMO_PASSWORD + " — or tap Try Demo to sign in without typing."); return; }
+          doLogin(found);
           return;
         }
-        if (pass !== DEMO_PASSWORD) { showLoginError("Wrong password. The demo password is " + DEMO_PASSWORD + " — or tap Try Demo to sign in without typing."); return; }
-        doLogin(found);
+        /* Sign-up accounts: refresh the approval status from the cloud first
+           (an approval given on another device counts here too), then check
+           password and status against the freshest record we have. */
+        var btn = $("loginSubmit");
+        btn.disabled = true;
+        cloudRefreshAccounts(function () {
+          btn.disabled = false;
+          var acct = signupAccounts[email];
+          if (!acct) {
+            showLoginError("This email is not registered. Use a demo email shown above, tap Try Demo, or create an account with Sign Up.");
+            return;
+          }
+          if (acct.password != null && pass !== acct.password) { showLoginError("Wrong password for this account. Use the password you chose when you signed up."); return; }
+          var st = accountStatus(acct);
+          if (st === "pending") { showLoginError("Approval pending — Head se approval ka wait karein. Aapka account abhi active nahi hai, approve hote hi login ho jayega."); return; }
+          if (st === "rejected") { showLoginError("Aapka account reject ho gaya hai. Mazeed maloomat ke liye Head / school office se rabta karein."); return; }
+          if (acct.password == null) { showLoginError("Ye account Head ne approve kar diya hai, lekin is ka password sirf usi device par hai jis par sign up kiya gaya tha — wahan se login karein."); return; }
+          doLogin(acct.role, profileFor(acct));
+        });
       });
       $("tryDemoBtn").addEventListener("click", function () { doLogin(selectedRole); });
 
-      /* ---------- Sign up (accounts are kept in this browser's local storage) ---------- */
-      var signupAccounts = {}; // email -> { name, email, password, role }
+      /* ---------- Sign up — with Head (Owner) approval ----------
+         A new sign-up is NEVER active straight away: it is saved with
+         status "pending" and does NOT log the user in. The account only
+         becomes usable when the Head (Owner, owner@shizcon.edu) approves
+         it in the Account Approvals panel on the Owner dashboard.
+         Accounts live in localStorage (via the ssms snapshot) and are also
+         synced to the Firestore "accounts" collection, so the same
+         pending / active / rejected status appears on every device.
+         Accounts created before this approval flow have no status field
+         and are treated as Active, so nobody already using the app is
+         locked out. The five demo accounts are separate (ROLES) and are
+         always Active. */
+      var signupAccounts = {}; // email -> { name, email, password, role, status, createdAt, decidedAt }
+      function accountStatus(acct) {
+        if (!acct) return "";
+        var s = String(acct.status || "active").toLowerCase();
+        return (s === "pending" || s === "rejected") ? s : "active";
+      }
+      function fmtSignupDate(iso) {
+        if (!iso) return "—";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · " +
+          d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
+      }
+      /* Pull the latest accounts (and their approval status) from the
+         Firestore "accounts" collection and merge them into the local
+         store, so an approval or a sign-up made on another device shows
+         up here too. Always calls done() — offline it just keeps the
+         local records. */
+      function cloudRefreshAccounts(done) {
+        var finished = false;
+        function finish() { if (finished) return; finished = true; if (done) done(); }
+        try {
+          if (typeof cloudDb === "undefined" || !cloudDb || !cloudOnline) { finish(); return; }
+          var timer = setTimeout(finish, 3500);
+          cloudDb.collection("accounts").get().then(function (snap) {
+            clearTimeout(timer);
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              if (d.note === "placeholder - delete me") return;
+              var email = String(d.email || doc.id || "").trim().toLowerCase();
+              if (!email) return;
+              var merged = {}, k;
+              var local = signupAccounts[email] || {};
+              for (k in local) if (Object.prototype.hasOwnProperty.call(local, k)) merged[k] = local[k];
+              /* Cloud fields win for status, but a cloud document must
+                 never supply a password — credentials stay on-device. */
+              for (k in d) if (Object.prototype.hasOwnProperty.call(d, k) && k.charAt(0) !== "_" && k !== "password") merged[k] = d[k];
+              merged.email = email;
+              signupAccounts[email] = merged;
+            });
+            try { ssmsSave(); } catch (e) { /* local cache is best-effort */ }
+            finish();
+          }).catch(function () { clearTimeout(timer); finish(); });
+        } catch (e) { finish(); }
+      }
       function initialsOf(name) {
         var parts = name.trim().split(/\s+/);
         var ini = (parts[0] || "").charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "");
@@ -2115,6 +2231,70 @@
       $("authTabLogin").addEventListener("click", function () { setAuthMode(false); });
       $("authTabSignup").addEventListener("click", function () { setAuthMode(true); });
       function showSignupError(msg) { var e = $("signupError"); e.textContent = msg; e.classList.add("show"); }
+      /* ---------- Account Approvals — the Head (Owner) panel ---------- */
+      function renderApprovals() {
+        var listEl = $("approvalList");
+        if (!listEl) return;
+        var all = Object.keys(signupAccounts).map(function (k) { return signupAccounts[k]; });
+        var pending = all.filter(function (a) { return accountStatus(a) === "pending"; });
+        pending.sort(function (a, b) { return String(a.createdAt || "").localeCompare(String(b.createdAt || "")); });
+        var countEl = $("approvalCount");
+        if (countEl) {
+          countEl.textContent = pending.length ? pending.length + " pending" : "No pending";
+          countEl.className = "pill " + (pending.length ? "pending" : "paid");
+        }
+        if (!pending.length) {
+          listEl.innerHTML = '<p class="approval-empty">Abhi koi account approval ke wait mein nahi hai. Naye sign-up accounts yahan khud aa jayenge.</p>';
+        } else {
+          listEl.innerHTML = pending.map(function (a) {
+            var roleLabel = ROLES[a.role] ? ROLES[a.role].label : a.role;
+            return '<div class="approval-item">' +
+              '<span class="who"><span class="avatar" style="background:' + (ROLES[a.role] ? ROLES[a.role].color : "#0e6e64") + '">' + esc(initialsOf(a.name || "?")) + '</span>' +
+              '<span><b>' + esc(a.name) + '</b><span>' + esc(a.email) + ' · ' + esc(roleLabel) + '</span><span>Sign up: ' + esc(fmtSignupDate(a.createdAt)) + '</span></span></span>' +
+              '<span class="pill pending">Pending Approval</span>' +
+              '<span class="approval-actions">' +
+              '<button type="button" class="btn small" data-approve="' + esc(a.email) + '">Approve</button>' +
+              '<button type="button" class="btn ghost small" data-reject="' + esc(a.email) + '">Reject</button>' +
+              '</span></div>';
+          }).join("");
+        }
+        var decidedEl = $("approvalDecided");
+        if (decidedEl) {
+          var decided = all.filter(function (a) { return accountStatus(a) !== "pending"; });
+          decided.sort(function (a, b) { return String(b.decidedAt || b.createdAt || "").localeCompare(String(a.decidedAt || a.createdAt || "")); });
+          decidedEl.innerHTML = decided.length ? decided.slice(0, 8).map(function (a) {
+            var st = accountStatus(a);
+            var roleLabel = ROLES[a.role] ? ROLES[a.role].label : a.role;
+            return '<div class="decided-row"><b>' + esc(a.name) + '</b><span>' + esc(a.email) + ' · ' + esc(roleLabel) + '</span>' +
+              '<span class="pill ' + (st === "active" ? "paid" : "overdue") + '">' + (st === "active" ? "Active" : "Rejected") + '</span></div>';
+          }).join("") : "";
+          decidedEl.style.display = decided.length ? "" : "none";
+        }
+      }
+      function decideAccount(email, newStatus) {
+        var acct = signupAccounts[email];
+        if (!acct) { toast("Account not found — list refresh kar lein."); return; }
+        acct.status = newStatus;
+        acct.decidedAt = new Date().toISOString();
+        acct.decidedBy = "owner@shizcon.edu";
+        ssmsSave(); // localStorage + schedules the Firestore "accounts" push
+        try { cloudSchedulePush(); } catch (e) { /* offline — local save holds, syncs later */ }
+        renderApprovals();
+        toast(newStatus === "active"
+          ? "Approved ✓ — " + acct.name + " ab login kar sakte hain."
+          : "Rejected — " + acct.name + " ka account reject ho gaya hai.");
+      }
+      var approvalListEl = $("approvalList");
+      if (approvalListEl) approvalListEl.addEventListener("click", function (e) {
+        var ap = e.target.closest("[data-approve]");
+        var rj = e.target.closest("[data-reject]");
+        if (ap) decideAccount(ap.getAttribute("data-approve"), "active");
+        else if (rj) decideAccount(rj.getAttribute("data-reject"), "rejected");
+      });
+      var approvalRefreshBtn = $("approvalRefreshBtn");
+      if (approvalRefreshBtn) approvalRefreshBtn.addEventListener("click", function () {
+        cloudRefreshAccounts(function () { renderApprovals(); toast("Approvals list refresh ho gayi ✓"); });
+      });
       $("signupForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = $("suName").value.trim();
@@ -2125,23 +2305,30 @@
         $("signupSuccess").classList.remove("show");
         if (name.length < 2) { showSignupError("Please enter your full name."); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showSignupError("Please enter a valid email address, e.g. name@example.com."); return; }
-        var taken = !!signupAccounts[email] || Object.keys(ROLES).some(function (k) { return ROLES[k].email === email; });
-        if (taken) { showSignupError("This email is already in use. Please login instead, or use a different email."); return; }
+        var existing = signupAccounts[email];
+        var isDemo = Object.keys(ROLES).some(function (k) { return ROLES[k].email === email; });
+        if (isDemo) { showSignupError("This email is already in use. Please login instead, or use a different email."); return; }
+        if (existing) {
+          var exStatus = accountStatus(existing);
+          if (exStatus === "pending") { showSignupError("Is email ka account pehle se Head ki approval ke wait mein hai — approve hote hi login kar sakein ge."); return; }
+          if (exStatus === "rejected") { showSignupError("Is email ka account reject ho chuka hai. Head / school office se rabta karein."); return; }
+          showSignupError("This email is already in use. Please login instead, or use a different email."); return;
+        }
         if (pass.length < 6) { showSignupError("Password must be at least 6 characters."); return; }
         if (pass !== pass2) { showSignupError("Passwords do not match. Type the same password in both boxes."); return; }
-        var acct = { name: name, email: email, password: pass, role: role };
+        /* New accounts start as Pending — no auto-login. Only the Head
+           (Owner) can activate them from the Account Approvals panel. */
+        var acct = { name: name, email: email, password: pass, role: role, status: "pending", createdAt: new Date().toISOString() };
         signupAccounts[email] = acct;
-        ssmsSave();
+        ssmsSave(); // localStorage + schedules the Firestore "accounts" push
+        try { cloudSchedulePush(); } catch (e) { /* offline — local save holds, syncs later */ }
         var s = $("signupSuccess");
-        s.textContent = "Account created — welcome, " + name + "! Opening your " + ROLES[role].label + " workspace…";
+        s.textContent = "Account ban gaya hai, " + name + ". Aapka account Head ki approval ka wait kar raha hai — approve hote hi login kar sakein ge.";
         s.classList.add("show");
         $("signupError").classList.remove("show");
-        $("signupSubmit").disabled = true;
-        setTimeout(function () {
-          $("signupSubmit").disabled = false;
-          setAuthMode(false);
-          doLogin(role, profileFor(acct));
-        }, 1200);
+        $("suPassword").value = "";
+        $("suPassword2").value = "";
+        toast("Sign up ho gaya — account Head ki approval ke wait mein hai.");
       });
       $("logoutBtn").addEventListener("click", function () {
         currentRole = null;
@@ -4043,6 +4230,7 @@
           if (snap === ssmsLastSaved) return;
           window.localStorage.setItem(SSMS_STORE_KEY, snap);
           ssmsLastSaved = snap;
+          cloudSchedulePush();
         } catch (e) { /* storage full or blocked — the page keeps working for this visit */ }
       }
       function ssmsLoad() {
@@ -4067,6 +4255,261 @@
         if (d.accounts && typeof d.accounts === "object") signupAccounts = d.accounts;
         try { ssmsLastSaved = ssmsSnapshot(); } catch (e) { ssmsLastSaved = ""; }
       }
+
+      /* ================= Cloud sync — Firebase Firestore (Google) =================
+         The school's records also live in Google's Firestore database
+         (project ssms-121a0, asia-south1) so the same saved data appears on
+         every device, not just in one browser. localStorage above stays as
+         the offline fallback: if Firebase cannot be reached the app works
+         exactly as before on this device, and the next successful save
+         syncs everything up. Sign-in is unchanged — the demo logins do not
+         use Firebase Auth. Every record is written under a deterministic
+         document id (roll number, GR number, teacher email…), so uploading
+         the local data on first load never creates duplicates on reload. */
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBXv7VHLpzujOHJ4loZKcysCdazw1ZxCLk",
+        authDomain: "ssms-121a0.firebaseapp.com",
+        projectId: "ssms-121a0",
+        storageBucket: "ssms-121a0.firebasestorage.app",
+        messagingSenderId: "883822873727",
+        appId: "1:883822873727:web:e3916f54b28ecee3c9c34a"
+      };
+      var CLOUD_COLLECTIONS = ["students", "grBook", "teachers", "attendance", "results", "admissions", "notices", "accounts"];
+      var cloudDb = null;
+      var cloudOnline = false;
+      var cloudApplying = false;
+      var cloudPushTimer = null;
+      var cloudBootAttempt = 0;
+      var cloudLastSent = {};
+      var cloudKnownIds = {};
+      CLOUD_COLLECTIONS.forEach(function (c) { cloudKnownIds[c] = {}; });
+
+      function cloudSetStatus(state) {
+        var chip = document.getElementById("cloudChip");
+        var txt = document.getElementById("cloudChipText");
+        if (!chip || !txt) return;
+        chip.classList.remove("synced", "offline");
+        if (state === "synced") { chip.classList.add("synced"); txt.textContent = "Cloud: Synced"; }
+        else if (state === "offline") { chip.classList.add("offline"); txt.textContent = "Cloud: Offline — saved on this device"; }
+        else if (state === "syncing") { txt.textContent = "Cloud: Syncing…"; }
+        else { txt.textContent = "Cloud: Connecting…"; }
+      }
+      function cloudDocId(s) { return String(s == null ? "" : s).replace(/\//g, "_").trim(); }
+      function cloudHash(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = ((h << 5) - h + str.charCodeAt(i)) | 0; } return Math.abs(h).toString(36); }
+      /* Plain-data copy of a record, safe for Firestore: drops undefined
+         values and internal _-fields, and never stores a blob: photo URL. */
+      function cloudCleanRecord(rec, stripBlobPhoto) {
+        var c = {}, k;
+        for (k in rec) {
+          if (!Object.prototype.hasOwnProperty.call(rec, k)) continue;
+          if (k.charAt(0) === "_") continue;
+          c[k] = (stripBlobPhoto && k === "photoUrl" && typeof rec[k] === "string" && rec[k].indexOf("blob:") === 0) ? "" : rec[k];
+        }
+        return JSON.parse(JSON.stringify(c));
+      }
+      /* Build { collection: [ {id, data}, ... ] } from the live data. */
+      function cloudLocalDocs() {
+        var out = {};
+        out.students = STUDENTS.map(function (s, i) {
+          var d = cloudCleanRecord(s, true); d._ord = i;
+          return { id: cloudDocId(s.roll) || ("student-" + i), data: d };
+        });
+        out.grBook = REGISTER.map(function (r, i) {
+          var d = cloudCleanRecord(r, true); d._ord = i;
+          return { id: cloudDocId(r.regNo) || ("gr-" + i), data: d };
+        });
+        out.teachers = TEACHERS.map(function (t, i) {
+          var d = cloudCleanRecord(t, false); d._ord = i;
+          return { id: cloudDocId(t.email) || cloudDocId(t.name) || ("teacher-" + i), data: d };
+        });
+        out.attendance = Object.keys(attendance).map(function (roll) {
+          return { id: cloudDocId(roll), data: { roll: roll, status: attendance[roll] } };
+        });
+        out.results = Object.keys(RESULTS).map(function (cls) {
+          return { id: cloudDocId(cls.replace(/[^A-Za-z0-9]+/g, "_")), data: { cls: cls, rows: JSON.parse(JSON.stringify(RESULTS[cls])) } };
+        });
+        /* Admissions are the New Admission records — the students who carry
+           an allotted GR number. They are mirrored under their GR number. */
+        out.admissions = STUDENTS.filter(function (s) { return !!s.gr; }).map(function (s) {
+          return { id: cloudDocId("GR-" + s.gr), data: cloudCleanRecord(s, true) };
+        });
+        out.notices = NOTICES.map(function (n, i) {
+          var d = cloudCleanRecord(n, false); d._ord = i;
+          return { id: "notice-" + cloudHash(String(n.title || "") + "|" + String(n.date || "") + "|" + String(n.body || "").slice(0, 40)), data: d };
+        });
+        /* Sign-up accounts — one document per email, carrying only the
+           Head approval data (name, email, role, status, dates), so a
+           sign-up or an approval made on any device appears on every
+           other device. The PASSWORD is never written to the cloud: it
+           stays only in this device's local storage, and login checks it
+           locally — the cloud record can change an account's status but
+           can never carry or reveal a credential. */
+        out.accounts = Object.keys(signupAccounts).map(function (email) {
+          var a = signupAccounts[email] || {};
+          var d = { name: a.name || "", email: email, role: a.role || "teacher", status: accountStatus(a), createdAt: a.createdAt || "" };
+          if (a.decidedAt) d.decidedAt = a.decidedAt;
+          if (a.decidedBy) d.decidedBy = a.decidedBy;
+          return { id: cloudDocId(email), data: d };
+        });
+        return out;
+      }
+      function cloudSortedDocs(docs) {
+        return docs.slice().sort(function (a, b) {
+          var ao = (a.data && typeof a.data._ord === "number") ? a.data._ord : 9999;
+          var bo = (b.data && typeof b.data._ord === "number") ? b.data._ord : 9999;
+          return ao - bo;
+        });
+      }
+      /* Cloud wins for a record both sides have; a record that only exists
+         on this device is kept and pushed up — real data is never dropped. */
+      function cloudMergeList(localDocs, cloudDocs) {
+        var byId = {}, order = [];
+        cloudSortedDocs(cloudDocs).forEach(function (doc) { byId[doc.id] = doc.data; order.push(doc.id); });
+        localDocs.forEach(function (doc) { if (!Object.prototype.hasOwnProperty.call(byId, doc.id)) { byId[doc.id] = doc.data; order.push(doc.id); } });
+        return order.map(function (id) { return cloudCleanRecord(byId[id], true); });
+      }
+      function cloudApply(cloudData) {
+        var local = cloudLocalDocs();
+        cloudApplying = true;
+        try {
+          if (cloudData.students && cloudData.students.length) STUDENTS = cloudMergeList(local.students, cloudData.students);
+          if (cloudData.grBook && cloudData.grBook.length) REGISTER = cloudMergeList(local.grBook, cloudData.grBook);
+          if (cloudData.teachers && cloudData.teachers.length) TEACHERS = cloudMergeList(local.teachers, cloudData.teachers);
+          if (cloudData.notices && cloudData.notices.length) NOTICES = cloudMergeList(local.notices, cloudData.notices);
+          if (cloudData.attendance && cloudData.attendance.length) {
+            var att = {}, r;
+            for (r in attendance) if (Object.prototype.hasOwnProperty.call(attendance, r)) att[r] = attendance[r];
+            cloudData.attendance.forEach(function (doc) { if (doc.data && doc.data.roll) att[doc.data.roll] = doc.data.status; });
+            attendance = att;
+          }
+          if (cloudData.results && cloudData.results.length) {
+            var res = {}, k;
+            for (k in RESULTS) if (Object.prototype.hasOwnProperty.call(RESULTS, k)) res[k] = RESULTS[k];
+            cloudData.results.forEach(function (doc) { if (doc.data && doc.data.cls) res[doc.data.cls] = doc.data.rows || []; });
+            RESULTS = res;
+          }
+          if (cloudData.accounts && cloudData.accounts.length) {
+            /* Cloud wins for an account both sides have (its approval
+               status is the Head's latest decision); an account that only
+               exists on this device is kept and pushed up. */
+            cloudData.accounts.forEach(function (doc) {
+              var d = doc.data || {};
+              var email = String(d.email || doc.id || "").trim().toLowerCase();
+              if (!email) return;
+              var merged = {}, kk;
+              var localAcct = signupAccounts[email] || {};
+              for (kk in localAcct) if (Object.prototype.hasOwnProperty.call(localAcct, kk)) merged[kk] = localAcct[kk];
+              for (kk in d) if (Object.prototype.hasOwnProperty.call(d, kk) && kk.charAt(0) !== "_" && kk !== "password") merged[kk] = d[kk];
+              merged.email = email;
+              signupAccounts[email] = merged;
+            });
+          }
+        } catch (e) { /* anything unexpected — keep the local data as it was */ }
+        try { ssmsLastSaved = ""; ssmsSave(); } catch (e) { /* local cache is best-effort */ }
+        cloudApplying = false;
+        try {
+          renderClassRows(); renderClassGrid(); renderStudents(); renderGrBook();
+          renderAttendance(); renderFees(); updateFeeStats(); renderTeachers(); renderBudget();
+          renderResults(); renderResultCards(); renderAdmitCards();
+          renderNotices("noticeList", NOTICES); renderNotices("dashNotices", NOTICES.slice(0, 3));
+          renderMgmtCounts(); fillNextGr(); renderApprovals();
+        } catch (e) { /* screens also refresh on navigation */ }
+      }
+      function cloudPushAll() {
+        if (!cloudDb || !cloudOnline) return Promise.resolve(false);
+        var local = cloudLocalDocs();
+        var jobs = [];
+        CLOUD_COLLECTIONS.forEach(function (name) {
+          var docs = local[name] || [];
+          var json = JSON.stringify(docs);
+          if (cloudLastSent[name] === json) return;
+          var batch = cloudDb.batch();
+          var ops = 0;
+          var newKnown = {};
+          docs.forEach(function (doc) {
+            batch.set(cloudDb.collection(name).doc(doc.id), doc.data, { merge: true });
+            newKnown[doc.id] = true; ops++;
+          });
+          /* Remove cloud docs we synced before that no longer exist here. */
+          Object.keys(cloudKnownIds[name]).forEach(function (id) {
+            if (!newKnown[id]) { batch.delete(cloudDb.collection(name).doc(id)); ops++; }
+          });
+          if (!ops) { cloudLastSent[name] = json; cloudKnownIds[name] = newKnown; return; }
+          jobs.push(batch.commit().then(function () { cloudLastSent[name] = json; cloudKnownIds[name] = newKnown; }));
+        });
+        if (!jobs.length) return Promise.resolve(true);
+        cloudSetStatus("syncing");
+        return Promise.all(jobs).then(function () { cloudSetStatus("synced"); return true; });
+      }
+      function cloudSchedulePush() {
+        if (!cloudDb || !cloudOnline || cloudApplying) return;
+        if (cloudPushTimer) clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(function () {
+          cloudPushTimer = null;
+          cloudPushAll().catch(function () {
+            cloudOnline = false;
+            cloudSetStatus("offline");
+            setTimeout(function () { if (cloudDb && !cloudOnline) cloudBootstrap(); }, 20000);
+          });
+        }, 1200);
+      }
+      function cloudBootstrap() {
+        if (!cloudDb) return;
+        var attempt = ++cloudBootAttempt;
+        cloudSetStatus("connecting");
+        var fetchJobs = CLOUD_COLLECTIONS.map(function (name) {
+          return cloudDb.collection(name).get().then(function (snap) {
+            var docs = [], deletes = [];
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              if (d.note === "placeholder - delete me") deletes.push(doc.ref.delete().catch(function () {}));
+              else docs.push({ id: doc.id, data: d });
+            });
+            return Promise.all(deletes).then(function () { return { name: name, docs: docs }; });
+          });
+        });
+        var timeout = new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error("cloud timeout")); }, 20000); });
+        Promise.race([Promise.all(fetchJobs), timeout]).then(function (results) {
+          if (attempt !== cloudBootAttempt) return null;
+          var cloudData = {};
+          results.forEach(function (r) {
+            cloudData[r.name] = r.docs;
+            cloudKnownIds[r.name] = {};
+            r.docs.forEach(function (doc) { cloudKnownIds[r.name][doc.id] = true; });
+          });
+          cloudOnline = true;
+          cloudApply(cloudData);
+          /* First load: collections that were empty in the cloud receive
+             this device's data (seeded GR entries 8664–8671 included);
+             local-only records from the merge go up here too. */
+          return cloudPushAll();
+        }).then(function () {
+          if (attempt !== cloudBootAttempt) return;
+          if (cloudOnline) cloudSetStatus("synced");
+        }).catch(function () {
+          if (attempt !== cloudBootAttempt) return;
+          cloudOnline = false;
+          cloudSetStatus("offline");
+        });
+      }
+      function cloudInit() {
+        cloudSetStatus("connecting");
+        try {
+          if (typeof firebase === "undefined" || !firebase.initializeApp || !firebase.firestore) throw new Error("Firebase SDK unavailable");
+          if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          cloudDb = firebase.firestore();
+        } catch (e) {
+          cloudDb = null; cloudOnline = false;
+          cloudSetStatus("offline");
+          return;
+        }
+        cloudBootstrap();
+      }
+      window.addEventListener("online", function () {
+        if (!cloudDb) { cloudInit(); return; }
+        if (!cloudOnline) cloudBootstrap(); else cloudSchedulePush();
+      });
+      window.addEventListener("offline", function () { cloudSetStatus("offline"); });
 
       /* ================= Init ================= */
       ssmsLoad();
@@ -4112,6 +4555,9 @@
       renderFees(); updateFeeStats(); fillTeacherClassSelect(); renderTeachers(); renderBudget(); renderTimetable(); renderResults();
       renderNotices("noticeList", NOTICES);
       renderNotices("dashNotices", NOTICES.slice(0, 3));
+      /* Connect to Firestore in the background — the app is already fully
+         usable on local data; cloud data merges in when it arrives. */
+      cloudInit();
       /* Login screen is the first screen — app stays locked until a login */
       $("loginEmail").value = ROLES[selectedRole].email;
       renderLoginDemo();
