@@ -343,6 +343,8 @@
       .ocr-error p { margin: 0 0 10px; }
       .ocr-note { background: #fdf0d5; color: #8a6410; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 13.5px; line-height: 1.55; margin: 10px 0 0; }
       .ocr-note[hidden] { display: none !important; }
+      .ocr-hand-note { background: var(--amber-soft); color: var(--ink); border: 1px solid var(--amber); border-radius: 10px; padding: 10px 13px; font-weight: 700; font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; }
+      .ocr-hand-note b { font-weight: 900; }
 
       /* ---------- Account approvals (Head / Owner) ---------- */
       .approval-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1208,6 +1210,7 @@
           <div class="form-card" id="ocrCard">
             <h3 style="margin-bottom:4px;">Attach Register Photo — Scan &amp; Fetch</h3>
             <p style="margin:0 0 12px;color:var(--ink-3);font-weight:700;font-size:13.5px;line-height:1.55;">Attach a photo or scan of an old register page (JPG, PNG or PDF). The register number, student name, father's name, date of birth, last institution, date of admission and class are read from the image and shown in a review table — correct anything, then confirm to add the entries to the GR Book. If the scan cannot be read clearly, the photo stays on screen and you can type the entries in manually.</p>
+            <p class="ocr-hand-note"><b>Note:</b> Haath se likha hua (handwritten) register page scan se sahi nahi parha jata — scan sirf printed / computer-typed pages par best kaam karta hai. Handwritten page ke liye <b>Enter Manually Instead</b> use karein. <b>Tip:</b> photo seedhi lein, page bilkul flat rakhein, achi roshni ho aur ek waqt mein sirf ek hi page ki photo lein.</p>
             <div class="ocr-top">
               <input type="file" id="ocrFile" accept="image/*,.pdf,application/pdf" capture="environment" hidden />
               <button class="btn" type="button" id="ocrAttachBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Attach Register Photo</button>
@@ -2588,10 +2591,19 @@
       }
 
       /* ================= GR Book — Admission and Withdraw Register ================= */
-      /* Entries transcribed from the school's paper Admission and Withdraw Register page
-         (Register Nos. 8664–8671). Date of Admission and all removal columns are blank,
-         exactly as on the paper page, until a student is withdrawn. */
+      /* Entries transcribed from the school's paper Admission and Withdraw Register pages
+         (Register Nos. 8205–8210 and 8664–8671). On the 8664–8671 page the Date of
+         Admission and all removal columns are blank, exactly as on the paper page,
+         until a student is withdrawn. The 8205–8210 page is fully handwritten, so it
+         could not be read by the photo scan — its entries were typed in from the
+         register photo by hand, exactly as written on the page. */
       var REGISTER = [
+        { regNo: "8205", name: "Hasnain Moavia",       father: "Ghulam Nabi",          religion: "Islam", caste: "Qureshi", dobWords: "Twenty First September Two Thousand Eight",    dob: "2008-09-21", pob: "Nawab Shah", lastSchool: "Little Star Montessori School Nawab Shah",          adate: "2024-08-15", clsAdmitted: "IX", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
+        { regNo: "8206", name: "Muhammad Hassan Ali",  father: "Farzand Ali",          religion: "Islam", caste: "Bajwa",   dobWords: "Twenty First September Two Thousand Ten",      dob: "2010-09-21", pob: "Nawab Shah", lastSchool: "Govt Muslim H/S Nawab Shah",                        adate: "2024-08-15", clsAdmitted: "IX", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "SSC Part II Annual Exam 2026 Grade 'A1' Seat No. 304068, SLC Issued 31-3-2026", photoUrl: "", docs: null },
+        { regNo: "8207", name: "Muhammad Zaid Umer",   father: "Muhammad Akhlaq Rajput", religion: "Islam", caste: "Rajput", dobWords: "Seventeenth July Two Thousand Eleven",         dob: "2011-07-17", pob: "Nawab Shah", lastSchool: "Star Public Elementary School Nawab Shah",           adate: "", clsAdmitted: "VI", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
+        { regNo: "8208", name: "Sharif Amin",          father: "Abdul Latif",          religion: "Islam", caste: "Shaikh",  dobWords: "Thirteenth July Two Thousand Eight",           dob: "2008-07-30", pob: "Hala New",   lastSchool: "G.B.L.S.S Makhdum Nooh (Urdu) Hala New",             adate: "2024-08-15", clsAdmitted: "IX", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "SSC Part II Annual Exam 2026 Grade 'B' Seat No. 304137, SLC Issued 31-3-2026", photoUrl: "", docs: null },
+        { regNo: "8209", name: "Usma Ahmed",           father: "Irshad Ahmed",         religion: "Islam", caste: "Ansari",  dobWords: "Fifteenth January Two Thousand Fourteen",      dob: "2014-01-15", pob: "Nawab Shah", lastSchool: "GGPS Khursheed Begum Nawab Shah",                    adate: "2024-08-15", clsAdmitted: "VI", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
+        { regNo: "8210", name: "Basit Ali",            father: "Rashid Ali Ansari",    religion: "Islam", caste: "Ansari",  dobWords: "Fifth September Two Thousand Fourteen",        dob: "2014-09-05", pob: "Nawab Shah", lastSchool: "Govt Naya Madersa Pry School Nawab Shah",            adate: "2024-08-15", clsAdmitted: "VI", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
         { regNo: "8664", name: "Muhammad Umar",        father: "Muhammad Yousuf",   religion: "Islam", caste: "Qureshi", dobWords: "2nd August two thousand ten",          dob: "2010-08-02", pob: "Nawabshah",   lastSchool: "Paradise Foundation Middle School N. Shah",        adate: "", clsAdmitted: "IX",    classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
         { regNo: "8665", name: "Muhammad Saad",        father: "Muhammad Jawed Asim", religion: "Islam", caste: "Asari", dobWords: "Thirty First March two thousand Ten",      dob: "2010-03-31", pob: "Nawabshah",   lastSchool: "Awais Qarni Pub. Middle School N. Shah",           adate: "", clsAdmitted: "IX",    classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
         { regNo: "8666", name: "Muhammad Hibban",      father: "Muhammad Irfan",    religion: "Islam", caste: "",        dobWords: "Twenty sixth Oct two thousand Four",       dob: "2004-10-26", pob: "East Karachi", lastSchool: "G Special Edu. Rehabilitation Complex N. Shah",     adate: "", clsAdmitted: "IX",    classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
@@ -2601,6 +2613,11 @@
         { regNo: "8670", name: "Shahzaib",             father: "Muhammad Akram",    religion: "Islam", caste: "Qureshi", dobWords: "",                                         dob: "2013-03-15", pob: "Nawabshah",   lastSchool: "Areeb Middle School N. Shah",                      adate: "", clsAdmitted: "VIIth", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null },
         { regNo: "8671", name: "Muhammad Qasim",       father: "Nazeer Ahmed",      religion: "Islam", caste: "Ghosi",   dobWords: "third October two thousand fifteen",       dob: "2015-10-03", pob: "Nawabshah",   lastSchool: "G.P.S Abdullah Qureshi School Nawabshah",          adate: "", clsAdmitted: "VIIth", classPassed: "", removalDate: "", removalClass: "", cause: "", remarks: "", photoUrl: "", docs: null }
       ];
+      /* Pristine copy of the transcribed entries above. When a device loads a
+         register it saved earlier, any transcribed entry it is missing (by
+         register number) is merged in — see ssmsLoad — so newly transcribed
+         pages reach every device without duplicating or overwriting saved data. */
+      var REGISTER_SEED = JSON.parse(JSON.stringify(REGISTER));
       var NUM_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
       var TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
       var ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth", "twenty-first", "twenty-second", "twenty-third", "twenty-fourth", "twenty-fifth", "twenty-sixth", "twenty-seventh", "twenty-eighth", "twenty-ninth", "thirtieth", "thirty-first"];
@@ -4303,7 +4320,17 @@
         if (Array.isArray(d.staff)) STAFF = d.staff;
         if (Array.isArray(d.notices)) NOTICES = d.notices;
         if (d.results && typeof d.results === "object") RESULTS = d.results;
-        if (Array.isArray(d.register)) REGISTER = d.register;
+        if (Array.isArray(d.register)) {
+          REGISTER = d.register;
+          /* Merge in any transcribed register entries this device's saved
+             copy predates (matched by register number, so nothing is ever
+             duplicated or overwritten); the merged register is then saved
+             and cloud-synced like every other GR Book entry. */
+          REGISTER_SEED.forEach(function (seed) {
+            var present = REGISTER.some(function (r) { return String(r.regNo) === String(seed.regNo); });
+            if (!present) REGISTER.push(JSON.parse(JSON.stringify(seed)));
+          });
+        }
         if (Array.isArray(d.books)) BOOKS = d.books;
         if (Array.isArray(d.syllabi)) SYLLABI = d.syllabi;
         if (Array.isArray(d.tests)) TESTS = d.tests;
@@ -4538,7 +4565,7 @@
           cloudOnline = true;
           cloudApply(cloudData);
           /* First load: collections that were empty in the cloud receive
-             this device's data (seeded GR entries 8664–8671 included);
+             this device's data (seeded GR entries 8205–8210 and 8664–8671 included);
              local-only records from the merge go up here too. */
           return cloudPushAll();
         }).then(function () {
