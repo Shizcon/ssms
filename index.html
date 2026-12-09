@@ -345,6 +345,12 @@
       .ocr-note[hidden] { display: none !important; }
       .ocr-hand-note { background: var(--amber-soft); color: var(--ink); border: 1px solid var(--amber); border-radius: 10px; padding: 10px 13px; font-weight: 700; font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; }
       .ocr-hand-note b { font-weight: 900; }
+      .ocr-mode { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 12px; margin: 0 0 12px; background: var(--surface-2); }
+      .ocr-mode legend { font-size: 13px; font-weight: 800; color: var(--ink-2); padding: 0 6px; }
+      .ocr-mode-opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 6px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink); }
+      .ocr-mode-opt input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--teal); flex: none; }
+      .ocr-mode-opt small { display: block; font-weight: 600; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+      .ocr-mode-note { margin: 2px 6px 0; font-size: 12.5px; font-weight: 700; color: var(--ink-3); line-height: 1.5; }
 
       /* ---------- Account approvals (Head / Owner) ---------- */
       .approval-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1210,7 +1216,19 @@
           <div class="form-card" id="ocrCard">
             <h3 style="margin-bottom:4px;">Attach Register Photo — Scan &amp; Fetch</h3>
             <p style="margin:0 0 12px;color:var(--ink-3);font-weight:700;font-size:13.5px;line-height:1.55;">Attach a photo or scan of an old register page (JPG, PNG or PDF). The register number, student name, father's name, date of birth, last institution, date of admission and class are read from the image and shown in a review table — correct anything, then confirm to add the entries to the GR Book. If the scan cannot be read clearly, the photo stays on screen and you can type the entries in manually.</p>
-            <p class="ocr-hand-note"><b>Note:</b> Haath se likha hua (handwritten) register page scan se sahi nahi parha jata — scan sirf printed / computer-typed pages par best kaam karta hai. Handwritten page ke liye <b>Enter Manually Instead</b> use karein. <b>Tip:</b> photo seedhi lein, page bilkul flat rakhein, achi roshni ho aur ek waqt mein sirf ek hi page ki photo lein.</p>
+            <p class="ocr-hand-note"><b>Note:</b> Printed / computer-typed page ke liye <b>Printed page</b> mode best hai. Haath se likhe (handwritten) page ke liye neeche <b>Handwritten page (Google Vision)</b> mode select karein — phir bhi har entry review table mein check karke hi confirm karein. <b>Tip:</b> photo seedhi lein, page bilkul flat rakhein, achi roshni ho aur ek waqt mein sirf ek hi page ki photo lein.</p>
+            <fieldset class="ocr-mode">
+              <legend>Scan mode — page kaisa hai?</legend>
+              <label class="ocr-mode-opt">
+                <input type="radio" name="ocrScanMode" value="tesseract" checked />
+                <span><b>Printed page (fast, offline)</b><small>Printed / computer-typed register page — scan phone par hi hota hai, internet nahi chahiye.</small></span>
+              </label>
+              <label class="ocr-mode-opt">
+                <input type="radio" name="ocrScanMode" value="vision" />
+                <span><b>Handwritten page (Google Vision)</b><small>Haath se likha hua register page — Google Vision parhta hai.</small></span>
+              </label>
+              <p class="ocr-mode-note">Handwritten scan ke liye internet chahiye aur ye Google ke free allowance (1,000 scans/month) se hota hai; photo parhne ke liye Google ko bheji jati hai.</p>
+            </fieldset>
             <div class="ocr-top">
               <input type="file" id="ocrFile" accept="image/*,.pdf,application/pdf" capture="environment" hidden />
               <button class="btn" type="button" id="ocrAttachBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Attach Register Photo</button>
@@ -1233,6 +1251,7 @@
                 <p id="ocrErrorText"></p>
                 <div class="form-actions" style="margin:0;">
                   <button class="btn small" type="button" id="ocrRetryBtn">Retry Scan</button>
+                  <button class="btn ghost small" type="button" id="ocrErrorTessBtn" hidden>Printed (Offline) Scan Try Karein</button>
                   <button class="btn ghost small" type="button" id="ocrErrorManualBtn">Enter Manually Instead</button>
                 </div>
               </div>
@@ -3153,7 +3172,105 @@
         $("ocrErrorText").textContent = msg;
         $("ocrError").hidden = false;
       }
-      function ocrHideError() { $("ocrError").hidden = true; }
+      function ocrHideError() { $("ocrError").hidden = true; var tb = $("ocrErrorTessBtn"); if (tb) tb.hidden = true; }
+      /* ---------- Google Cloud Vision: handwritten register pages ----------
+         The on-device Tesseract engine reads printed text only, so a
+         handwritten register page goes to Google Cloud Vision instead
+         (DOCUMENT_TEXT_DETECTION, which is built for handwriting). The key
+         below is restricted to the Cloud Vision API only and is used solely
+         as the ?key= of the images:annotate call in runVisionScan — it is
+         never shown in the UI and never sent anywhere else. The text Vision
+         returns is fed into the SAME parser and review table as the
+         Tesseract path, so the review-before-confirm flow is identical.
+         Any failure (no internet, Vision unavailable, free allowance
+         finished) lands in the same visible error + manual table path. */
+      var GR_VISION_KEY = "AIzaSyC4DPrlkRY7WyyQsm9VJjS1nNS_o9oFrRU";
+      function visionError() { var e = new Error("Vision scan failed"); e.ocrKind = "vision"; return e; }
+      function ocrGetScanMode() {
+        var el = document.querySelector('input[name="ocrScanMode"]:checked');
+        return el && el.value === "vision" ? "vision" : "tesseract";
+      }
+      function ocrSetScanMode(mode) {
+        var r = document.querySelector('input[name="ocrScanMode"][value="' + mode + '"]');
+        if (r) r.checked = true;
+        var chip = document.querySelector('#ocrSteps span[data-step="1"]');
+        if (chip) chip.textContent = mode === "vision" ? "1 · Sending to Google" : "1 · Loading engine";
+      }
+      function visionBase64(file, isPdf) {
+        // The photo is downscaled to at most 1800px on its longest side
+        // before sending — Vision reads a register page just as well at
+        // that size, and the upload stays small on a phone connection.
+        if (isPdf) {
+          return pdfFirstPageCanvas(file).then(function (canvas) {
+            try { ocrShowThumb(canvas.toDataURL("image/jpeg", 0.85)); } catch (e) { /* thumbnail is best-effort */ }
+            var url = canvas.toDataURL("image/jpeg", 0.85);
+            return url.split(",")[1] || "";
+          }, function () { throw visionError(); });
+        }
+        return new Promise(function (resolve, reject) {
+          var url = "";
+          try { url = URL.createObjectURL(file); } catch (e) { url = ""; }
+          if (!url) { reject(visionError()); return; }
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var maxSide = 1800, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              var scale = Math.min(1, maxSide / Math.max(w, h));
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(w * scale));
+              canvas.height = Math.max(1, Math.round(h * scale));
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              var b64 = dataUrl.split(",")[1] || "";
+              if (b64) resolve(b64); else reject(visionError());
+            } catch (e) { reject(visionError()); }
+          };
+          img.onerror = function () { reject(visionError()); };
+          img.src = url;
+        });
+      }
+      function ocrVisionTimeout(promise, ms) {
+        // A Vision call that hangs (weak connection) must fail visibly, not
+        // leave the scan looking stuck.
+        return new Promise(function (resolve, reject) {
+          var settled = false;
+          var timer = setTimeout(function () { if (!settled) { settled = true; reject(visionError()); } }, ms);
+          promise.then(function (v) { if (!settled) { settled = true; clearTimeout(timer); resolve(v); } },
+                       function (err) { if (!settled) { settled = true; clearTimeout(timer); reject(err); } });
+        });
+      }
+      function runVisionScan(file, run, isPdf) {
+        ocrSetStatus("Step 1 of 3 — Photo Google Vision ke liye tayyar ho rahi hai…", 0.08);
+        ocrSetStep(1);
+        return visionBase64(file, isPdf).then(function (b64) {
+          if (run !== ocrRunId) return null;
+          ocrSetStatus("Step 2 of 3 — Google Vision page parh raha hai…", 0.5);
+          ocrSetStep(2);
+          var body = { requests: [{ image: { content: b64 }, features: [{ type: "DOCUMENT_TEXT_DETECTION" }], imageContext: { languageHints: ["en"] } }] };
+          var call = fetch("https://vision.googleapis.com/v1/images:annotate?key=" + GR_VISION_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (res) {
+            if (!res.ok) throw visionError();
+            return res.json();
+          }).then(function (data) {
+            var resp = data && data.responses && data.responses[0];
+            if (!resp || resp.error) throw visionError();
+            var ft = resp.fullTextAnnotation;
+            return ft && ft.text ? ft.text : "";
+          });
+          return ocrVisionTimeout(call, 90000);
+        }).then(function (text) {
+          if (run === ocrRunId && text) { ocrSetStatus("Step 3 of 3 — Extracting rows from the page…", 0.95); ocrSetStep(3); }
+          return text;
+        }, function (err) {
+          // Every Vision failure — offline, HTTP error, API error, timeout —
+          // becomes the one plain "vision" failure the caller reports.
+          if (err && err.ocrKind === "vision") throw err;
+          throw visionError();
+        });
+      }
       /* The OCR engine (Tesseract.js + English traineddata) and PDF.js are
          bundled inside this app under assets/ — no CDN is involved, so the
          scan works even when a CDN is slow or blocked. Paths are resolved
@@ -3408,28 +3525,42 @@
         var objectUrl = "";
         try { objectUrl = URL.createObjectURL(file); } catch (e) { objectUrl = ""; }
         if (!isPdf && objectUrl) ocrShowThumb(objectUrl); else ocrShowThumb("", file.name);
-        var sourceReady = isPdf
-          ? pdfFirstPageCanvas(file).then(function (canvas) {
-              try { ocrShowThumb(canvas.toDataURL("image/jpeg", 0.85)); } catch (e) { /* thumbnail is best-effort */ }
-              return canvas;
-            })
-          : (objectUrl ? imageFileToCanvas(objectUrl) : Promise.resolve(file));
-        sourceReady.then(function (src) {
-          if (run !== ocrRunId) return null;
-          if (!src) throw new Error("no readable page");
-          return runOCR(src, run);
-        }).then(function (text) {
+        var mode = ocrGetScanMode();
+        var textReady;
+        if (mode === "vision") {
+          // Handwritten page: the photo goes to Google Vision and the text
+          // it returns joins the exact same parser + review flow below.
+          textReady = runVisionScan(file, run, isPdf);
+        } else {
+          var sourceReady = isPdf
+            ? pdfFirstPageCanvas(file).then(function (canvas) {
+                try { ocrShowThumb(canvas.toDataURL("image/jpeg", 0.85)); } catch (e) { /* thumbnail is best-effort */ }
+                return canvas;
+              })
+            : (objectUrl ? imageFileToCanvas(objectUrl) : Promise.resolve(file));
+          textReady = sourceReady.then(function (src) {
+            if (run !== ocrRunId) return null;
+            if (!src) throw new Error("no readable page");
+            return runOCR(src, run);
+          });
+        }
+        textReady.then(function (text) {
           if (run !== ocrRunId || text === null) return;
           var entries = parseRegisterText(text);
           ocrSetStep(4);
           if (entries.length) ocrOpenReview(entries, "Scan complete — " + entries.length + (entries.length === 1 ? " entry" : " entries") + " read from the photo. Please review and correct the fields below before adding.");
+          else if (mode === "vision") ocrOpenReview([], "Vision ne page parha lekin koi row nahi mili — photo seedhi, saaf aur achi roshni mein lein, ya neeche rows khud type kar lein. Photo upar reference ke liye maujood hai.", true);
           else ocrOpenReview([], "Scan chala lekin koi row nahi mili — photo seedhi, saaf aur achi roshni mein lein, ya neeche rows khud type kar lein. Photo upar reference ke liye maujood hai.", true);
         }).catch(function (err) {
           if (run !== ocrRunId) return;
           // Failures get distinct messages — and the manual table still
           // opens underneath at once, with the error kept visible above it.
           ocrOpenReview([], "");
-          if (err && err.ocrKind === "timeout") {
+          if (err && err.ocrKind === "vision") {
+            ocrSetStatus("Scan ruk gaya — Vision scan nahi ho saka.", 0);
+            ocrShowError("Vision scan nahi ho saka — Tesseract scan ya manual entry use karein. Internet connection check karein (mahine ke free 1,000 Vision scans khatam hon to bhi yahi hota hai). Neeche table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai.");
+            var tb = $("ocrErrorTessBtn"); if (tb) tb.hidden = false;
+          } else if (err && err.ocrKind === "timeout") {
             ocrSetStatus("Scan ruk gaya — bohat zyada time lag gaya.", 0);
             ocrShowError("Scan mein bohat zyada time lag gaya, is liye usay rok diya gaya — review table neeche khol diya hai, entries wahan khud add kar lein. Engine peeche dobara tayyar ho raha hai: thodi dair mein Retry Scan dabayein — is dafa engine pehle se garam hoga, load ka wait nahi hoga, aur page hisson mein parha jayega. Photo upar reference ke liye maujood hai.");
           } else if (err && err.ocrKind === "lib") {
@@ -3453,6 +3584,16 @@
         startOcrScan(file);
       });
       $("ocrRetryBtn").addEventListener("click", function () { if (ocrLastFile) startOcrScan(ocrLastFile); });
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="ocrScanMode"]'), function (r) {
+        r.addEventListener("change", function () { ocrSetScanMode(ocrGetScanMode()); });
+      });
+      $("ocrErrorTessBtn").addEventListener("click", function () {
+        // Vision failed — fall back to the offline printed-page scan of the
+        // same attached photo.
+        ocrSetScanMode("tesseract");
+        ocrHideError();
+        if (ocrLastFile) startOcrScan(ocrLastFile);
+      });
       /* Warm the OCR engine the moment the GR Book is opened — by whichever
          route (sidebar button, Management circle, feature link) — so the
          engine and its reading data are already loaded by the time a photo
