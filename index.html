@@ -1525,6 +1525,97 @@
       .sa-approve-row b { display: block; color: #16265c; line-height: 1.2; }
       .sa-approve-row span { font-size: 12.5px; font-weight: 700; color: #71807c; }
 
+      /* ---------- Naam par click = detail POPUP (usi page par) +
+         har naam ke saath Certificates & Reports dropdown ---------- */
+      button.sa-person-btn {
+        background: none; border: 0; padding: 2px 4px 2px 0; margin: 0; text-align: left;
+        font: inherit; color: inherit; cursor: pointer; border-radius: 8px; min-height: 44px;
+      }
+      button.sa-person-btn:hover b, button.sa-person-btn:focus-visible b { color: #e91e63; text-decoration: underline; }
+      button.sa-person-btn:focus-visible, .sa-name-link:focus-visible { outline: 3px solid rgba(233, 30, 99, .45); outline-offset: 2px; }
+      .sa-name-link {
+        background: none; border: 0; padding: 2px 2px; font: inherit; font-weight: 800;
+        color: #16265c; cursor: pointer; text-align: left; border-radius: 6px;
+      }
+      .sa-name-link:hover { color: #e91e63; text-decoration: underline; }
+      .sa-action-cell { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 178px; }
+      .sa-cert {
+        background: #16265c; color: #fff; border: 0; border-radius: 6px; font-weight: 900;
+        font-size: 13px; padding: 8px 10px; min-height: 38px; max-width: 210px; cursor: pointer;
+      }
+      .sa-cert option { background: #fff; color: #1d2b2a; font-weight: 700; }
+      button.sa-adm { font: inherit; color: inherit; cursor: pointer; width: 100%; }
+      button.sa-adm:hover, button.sa-adm:focus-visible { border-color: #e91e63; box-shadow: 0 8px 20px -12px rgba(233, 30, 99, .65); }
+      button.sa-adm:focus-visible { outline: 3px solid rgba(233, 30, 99, .45); outline-offset: 2px; }
+
+      .sa-popup-overlay {
+        position: fixed; inset: 0; z-index: 85; display: none;
+        background: rgba(6, 12, 32, .64); padding: 16px 12px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .sa-popup-overlay.open { display: flex; align-items: center; justify-content: center; }
+      .sa-popup-card {
+        width: min(700px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column;
+        background: #fff; color: #1d2b2a; border-radius: 16px; overflow: hidden;
+        box-shadow: 0 30px 70px -18px rgba(4, 10, 30, .65);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .sa-popup-overlay.open .sa-popup-card { animation: saPop .18s ease-out; }
+        @keyframes saPop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+      }
+      .sa-popup-head {
+        flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+        background: linear-gradient(90deg, #12204e, #1d3378); color: #fff;
+      }
+      .sa-popup-head .avatar {
+        width: 62px; height: 62px; font-size: 22px; flex: none; color: #fff;
+        border: 2.5px solid rgba(255, 255, 255, .55);
+      }
+      .sa-popup-head img.sa-popup-photo {
+        width: 62px; height: 62px; flex: none; object-fit: cover; border-radius: 50%;
+        border: 2.5px solid rgba(255, 255, 255, .55); background: #fff;
+      }
+      .sa-popup-head .who { flex: 1; min-width: 0; }
+      .sa-popup-head h3 { font-family: "Nunito", system-ui, sans-serif; font-size: 22px; font-weight: 900; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+      .sa-popup-head p { margin: 3px 0 0; font-size: 13.5px; font-weight: 800; color: #c9d4f2; overflow-wrap: anywhere; }
+      .sa-popup-close {
+        flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+        background: rgba(255, 255, 255, .16); color: #fff; font-size: 22px; font-weight: 900; line-height: 1;
+        display: grid; place-items: center;
+      }
+      .sa-popup-close:hover, .sa-popup-close:focus-visible { background: #e91e63; }
+      .sa-popup-body { overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px 18px; -webkit-overflow-scrolling: touch; }
+      .sa-popup-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+      .sa-popup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+      .sa-popup-grid .sa-field { background: #f6f8fd; border: 1px solid #e7ecf5; border-radius: 10px; padding: 10px 13px; }
+      .sa-popup-sec { font-family: "Nunito", system-ui, sans-serif; font-size: 15.5px; font-weight: 900; color: #16265c; margin: 18px 0 9px; }
+      .sa-popup-note { font-size: 13.5px; font-weight: 700; color: #5a6b8a; margin: 0; line-height: 1.55; }
+      .sa-attach-list { display: grid; gap: 8px; }
+      .sa-attach-item {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 1px solid #e7ecf5; border-radius: 10px; padding: 9px 12px; background: #fbfcff;
+      }
+      .sa-attach-item b { color: #16265c; font-size: 14px; overflow-wrap: anywhere; }
+      .sa-attach-item span { font-size: 12.5px; font-weight: 700; color: #71807c; }
+      .sa-cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 9px; }
+      .sa-cert-grid button {
+        border: 0; border-radius: 10px; cursor: pointer; color: #fff; background: #16265c;
+        font-weight: 900; font-size: 13.5px; padding: 12px 10px; min-height: 48px; line-height: 1.3;
+      }
+      .sa-cert-grid button:hover, .sa-cert-grid button:focus-visible { background: #e91e63; }
+      .sa-popup-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+      .sa-popup-actions a.sa-btn { text-decoration: none; display: inline-flex; align-items: center; }
+      @media (max-width: 560px) {
+        .sa-popup-overlay { padding: 10px 8px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+        .sa-popup-card { max-height: calc(100dvh - 20px); border-radius: 14px; }
+        .sa-popup-head { padding: 13px 14px; gap: 11px; }
+        .sa-popup-head .avatar, .sa-popup-head img.sa-popup-photo { width: 52px; height: 52px; font-size: 19px; }
+        .sa-popup-head h3 { font-size: 19px; }
+        .sa-popup-body { padding: 14px; }
+        .sa-popup-grid { grid-template-columns: 1fr 1fr; }
+        .sa-cert-grid { grid-template-columns: 1fr 1fr; }
+      }
+
       @media (max-width: 1240px) {
         .sa-cards { grid-template-columns: repeat(3, 1fr); }
         .sa-adm-grid { grid-template-columns: repeat(3, 1fr); }
@@ -2525,6 +2616,11 @@
       </div>
       <div class="gr-viewer-body" id="grViewerBody"></div>
     </div>
+    <!-- ============ SUPER ADMIN detail POPUP (usi page par khulta hai) ============ -->
+    <div id="saPopup" class="sa-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="saPopupTitle" hidden>
+      <div class="sa-popup-card" id="saPopupCard"></div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -5970,7 +6066,12 @@
         $("printOverlay").scrollTop = 0;
         document.body.style.overflow = "hidden";
       }
-      function closePrint() { $("printOverlay").classList.remove("open"); document.body.style.overflow = ""; }
+      function closePrint() {
+        $("printOverlay").classList.remove("open");
+        /* Detail popup neeche khula ho to page wahi band (locked) rahe */
+        var popup = $("saPopup");
+        document.body.style.overflow = popup && popup.classList.contains("open") ? "hidden" : "";
+      }
       // The standalone A4 document: same card styles as the app, plus its own
       // toolbar (screen only) telling the reader to print from their browser
       // (Ctrl+P / browser Print). It is a full top-level page, so browser
@@ -6937,9 +7038,13 @@
         var latestHTML = latest.map(function (r) {
           var cls = r.student ? r.student.cls : (r.clsAdmitted || "—");
           var dateBadge = r.adate ? fmtDate(r.adate) : "GR " + r.regNo;
-          return '<div class="sa-adm"><span class="avatar" style="background:' + avColor(r.name) + '">' + initials(r.name) + "</span>" +
+          var popupAttr = r.student
+            ? 'data-sa-popup-student="' + esc(r.student.roll) + '"'
+            : 'data-sa-popup-reg="' + esc(r.regNo) + '"';
+          return '<button type="button" class="sa-adm" ' + popupAttr +
+            ' aria-label="Detail popup kholein — ' + esc(r.name) + '"><span class="avatar" style="background:' + avColor(r.name) + '">' + initials(r.name) + "</span>" +
             "<b>" + esc(r.name) + "</b><span>" + esc(cls) + "</span><span>Father: " + esc(r.father || "—") + "</span>" +
-            '<span class="sa-date">' + esc(dateBadge) + "</span></div>";
+            '<span class="sa-date">' + esc(dateBadge) + "</span></button>";
         }).join("");
         home.innerHTML =
           '<div class="sa-quick" role="group" aria-label="Quick access">' + SA_QUICK.map(function (q) {
@@ -7002,9 +7107,28 @@
           : status === "Pending" ? saBadge("Unpaid · Pending", "pending")
           : saBadge("Unpaid · Overdue", "unpaid");
       }
-      function saPerson(name, sub) {
-        return '<span class="sa-person"><span class="avatar" style="background:' + avColor(name) + '">' + initials(name) +
+      function saPerson(name, sub, popupAttr) {
+        var inner = '<span class="sa-person"><span class="avatar" style="background:' + avColor(name) + '">' + initials(name) +
           "</span><span><b>" + esc(name) + "</b><span>" + esc(sub || "") + "</span></span></span>";
+        /* Naam par click = detail popup usi page par (video wala style) */
+        if (popupAttr) return '<button type="button" class="sa-person-btn" ' + popupAttr +
+          ' aria-label="Detail popup kholein — ' + esc(name) + '">' + inner + "</button>";
+        return inner;
+      }
+      function saStudentPerson(s) {
+        return saPerson(s.name, "Roll " + s.roll + " · " + grNo(s), 'data-sa-popup-student="' + esc(s.roll) + '"');
+      }
+      function saStaffPerson(emp, sub) {
+        return saPerson(emp.obj.name, sub || emp.obj.email || emp.obj.role, 'data-sa-popup-staff="' + esc(emp.key) + '"');
+      }
+      function saTeacherBtn(name) {
+        for (var i = 0; i < TEACHERS.length; i++) {
+          if (TEACHERS[i].name === name) {
+            return '<button type="button" class="sa-name-link" data-sa-popup-staff="t' + i +
+              '" aria-label="Detail popup kholein — ' + esc(name) + '">' + esc(name) + "</button>";
+          }
+        }
+        return esc(name);
       }
       function saStripTags(html) {
         var d = document.createElement("div");
@@ -7075,8 +7199,20 @@
             var opts = (r.actions || []).map(function (a) {
               return '<option value="' + esc(a.v) + '">' + esc(a.label) + "</option>";
             }).join("");
-            cells += '<td><select class="sa-action" data-sa-row-action="' + r.idx + '" aria-label="Action for this row">' +
-              '<option value="">Action ▾</option>' + opts + "</select></td>";
+            /* Har student/staff naam ke saath Certificates & Reports
+               dropdown — video ki tarah, usi row mein. */
+            var certSel = "";
+            if (r.cert) {
+              var certOpts = saCertOptions(r.cert.kind).map(function (c) {
+                return '<option value="' + esc(c.v) + '">' + esc(c.label) + "</option>";
+              }).join("");
+              certSel = '<select class="sa-cert" data-sa-cert-kind="' + esc(r.cert.kind) +
+                '" data-sa-cert-id="' + esc(r.cert.id) + '" aria-label="Certificates and Reports">' +
+                '<option value="">Certificates &amp; Reports ▾</option>' + certOpts + "</select>";
+            }
+            cells += '<td><span class="sa-action-cell">' + certSel +
+              '<select class="sa-action" data-sa-row-action="' + r.idx + '" aria-label="Action for this row">' +
+              '<option value="">Action ▾</option>' + opts + "</select></span></td>";
           }
           return "<tr>" + cells + "</tr>";
         }).join("") : '<tr><td colspan="' + (cfg.cols.length + (cfg.hasAction ? 1 : 0)) + '" style="text-align:center;font-weight:800;color:#71807c;padding:22px">Koi record nahi mila — search badal kar dekhein.</td></tr>';
@@ -7159,9 +7295,7 @@
         saTodayLog("income", feeFor(s.cls));
         renderFees(); renderStudents(); updateFeeStats(); renderMgmtCounts();
         toast("Payment record ho gaya — " + s.name + " · " + rs(feeFor(s.cls)) + " ✓");
-        if (saCurrentPage && $("view-sa-detail").classList.contains("active")) {
-          saOpenDetail(saCurrentPage.key, saCurrentPage.param);
-        }
+        saRefreshDetailPreserve();
       }
       function saStudentRow(s, idx, extraActions) {
         var actions = [{ v: "profile", label: "View Profile" }];
@@ -7169,10 +7303,10 @@
         actions.push({ v: "students", label: "Open in Students" });
         if (extraActions) actions = actions.concat(extraActions);
         return {
-          idx: idx, student: s,
+          idx: idx, student: s, cert: { kind: "student", id: s.roll },
           search: s.name + " " + s.roll + " " + grNo(s) + " " + s.cls + " " + (s.father || "") + " " + s.feeStatus,
           cells: [
-            saPerson(s.name, "Roll " + s.roll + " · " + grNo(s)),
+            saStudentPerson(s),
             esc(s.cls),
             esc(s.father || "—"),
             esc(s.phone || "—"),
@@ -7186,7 +7320,7 @@
       function saStudentAction(value, row) {
         var s = row.student;
         if (!s) return;
-        if (value === "profile") { saActiveKey = "student-info"; renderSaNav(); saOpenDetail("student-profile", s.roll); }
+        if (value === "profile") { saStudentPopup(s.roll); }
         else if (value === "pay") saRecordPayment(s.roll);
         else if (value === "students") {
           saActiveKey = "student-info"; renderSaNav();
@@ -7200,6 +7334,567 @@
         if (d.indexOf("0") === 0) d = "92" + d.slice(1);
         return d;
       }
+
+      /* ================================================================
+         DETAIL POPUP + CERTIFICATES & REPORTS — video wala style:
+         naam par click karne se detail usi page par POPUP mein khulti
+         hai, doosre tab/page par nahi jati. Band karne par page wahi
+         rehta hai jahan tha (scroll position bhi). Har student/staff
+         row ke saath Certificates & Reports dropdown hai; har
+         certificate asal app data par A4 print page kholta hai, aur
+         jo data app mein nahi hai wahan haath se likhne ki khaali
+         line aati hai — number invent nahi hota.
+         ================================================================ */
+      function saCertOptions(kind) {
+        if (kind === "staff") return [
+          { v: "experience", label: "Experience Certificate" },
+          { v: "salary", label: "Salary Report" },
+          { v: "performance", label: "Teacher Performance Report" },
+          { v: "attendance", label: "Attendance Report" }
+        ];
+        return [
+          { v: "character", label: "Character Certificate" },
+          { v: "attendance", label: "Attendance Report" },
+          { v: "fee", label: "Fee Report" },
+          { v: "result", label: "Result Card" }
+        ];
+      }
+      function saFindStudent(roll) {
+        var found = null;
+        STUDENTS.forEach(function (s) { if (s.roll === roll) found = s; });
+        return found;
+      }
+      function saFindEmp(key) {
+        var found = null;
+        budgetEmployees().forEach(function (e) { if (e.key === key) found = e; });
+        return found;
+      }
+      function saFindReg(regNo) {
+        var found = null;
+        allRegRows().forEach(function (r) { if (String(r.regNo) === String(regNo)) found = r; });
+        return found;
+      }
+      function saAttText(st) { return st === "A" ? "Absent" : st === "L" ? "Leave" : "Present"; }
+      function saAttBadge(st) {
+        return st === "A" ? saBadge("Absent Today", "unpaid")
+          : st === "L" ? saBadge("On Leave Today", "pending")
+          : saBadge("Present Today", "paid");
+      }
+      function saField(label, value) {
+        return '<div class="sa-field"><span>' + esc(label) + "</span><b>" + esc(value == null || value === "" ? "—" : value) + "</b></div>";
+      }
+      function saCertButtonsHTML(kind) {
+        return '<h4 class="sa-popup-sec">Certificates &amp; Reports</h4><div class="sa-cert-grid">' +
+          saCertOptions(kind).map(function (c) {
+            return '<button type="button" data-sa-popup-cert="' + esc(c.v) + '">' + esc(c.label) + "</button>";
+          }).join("") + "</div>";
+      }
+      function saPopupHeadHTML(name, sub, photoUrl) {
+        var avatar = photoUrl && /^(blob:|data:image\/)/.test(photoUrl)
+          ? '<img class="sa-popup-photo" src="' + esc(photoUrl) + '" alt="Photo of ' + esc(name) + '" />'
+          : '<span class="avatar" style="background:' + avColor(name) + '" aria-hidden="true">' + initials(name) + "</span>";
+        return '<div class="sa-popup-head">' + avatar +
+          '<div class="who"><h3 id="saPopupTitle">' + esc(name) + "</h3><p>" + esc(sub) + "</p></div>" +
+          '<button type="button" class="sa-popup-close" data-sa-popup-close aria-label="Popup band karein">×</button></div>';
+      }
+      var saPopupState = null; /* { kind, id, scrollY, opener } */
+      function saOpenPopup(html, kind, id, opener) {
+        var overlay = $("saPopup");
+        if (!overlay) return;
+        if (!saPopupState) {
+          saPopupState = { kind: kind, id: id, scrollY: window.scrollY || 0, opener: opener || null };
+        } else {
+          saPopupState.kind = kind; saPopupState.id = id;
+          if (opener) saPopupState.opener = opener;
+        }
+        $("saPopupCard").innerHTML = html;
+        overlay.hidden = false;
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        var closeBtn = overlay.querySelector("[data-sa-popup-close]");
+        if (closeBtn) closeBtn.focus();
+      }
+      function saClosePopup() {
+        var overlay = $("saPopup");
+        if (!overlay || !saPopupState) return;
+        var st = saPopupState;
+        saPopupState = null;
+        overlay.classList.remove("open");
+        overlay.hidden = true;
+        $("saPopupCard").innerHTML = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, st.scrollY);
+        if (st.opener && document.contains(st.opener)) st.opener.focus();
+      }
+      function saRefreshPopup() {
+        if (!saPopupState) return;
+        if (saPopupState.kind === "student") saStudentPopup(saPopupState.id);
+        else if (saPopupState.kind === "staff") saStaffPopup(saPopupState.id);
+        else if (saPopupState.kind === "reg") saRegPopup(saPopupState.id);
+      }
+      /* Detail page dobara render ho to search + scroll wahi rahe */
+      function saRefreshDetailPreserve() {
+        if (!saCurrentPage || !$("view-sa-detail").classList.contains("active")) return;
+        var y = window.scrollY || 0;
+        var searchEl = $("saTableSearch");
+        var q = searchEl ? searchEl.value : "";
+        var key = saCurrentPage.key, param = saCurrentPage.param;
+        saOpenDetail(key, param);
+        if (q) {
+          var input = $("saTableSearch");
+          if (input) {
+            input.value = q;
+            var ql = q.trim().toLowerCase();
+            saCurrentPage.filtered = (saCurrentPage.cfg.rows || []).filter(function (r) {
+              return ql === "" || (r.search || "").toLowerCase().indexOf(ql) > -1;
+            });
+            renderSaTableRows();
+          }
+        }
+        window.scrollTo(0, y);
+      }
+
+      function saStudentPopup(roll, opener) {
+        var s = saFindStudent(roll);
+        if (!s) { toast("Student record nahi mila."); return; }
+        var c = classByName(s.cls);
+        var att = attendance[s.roll] || "P";
+        var reg = saFindReg(grNo(s));
+        var adate = reg && reg.adate ? reg.adate : admissionISO(s);
+        var entered = null;
+        (RESULTS[s.cls] || []).forEach(function (r) { if (r.name === s.name) entered = r; });
+        var resultText = "Mid-Term result record abhi nahi hai";
+        if (entered) {
+          var total = entered.eng + entered.math + entered.urdu + entered.sci;
+          var pct = Math.round(total / 4);
+          resultText = "Mid-Term 2026 · " + total + "/400 · " + pct + "% · Grade " + gradeFor(pct)[0];
+        }
+        var atts = attachList(s);
+        var attachHTML = atts.length
+          ? '<div class="sa-attach-list">' + atts.map(function (a) {
+              return '<div class="sa-attach-item"><span style="flex:1;min-width:150px"><b>' + esc(a.name || "Attachment") +
+                "</b><br /><span>" + esc(a.label || "Document") + "</span></span>" +
+                '<button type="button" class="sa-btn" data-sa-popup-attach="' + esc(a.id) + '">Kholein / Dekhein</button></div>';
+            }).join("") + "</div>"
+          : '<p class="sa-popup-note">Is student ke saath abhi koi attachment nahi hai. GR Book mein is entry ke Attachments button se CRC, certificate, Father CNIC ya pic attach ho sakti hai.</p>';
+        var html = saPopupHeadHTML(s.name, s.cls + " · Section A · Roll " + s.roll + " · " + grNo(s), s.photoUrl) +
+          '<div class="sa-popup-body">' +
+          '<div class="sa-popup-badges">' + saFeeBadge(s.feeStatus) + saAttBadge(att) +
+            saBadge("Monthly Fee " + rs(feeFor(s.cls)), "info") + "</div>" +
+          '<div class="sa-popup-grid">' +
+            saField("Father / Guardian", s.father) +
+            saField("Parent Phone", s.phone) +
+            saField("Class / Section", s.cls + " · Section A · " + c.room) +
+            saField("Roll Number", s.roll) +
+            saField("GR Number", grNo(s)) +
+            saField("Admission Date", adate ? fmtDate(adate) : "") +
+            saField("Date of Birth", s.dob ? fmtDate(s.dob) + " · Age " + ageFrom(s.dob) : "") +
+            saField("Class Teacher", c.teacher) +
+            saField("Fee Status (November 2026)", s.feeStatus + " · " + rs(feeFor(s.cls))) +
+            saField("Attendance Today", saAttText(att)) +
+            saField("Result", resultText) +
+            saField("Documents", docNames(s)) +
+          "</div>" +
+          '<h4 class="sa-popup-sec">Attachments' + (atts.length ? " (" + atts.length + ")" : "") + "</h4>" + attachHTML +
+          saCertButtonsHTML("student") +
+          '<div class="sa-popup-actions">' +
+            (s.feeStatus !== "Paid"
+              ? '<button type="button" class="sa-btn green" data-sa-popup-pay="' + esc(s.roll) + '">Record Payment — ' + rs(feeFor(s.cls)) + "</button>" : "") +
+            (s.phone ? '<a class="sa-btn" href="tel:+' + saIntlPhone(s.phone) + '">Call Parent</a>' +
+              '<a class="sa-btn pink" href="https://wa.me/' + saIntlPhone(s.phone) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") +
+            '<button type="button" class="sa-btn orange" data-sa-popup-close>Band Karein ✕</button>' +
+          "</div></div>";
+        saOpenPopup(html, "student", s.roll, opener);
+      }
+      function saRegPopup(regNo, opener) {
+        var r = saFindReg(regNo);
+        if (!r) { toast("GR Book entry nahi mili."); return; }
+        if (r.student) { saStudentPopup(r.student.roll, opener); return; }
+        var atts = attachList(r.ref);
+        var attachHTML = atts.length
+          ? '<div class="sa-attach-list">' + atts.map(function (a) {
+              return '<div class="sa-attach-item"><span style="flex:1;min-width:150px"><b>' + esc(a.name || "Attachment") +
+                "</b><br /><span>" + esc(a.label || "Document") + "</span></span>" +
+                '<button type="button" class="sa-btn" data-sa-popup-attach="' + esc(a.id) + '">Kholein / Dekhein</button></div>';
+            }).join("") + "</div>"
+          : '<p class="sa-popup-note">Is GR Book entry ke saath abhi koi attachment nahi hai.</p>';
+        var html = saPopupHeadHTML(r.name, "GR Book Entry · GR No. " + r.regNo + (r.clsAdmitted ? " · Class " + r.clsAdmitted : ""), r.photoUrl) +
+          '<div class="sa-popup-body">' +
+          '<div class="sa-popup-badges">' + saBadge("GR No. " + r.regNo, "info") +
+            (r.removalDate ? saBadge("Withdrawn " + fmtDate(r.removalDate), "unpaid") : saBadge("Register Entry", "grey")) + "</div>" +
+          '<div class="sa-popup-grid">' +
+            saField("Father's Name", r.father) +
+            saField("Class Admitted", r.clsAdmitted) +
+            saField("Admission Date", r.adate ? fmtDate(r.adate) : "") +
+            saField("Date of Birth", r.dob ? fmtDate(r.dob) : "") +
+            saField("Place of Birth", r.pob) +
+            saField("Last Institution", r.lastSchool) +
+            saField("Religion / Caste", [r.religion, r.caste].filter(Boolean).join(" / ")) +
+            saField("Removal Date", r.removalDate ? fmtDate(r.removalDate) : "") +
+            saField("Cause of Removal", r.cause) +
+            saField("Remarks", r.remarks) +
+          "</div>" +
+          '<p class="sa-popup-note" style="margin-top:12px">Ye naam GR Book (Admission &amp; Withdraw Register) ki entry hai — fee, attendance aur result ka record current student records mein hota hai, is liye un reports mein woh khane khaali line ke saath aayenge.</p>' +
+          '<h4 class="sa-popup-sec">Attachments' + (atts.length ? " (" + atts.length + ")" : "") + "</h4>" + attachHTML +
+          saCertButtonsHTML("reg") +
+          '<div class="sa-popup-actions"><button type="button" class="sa-btn orange" data-sa-popup-close>Band Karein ✕</button></div>' +
+          "</div>";
+        saOpenPopup(html, "reg", String(r.regNo), opener);
+      }
+      function saStaffPopup(key, opener) {
+        var emp = saFindEmp(key);
+        if (!emp) { toast("Staff record nahi mila."); return; }
+        var o = emp.obj;
+        var att = staffAttendance[emp.key] || "P";
+        var html = saPopupHeadHTML(o.name, o.role + (o.cls ? " · " + o.cls : ""), "") +
+          '<div class="sa-popup-body">' +
+          '<div class="sa-popup-badges">' +
+            (o.salPaid ? saBadge("Salary Paid · " + SALARY_MONTH, "paid") : saBadge("Salary Unpaid · " + SALARY_MONTH, "unpaid")) +
+            saAttBadge(att) + saBadge("Monthly Salary " + rs(o.salary || 0), "info") + "</div>" +
+          '<div class="sa-popup-grid">' +
+            saField("Designation / Role", o.role) +
+            saField("Class", o.cls) +
+            saField("Subject", o.subject) +
+            saField("Phone", o.phone) +
+            saField("Email", o.email) +
+            saField("Qualification", o.qual) +
+            saField("Experience", o.exp) +
+            saField("Date of Joining", o.joined ? fmtDate(o.joined) : "") +
+            saField("Monthly Salary", rs(o.salary || 0)) +
+            saField("Salary Status (" + SALARY_MONTH + ")", o.salPaid ? "Paid" : "Unpaid") +
+            saField("Attendance Today", saAttText(att)) +
+          "</div>" +
+          saCertButtonsHTML("staff") +
+          '<div class="sa-popup-actions">' +
+            '<button type="button" class="sa-btn ' + (o.salPaid ? "red" : "green") + '" data-sa-popup-salary="' + esc(emp.key) + '">' +
+              (o.salPaid ? "Mark Salary Unpaid" : "Mark Salary Paid") + " — " + SALARY_MONTH + "</button>" +
+            (o.phone ? '<a class="sa-btn" href="tel:+' + saIntlPhone(o.phone) + '">Call</a>' +
+              '<a class="sa-btn pink" href="https://wa.me/' + saIntlPhone(o.phone) + '" target="_blank" rel="noopener">WhatsApp</a>' : "") +
+            '<button type="button" class="sa-btn orange" data-sa-popup-close>Band Karein ✕</button>' +
+          "</div></div>";
+        saOpenPopup(html, "staff", emp.key, opener);
+      }
+
+      /* ---------- A4 certificates / reports ---------- */
+      function saBlank(w) {
+        return '<span style="display:inline-block;min-width:' + (w || 170) + 'px;border-bottom:1.5px dotted #43524f">&nbsp;</span>';
+      }
+      function saCertPara(html) {
+        return '<p style="font-size:15.5px;line-height:1.85;color:#20302c;margin:0 0 14px;text-align:justify">' + html + "</p>";
+      }
+      function saCertSheet(band, sub, side, info, body, sigs) {
+        return '<div class="a4-sheet"><div class="doc-frame"><div class="doc-inner">' +
+          docHeadHTML(side) +
+          '<div class="doc-band">' + esc(band) + "</div>" +
+          '<div class="doc-sub">' + esc(sub) + "</div>" +
+          '<div class="doc-info">' + info.map(function (f) {
+            return "<div><span>" + esc(f[0]) + "</span><b>" + f[1] + "</b></div>";
+          }).join("") + "</div>" +
+          body +
+          '<div class="doc-sigs">' + sigs.map(function (s) {
+            return "<div><i></i>" + esc(s) + "</div>";
+          }).join("") + "</div>" +
+          '<div class="doc-foot">Shizcon School · English Medium · Play Group to Matric (Class 10) · Session 2026–27</div>' +
+          "</div></div></div>";
+      }
+      function saCertDateSide(ref) {
+        return "Session 2026–27<br />Date: " + esc(fmtDate(todayISO())) + (ref ? "<br />Ref: " + esc(ref) : "");
+      }
+      function saStudentCertData(kind, id) {
+        if (kind === "student") {
+          var s = saFindStudent(id);
+          if (!s) return null;
+          var reg = saFindReg(grNo(s));
+          return {
+            student: s, name: s.name, father: s.father || "", cls: s.cls, section: "Section A",
+            roll: s.roll, gr: grNo(s), phone: s.phone || "", dob: s.dob || "",
+            adate: reg && reg.adate ? reg.adate : admissionISO(s),
+            teacher: classByName(s.cls).teacher, room: classByName(s.cls).room,
+            fee: feeFor(s.cls), feeStatus: s.feeStatus, att: attendance[s.roll] || "P", regOnly: false
+          };
+        }
+        var r = saFindReg(id);
+        if (!r) return null;
+        if (r.student) return saStudentCertData("student", r.student.roll);
+        return {
+          student: null, name: r.name, father: r.father || "", cls: r.clsAdmitted || "",
+          section: "", roll: "", gr: String(r.regNo), phone: "", dob: r.dob || "",
+          adate: r.adate || "", teacher: "", room: "", fee: null, feeStatus: "",
+          att: "", regOnly: true, lastSchool: r.lastSchool || ""
+        };
+      }
+      function saOpenStudentCert(kind, id, type) {
+        var d = saStudentCertData(kind, id);
+        if (!d) { toast("Student record nahi mila."); return; }
+        var slug = d.name.replace(/\s+/g, "-").toLowerCase();
+        var info = [
+          ["Student Name", esc(d.name)],
+          ["Father / Guardian", d.father ? esc(d.father) : saBlank(150)],
+          ["Class", esc(d.cls + (d.section ? " · " + d.section : ""))],
+          ["Roll Number", d.roll ? esc(d.roll) : saBlank(110)],
+          ["GR Number", esc(d.gr)],
+          ["Date of Admission", d.adate ? esc(fmtDate(d.adate)) : saBlank(130)]
+        ];
+        var sheet = "", title = "", file = "";
+        if (type === "character") {
+          title = "Character Certificate — " + d.name;
+          file = "character-certificate-" + slug + ".html";
+          sheet = saCertSheet("Character Certificate", "Shizcon School · Session 2026–27",
+            saCertDateSide("SSMS/CC/" + d.gr), info,
+            saCertPara("This is to certify that <b>" + esc(d.name) + "</b>" +
+              (d.father ? ", whose father's / guardian's name is <b>" + esc(d.father) + "</b>," : ",") +
+              " is a student of <b>" + esc(d.cls) + (d.section ? " (" + esc(d.section) + ")" : "") + "</b> at Shizcon School" +
+              (d.roll ? ", Roll Number <b>" + esc(d.roll) + "</b>," : "") +
+              " GR Number <b>" + esc(d.gr) + "</b>" +
+              (d.adate ? ", admitted to this school on <b>" + esc(fmtDate(d.adate)) + "</b>" : "") + ".") +
+            saCertPara("During the period of study at this school, the student's conduct and character have been found <b>good</b>. " +
+              "The student is obedient, punctual and well-mannered, takes part in class activities with interest, and bears a good moral character.") +
+            saCertPara("This certificate is issued on the request of the parent / guardian for whatever purpose it may serve. " +
+              "We wish <b>" + esc(d.name) + "</b> every success in future studies and life.") +
+            saCertPara("Conduct: <b>Good</b> &nbsp;&nbsp;·&nbsp;&nbsp; Attendance: " +
+              (d.regOnly ? saBlank(150) : "<b>" + esc(saAttText(d.att)) + " (today)</b>")),
+            ["Class Teacher", "Principal", "School Stamp"]);
+        } else if (type === "attendance") {
+          title = "Attendance Report — " + d.name;
+          file = "attendance-report-" + slug + ".html";
+          var rows = [
+            ["Attendance Today (" + fmtDate(todayISO()) + ")", d.regOnly ? saBlank(130) : "<b>" + esc(saAttText(d.att)) + "</b>"],
+            ["Working Days (this month)", saBlank(130)],
+            ["Days Present", saBlank(130)],
+            ["Days Absent", saBlank(130)],
+            ["Days on Leave", saBlank(130)],
+            ["Attendance Percentage", saBlank(130)]
+          ];
+          sheet = saCertSheet("Attendance Report", "Session 2026–27 · " + d.cls,
+            saCertDateSide("SSMS/ATT/" + d.gr), info,
+            saCertPara("This report shows the attendance record of <b>" + esc(d.name) + "</b> of <b>" + esc(d.cls) +
+              "</b> at Shizcon School. The monthly summary below is completed from the class register.") +
+            '<table class="doc-table"><thead><tr><th>Attendance Detail</th><th>Record</th></tr></thead><tbody>' +
+            rows.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + r[1] + "</td></tr>"; }).join("") +
+            "</tbody></table>" +
+            saCertPara("Remarks: " + saBlank(420)),
+            ["Class Teacher", "Principal"]);
+        } else if (type === "fee") {
+          title = "Fee Report — " + d.name;
+          file = "fee-report-" + slug + ".html";
+          var feeRows = d.regOnly
+            ? [["November 2026", saBlank(110), saBlank(130)], [saBlank(150), saBlank(110), saBlank(130)], [saBlank(150), saBlank(110), saBlank(130)]]
+            : [["November 2026", "<b>" + esc(rs(d.fee)) + "</b>",
+                d.feeStatus === "Paid" ? "<b>Paid</b>" : "<b>Unpaid (" + esc(d.feeStatus) + ")</b>"],
+               [saBlank(150), saBlank(110), saBlank(130)], [saBlank(150), saBlank(110), saBlank(130)]];
+          sheet = saCertSheet("Fee Report", "Session 2026–27 · " + d.cls,
+            saCertDateSide("SSMS/FEE/" + d.gr),
+            info.concat([["Monthly Fee", d.regOnly ? saBlank(110) : esc(rs(d.fee))],
+                         ["Guardian Phone", d.phone ? esc(d.phone) : saBlank(130)]]),
+            saCertPara("This report shows the fee record of <b>" + esc(d.name) + "</b> of <b>" + esc(d.cls) +
+              "</b> at Shizcon School." +
+              (d.regOnly ? "" : " The monthly fee for " + esc(d.cls) + " is <b>" + esc(rs(d.fee)) +
+                "</b>, and the November 2026 fee status is <b>" +
+                (d.feeStatus === "Paid" ? "Paid" : "Unpaid (" + esc(d.feeStatus) + ")") + "</b>.")) +
+            '<table class="doc-table"><thead><tr><th>Month</th><th>Fee Amount</th><th>Status</th></tr></thead><tbody>' +
+            feeRows.map(function (r) {
+              return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+            }).join("") + "</tbody></table>" +
+            (d.regOnly ? "" : saCertPara("Balance due for November 2026: <b>" +
+              esc(d.feeStatus === "Paid" ? "Rs 0 — fee cleared" : rs(d.fee)) + "</b>. Fee due date: 10 November 2026.")) +
+            saCertPara("Received by: " + saBlank(200) + " &nbsp;&nbsp; Receipt No.: " + saBlank(140)),
+            ["Accountant", "Principal"]);
+        } else if (type === "result") {
+          title = "Result Card — " + d.name;
+          file = "result-card-" + slug + ".html";
+          if (d.student) {
+            var entry = null;
+            resultEntries(d.cls).forEach(function (x) {
+              if (x.roll === d.roll || x.r.name === d.name) entry = x;
+            });
+            sheet = entry ? buildResultCard(d.cls, entry) : "";
+          }
+          if (!sheet) {
+            var subs = ["English", "Mathematics", "Urdu", "Science"];
+            sheet = saCertSheet("Report Card", "Mid-Term Examination 2026",
+              saCertDateSide("SSMS/RC/" + d.gr), info,
+              '<table class="doc-table"><thead><tr><th class="num">S.No</th><th>Subject</th><th class="num">Total Marks</th><th class="num">Marks Obtained</th><th class="num">Grade</th></tr></thead><tbody>' +
+              subs.map(function (sname, i) {
+                return "<tr><td class='num'>" + (i + 1) + "</td><td><b>" + sname + "</b></td><td class='num'>100</td><td class='num'>" + saBlank(70) + "</td><td class='num'>" + saBlank(60) + "</td></tr>";
+              }).join("") + "</tbody></table>" +
+              saCertPara("Total Marks: <b>400</b> &nbsp;&nbsp;·&nbsp;&nbsp; Obtained: " + saBlank(90) +
+                " &nbsp;&nbsp;·&nbsp;&nbsp; Percentage: " + saBlank(80) + " &nbsp;&nbsp;·&nbsp;&nbsp; Position: " + saBlank(80)) +
+              saCertPara("Teacher's Remarks: " + saBlank(420)),
+              ["Class Teacher", "Principal", "Parent's Signature"]);
+          }
+        }
+        if (!sheet) return;
+        printCards(title, sheet, file,
+          "A4 certificate page naye tab mein khulega — wahan Ctrl+P dabayein. PDF chahiye to print dialog mein printer ki jagah “Save as PDF” chunein. Jo khana khaali line ke saath hai, woh haath se bhar lein.");
+      }
+      function saOpenStaffCert(key, type) {
+        var emp = saFindEmp(key);
+        if (!emp) { toast("Staff record nahi mila."); return; }
+        var o = emp.obj;
+        var att = staffAttendance[emp.key] || "P";
+        var slug = o.name.replace(/^(Miss|Mr\.|Mrs\.)\s+/i, "").replace(/\s+/g, "-").toLowerCase();
+        var info = [
+          ["Name", esc(o.name)],
+          ["Designation", esc(o.role)],
+          ["Class / Subject", esc([o.cls, o.subject].filter(Boolean).join(" · ") || "—")],
+          ["Qualification", o.qual ? esc(o.qual) : saBlank(150)],
+          ["Date of Joining", o.joined ? esc(fmtDate(o.joined)) : saBlank(130)],
+          ["Phone", o.phone ? esc(o.phone) : saBlank(130)]
+        ];
+        var sheet = "", title = "", file = "";
+        if (type === "experience") {
+          title = "Experience Certificate — " + o.name;
+          file = "experience-certificate-" + slug + ".html";
+          sheet = saCertSheet("Experience Certificate", "Shizcon School · Session 2026–27",
+            saCertDateSide("SSMS/EXP/" + emp.key.toUpperCase()), info,
+            saCertPara("This is to certify that <b>" + esc(o.name) + "</b> has been serving at Shizcon School as <b>" +
+              esc(o.role) + "</b>" +
+              (o.joined ? " since <b>" + esc(fmtDate(o.joined)) + "</b>" : " since " + saBlank(150)) +
+              (o.exp ? " (total experience: <b>" + esc(o.exp) + "</b>)" : "") + ".") +
+            (o.subject ? saCertPara("During this period, " + esc(o.name) + " has been teaching <b>" + esc(o.subject) +
+              "</b>" + (o.cls ? " to <b>" + esc(o.cls) + "</b>" : "") +
+              " and has performed all assigned duties with dedication, punctuality and a professional attitude towards students, parents and colleagues.")
+              : saCertPara("During this period, " + esc(o.name) +
+                " has performed all assigned duties with dedication, punctuality and a responsible attitude towards the school, students and colleagues.")) +
+            saCertPara("We appreciate the services of <b>" + esc(o.name) +
+              "</b> to Shizcon School and wish continued success in future endeavours. " +
+              "This certificate is issued on request for whatever purpose it may serve."),
+            [/principal/i.test(o.role) ? "School Owner / Management" : "Principal", "School Stamp"]);
+        } else if (type === "salary") {
+          title = "Salary Report — " + o.name;
+          file = "salary-report-" + slug + ".html";
+          sheet = saCertSheet("Salary Report", SALARY_MONTH + " · Session 2026–27",
+            saCertDateSide("SSMS/SAL/" + emp.key.toUpperCase()), info,
+            saCertPara("This report shows the salary record of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
+              ") at Shizcon School for <b>" + esc(SALARY_MONTH) + "</b>.") +
+            '<table class="doc-table"><thead><tr><th>Salary Detail</th><th>Amount / Status</th></tr></thead><tbody>' +
+            "<tr><td><b>Monthly Salary</b></td><td><b>" + esc(rs(o.salary || 0)) + "</b></td></tr>" +
+            "<tr><td><b>Status — " + esc(SALARY_MONTH) + "</b></td><td><b>" + (o.salPaid ? "Paid" : "Unpaid") + "</b></td></tr>" +
+            "<tr><td><b>Annual Equivalent (12 × monthly)</b></td><td>" + esc(rs((o.salary || 0) * 12)) + "</td></tr>" +
+            "<tr><td><b>Allowances</b></td><td>" + saBlank(150) + "</td></tr>" +
+            "<tr><td><b>Deductions</b></td><td>" + saBlank(150) + "</td></tr>" +
+            "<tr><td><b>Net Payable</b></td><td>" + saBlank(150) + "</td></tr>" +
+            "</tbody></table>" +
+            saCertPara("Paid on: " + saBlank(160) + " &nbsp;&nbsp; Received by: " + saBlank(200)),
+            ["Accountant", "Principal", "Employee's Signature"]);
+        } else if (type === "performance") {
+          title = "Teacher Performance Report — " + o.name;
+          file = "performance-report-" + slug + ".html";
+          var avgText = saBlank(150);
+          var enteredRows = o.cls ? (RESULTS[o.cls] || []) : [];
+          if (enteredRows.length) {
+            var avg = Math.round(enteredRows.reduce(function (a, r) {
+              return a + (r.eng + r.math + r.urdu + r.sci) / 4;
+            }, 0) / enteredRows.length);
+            avgText = "<b>" + avg + "%</b> (Mid-Term 2026, " + enteredRows.length + " entered results)";
+          }
+          var criteria = o.subject
+            ? ["Lesson Planning & Preparation", "Classroom Management", "Teaching Quality & Subject Command",
+               "Student Progress & Assessment", "Punctuality & Attendance", "Parent Communication"]
+            : ["Work Quality", "Punctuality & Attendance", "Responsibility & Discipline",
+               "Behaviour with Students & Staff", "Cooperation with Management"];
+          sheet = saCertSheet("Teacher Performance Report", "Session 2026–27 · " + (o.cls || o.role),
+            saCertDateSide("SSMS/PERF/" + emp.key.toUpperCase()), info,
+            saCertPara("This report summarises the performance of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
+              ") at Shizcon School" + (o.exp ? ", with <b>" + esc(o.exp) + "</b> of experience" : "") +
+              ". Attendance today: <b>" + esc(saAttText(att)) + "</b>." +
+              (o.cls ? " Class result average: " + avgText + "." : "")) +
+            '<table class="doc-table"><thead><tr><th>Performance Area</th><th>Rating (out of 10)</th><th>Remarks</th></tr></thead><tbody>' +
+            criteria.map(function (cr) {
+              return "<tr><td><b>" + esc(cr) + "</b></td><td>" + saBlank(80) + "</td><td>" + saBlank(170) + "</td></tr>";
+            }).join("") + "</tbody></table>" +
+            saCertPara("Overall Grade: " + saBlank(120) + " &nbsp;&nbsp;·&nbsp;&nbsp; Overall Remarks: " + saBlank(300)),
+            ["Principal", "School Stamp"]);
+        } else if (type === "attendance") {
+          title = "Attendance Report — " + o.name;
+          file = "staff-attendance-report-" + slug + ".html";
+          var arows = [
+            ["Attendance Today (" + fmtDate(todayISO()) + ")", "<b>" + esc(saAttText(att)) + "</b>"],
+            ["Working Days (this month)", saBlank(130)],
+            ["Days Present", saBlank(130)],
+            ["Days Absent", saBlank(130)],
+            ["Days on Leave", saBlank(130)],
+            ["Attendance Percentage", saBlank(130)]
+          ];
+          sheet = saCertSheet("Attendance Report", "Staff · Session 2026–27",
+            saCertDateSide("SSMS/SATT/" + emp.key.toUpperCase()), info,
+            saCertPara("This report shows the attendance record of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
+              ") at Shizcon School. The monthly summary below is completed from the staff register.") +
+            '<table class="doc-table"><thead><tr><th>Attendance Detail</th><th>Record</th></tr></thead><tbody>' +
+            arows.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + r[1] + "</td></tr>"; }).join("") +
+            "</tbody></table>" +
+            saCertPara("Remarks: " + saBlank(420)),
+            ["Principal", "School Stamp"]);
+        }
+        if (!sheet) return;
+        printCards(title, sheet, file,
+          "A4 certificate page naye tab mein khulega — wahan Ctrl+P dabayein. PDF chahiye to print dialog mein printer ki jagah “Save as PDF” chunein. Jo khana khaali line ke saath hai, woh haath se bhar lein.");
+      }
+      function saOpenCert(kind, id, type) {
+        if (kind === "staff") saOpenStaffCert(id, type);
+        else saOpenStudentCert(kind, id, type);
+      }
+
+      /* Popup + certificate ke tamam click/change yahin sambhalte hain */
+      document.addEventListener("click", function (e) {
+        if (currentRole !== "superadmin") return;
+        var overlay = $("saPopup");
+        if (overlay && saPopupState && e.target === overlay) { saClosePopup(); return; }
+        var close = e.target.closest("[data-sa-popup-close]");
+        if (close && saPopupState) { saClosePopup(); return; }
+        var pay = e.target.closest("[data-sa-popup-pay]");
+        if (pay) { saRecordPayment(pay.getAttribute("data-sa-popup-pay")); saRefreshPopup(); return; }
+        var sal = e.target.closest("[data-sa-popup-salary]");
+        if (sal) {
+          var emp = saFindEmp(sal.getAttribute("data-sa-popup-salary"));
+          if (emp) {
+            emp.obj.salPaid = !emp.obj.salPaid;
+            saTodayLog("expense", emp.obj.salPaid ? (emp.obj.salary || 0) : -(emp.obj.salary || 0));
+            renderBudget();
+            toast(emp.obj.name + " — salary " + (emp.obj.salPaid ? "Paid" : "Unpaid") + " mark ho gayi (" + SALARY_MONTH + ") ✓");
+            saRefreshDetailPreserve();
+            saRefreshPopup();
+          }
+          return;
+        }
+        var certBtn = e.target.closest("[data-sa-popup-cert]");
+        if (certBtn && saPopupState) {
+          saOpenCert(saPopupState.kind, saPopupState.id, certBtn.getAttribute("data-sa-popup-cert"));
+          return;
+        }
+        var attBtn = e.target.closest("[data-sa-popup-attach]");
+        if (attBtn && saPopupState) {
+          var ref = null;
+          if (saPopupState.kind === "student") ref = saFindStudent(saPopupState.id);
+          else if (saPopupState.kind === "reg") { var rr = saFindReg(saPopupState.id); ref = rr ? rr.ref : null; }
+          if (ref) {
+            attachCtx = { kind: "gr", key: "", src: "", ref: ref, title: "" };
+            attachView(attBtn.getAttribute("data-sa-popup-attach"));
+          }
+          return;
+        }
+        var stu = e.target.closest("[data-sa-popup-student]");
+        if (stu) { saStudentPopup(stu.getAttribute("data-sa-popup-student"), stu); return; }
+        var stf = e.target.closest("[data-sa-popup-staff]");
+        if (stf) { saStaffPopup(stf.getAttribute("data-sa-popup-staff"), stf); return; }
+        var regBtn = e.target.closest("[data-sa-popup-reg]");
+        if (regBtn) { saRegPopup(regBtn.getAttribute("data-sa-popup-reg"), regBtn); return; }
+      });
+      document.addEventListener("change", function (e) {
+        var sel = e.target.closest ? e.target.closest("[data-sa-cert-kind]") : null;
+        if (!sel || currentRole !== "superadmin") return;
+        var type = sel.value;
+        sel.value = "";
+        if (!type) return;
+        saOpenCert(sel.getAttribute("data-sa-cert-kind"), sel.getAttribute("data-sa-cert-id"), type);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !saPopupState) return;
+        /* Upar khula print preview / attachment viewer pehle band ho */
+        if ($("printOverlay").classList.contains("open")) return;
+        if ($("grAttachViewer").classList.contains("open")) return;
+        saClosePopup();
+      });
 
       /* ---------- Detail page builders (asal SSMS data) ---------- */
       var SA_PAGES = {
@@ -7219,23 +7914,26 @@
             rows: rows.map(function (r, i) {
               return {
                 idx: i, reg: r,
+                cert: r.student ? { kind: "student", id: r.student.roll } : { kind: "reg", id: String(r.regNo) },
                 search: r.regNo + " " + r.name + " " + (r.father || "") + " " + (r.clsAdmitted || ""),
                 cells: [
                   "<b>" + esc(r.regNo) + "</b>",
-                  saPerson(r.name, r.student ? "Roll " + r.student.roll : "GR Book entry"),
+                  r.student ? saStudentPerson(r.student)
+                    : saPerson(r.name, "GR Book entry", 'data-sa-popup-reg="' + esc(r.regNo) + '"'),
                   esc(r.father || "—"),
                   esc(r.student ? r.student.cls : (r.clsAdmitted || "—")),
                   esc(r.adate ? fmtDate(r.adate) : "—"),
                   esc(r.lastSchool || "—")
                 ],
                 csv: [r.regNo, r.name, r.father || "", r.student ? r.student.cls : (r.clsAdmitted || ""), r.adate || "", r.lastSchool || ""],
-                actions: r.student
-                  ? [{ v: "profile", label: "View Profile" }, { v: "grbook", label: "Open GR Book" }]
-                  : [{ v: "grbook", label: "Open GR Book" }]
+                actions: [{ v: "profile", label: "View Profile" }, { v: "grbook", label: "Open GR Book" }]
               };
             }),
             onAction: function (value, row) {
-              if (value === "profile" && row.reg.student) saOpenDetail("student-profile", row.reg.student.roll);
+              if (value === "profile") {
+                if (row.reg.student) saStudentPopup(row.reg.student.roll);
+                else saRegPopup(row.reg.regNo);
+              }
               else if (value === "grbook") { saActiveKey = "grbook"; renderSaNav(); showView("grbook"); }
             }
           };
@@ -7318,7 +8016,7 @@
               return {
                 idx: i, cls: c.name,
                 search: c.name + " " + c.teacher + " " + nextOf[c.name],
-                cells: ["<b>" + esc(c.name) + "</b>", String(c.strength), esc(c.teacher), esc(nextOf[c.name])],
+                cells: ["<b>" + esc(c.name) + "</b>", String(c.strength), saTeacherBtn(c.teacher), esc(nextOf[c.name])],
                 csv: [c.name, c.strength, c.teacher, nextOf[c.name]],
                 actions: [{ v: "results", label: "Open Results" }, { v: "classes", label: "Open Classes" }]
               };
@@ -7358,10 +8056,10 @@
             rows: list.map(function (x, i) {
               var iso = x.next.getFullYear() + "-" + String(x.next.getMonth() + 1).padStart(2, "0") + "-" + String(x.next.getDate()).padStart(2, "0");
               return {
-                idx: i, student: x.s,
+                idx: i, student: x.s, cert: { kind: "student", id: x.s.roll },
                 search: x.s.name + " " + x.s.cls + " " + x.s.dob,
                 cells: [
-                  saPerson(x.s.name, "Roll " + x.s.roll), esc(x.s.cls),
+                  saStudentPerson(x.s), esc(x.s.cls),
                   esc(fmtDate(x.s.dob)), esc(ageFrom(x.s.dob) + " years"), "<b>" + esc(fmtDate(iso)) + "</b>"
                 ],
                 csv: [x.s.name, x.s.cls, x.s.dob, ageFrom(x.s.dob), iso],
@@ -7391,17 +8089,25 @@
             rows: rows.map(function (r, i) {
               return {
                 idx: i, reg: r,
+                cert: r.student ? { kind: "student", id: r.student.roll } : { kind: "reg", id: String(r.regNo) },
                 search: r.regNo + " " + r.name + " " + (r.father || ""),
                 cells: [
-                  "<b>" + esc(r.regNo) + "</b>", saPerson(r.name, r.student ? "Roll " + r.student.roll : "GR Book entry"),
+                  "<b>" + esc(r.regNo) + "</b>",
+                  r.student ? saStudentPerson(r.student)
+                    : saPerson(r.name, "GR Book entry", 'data-sa-popup-reg="' + esc(r.regNo) + '"'),
                   esc(r.father || "—"), esc(r.removalClass || (r.student ? r.student.cls : (r.clsAdmitted || "—"))),
                   esc(r.removalDate ? fmtDate(r.removalDate) : "—"), esc(r.cause || "—")
                 ],
                 csv: [r.regNo, r.name, r.father || "", r.removalClass || "", r.removalDate || "", r.cause || ""],
-                actions: [{ v: "grbook", label: "Open GR Book" }]
+                actions: [{ v: "profile", label: "View Profile" }, { v: "grbook", label: "Open GR Book" }]
               };
             }),
-            onAction: function () { saActiveKey = "grbook"; renderSaNav(); showView("grbook"); }
+            onAction: function (value, row) {
+              if (value === "profile") {
+                if (row.reg.student) saStudentPopup(row.reg.student.roll);
+                else saRegPopup(row.reg.regNo);
+              } else { saActiveKey = "grbook"; renderSaNav(); showView("grbook"); }
+            }
           };
         },
         "student-reports": function () {
@@ -7425,7 +8131,7 @@
                 cells: [
                   "<b>" + esc(c.name) + "</b>", String(c.strength), String(recs.length), rs(c.fee),
                   saBadge(String(paid) + " Paid", "paid"), saBadge(String(recs.length - paid) + " Unpaid", recs.length - paid ? "unpaid" : "grey"),
-                  esc(c.teacher)
+                  saTeacherBtn(c.teacher)
                 ],
                 csv: [c.name, c.strength, recs.length, c.fee, paid, recs.length - paid, c.teacher],
                 actions: [{ v: "students", label: "View Students" }, { v: "attendance", label: "Mark Attendance" }]
@@ -7470,7 +8176,10 @@
                 cells: [
                   saPerson(p.father, p.children.length + (p.children.length === 1 ? " child" : " children")),
                   esc(p.phone),
-                  esc(p.children.map(function (c) { return c.name; }).join(", ")),
+                  p.children.map(function (c) {
+                    return '<button type="button" class="sa-name-link" data-sa-popup-student="' + esc(c.roll) +
+                      '" aria-label="Detail popup kholein — ' + esc(c.name) + '">' + esc(c.name) + "</button>";
+                  }).join(", "),
                   esc(p.children.map(function (c) { return c.cls; }).join(", ")),
                   unpaid ? saBadge(unpaid + " Unpaid", "unpaid") : saBadge("All Paid", "paid")
                 ],
@@ -7507,20 +8216,21 @@
             rows: list.map(function (e, i) {
               var o = e.obj;
               return {
-                idx: i, emp: e,
+                idx: i, emp: e, cert: { kind: "staff", id: e.key },
                 search: o.name + " " + o.role + " " + (o.subject || "") + " " + (o.cls || ""),
                 cells: [
-                  saPerson(o.name, o.email || o.role), esc(o.role),
+                  saStaffPerson(e), esc(o.role),
                   esc(o.cls ? o.cls + (o.subject ? " · " + o.subject : "") : (o.subject || "—")),
                   esc(o.phone || "—"), rs(o.salary || 0),
                   o.salPaid ? saBadge("Paid", "paid") : saBadge("Unpaid", "unpaid")
                 ],
                 csv: [o.name, o.role, o.cls || "", o.subject || "", o.phone || "", o.salary || 0, o.salPaid ? "Paid" : "Unpaid"],
-                actions: [{ v: "hr", label: "Open HR / Payroll" }, { v: "salary", label: "Salary Management" }]
+                actions: [{ v: "profile", label: "View Profile" }, { v: "hr", label: "Open HR / Payroll" }, { v: "salary", label: "Salary Management" }]
               };
             }),
-            onAction: function (value) {
-              if (value === "hr") saGo("view:teachers#budget", "hr-payroll");
+            onAction: function (value, row) {
+              if (value === "profile") saStaffPopup(row.emp.key);
+              else if (value === "hr") saGo("view:teachers#budget", "hr-payroll");
               else saGo("detail:salary-loan", "salary-loan");
             }
           };
@@ -7541,21 +8251,24 @@
             cols: ["Accountant / Office Staff", "Role", "Monthly Salary", "Salary Status", "Action"],
             hasAction: true,
             rows: list.map(function (o, i) {
+              var emp = { key: "s" + STAFF.indexOf(o), obj: o };
               return {
-                idx: i,
+                idx: i, emp: emp, cert: { kind: "staff", id: emp.key },
                 search: o.name + " " + o.role,
-                cells: [saPerson(o.name, o.role), esc(o.role), rs(o.salary || 0),
+                cells: [saStaffPerson(emp, o.role), esc(o.role), rs(o.salary || 0),
                   o.salPaid ? saBadge("Paid", "paid") : saBadge("Unpaid", "unpaid")],
                 csv: [o.name, o.role, o.salary || 0, o.salPaid ? "Paid" : "Unpaid"],
                 actions: [
+                  { v: "profile", label: "View Profile" },
                   { v: "balancesheet", label: "Print Balancesheet" },
                   { v: "fees", label: "Fee Payment" },
                   { v: "salary", label: "Salary Management" }
                 ]
               };
             }),
-            onAction: function (value) {
-              if (value === "balancesheet") saGo("detail:balancesheet", "balancesheet");
+            onAction: function (value, row) {
+              if (value === "profile") saStaffPopup(row.emp.key);
+              else if (value === "balancesheet") saGo("detail:balancesheet", "balancesheet");
               else if (value === "fees") saGo("detail:fee-payment", "fee-payment");
               else saGo("detail:salary-loan", "salary-loan");
             }
@@ -7575,19 +8288,27 @@
             ],
             extraHTML: '<div class="sa-btn-row" style="margin:0 0 4px"><button type="button" class="sa-btn pink" data-sa-go="view:t-parents" data-sa-key="parent-complaints">Parents Report Bhejein</button>' +
               '<button type="button" class="sa-btn" data-sa-go="view:notices" data-sa-key="notices">Notice Board</button></div>',
-            cols: ["Student", "Class", "Report Type", "Performance", "Remarks", "Sent By", "Date"],
+            cols: ["Student", "Class", "Report Type", "Performance", "Remarks", "Sent By", "Date", "Action"],
+            hasAction: true,
             rows: list.map(function (r, i) {
+              var stu = r.roll ? saFindStudent(r.roll) : null;
               return {
-                idx: i,
+                idx: i, student: stu,
+                cert: stu ? { kind: "student", id: stu.roll } : null,
                 search: (r.name || "") + " " + (r.cls || "") + " " + (r.type || "") + " " + (r.remarks || ""),
                 cells: [
-                  saPerson(r.name || "—", r.roll || ""), esc(r.cls || "—"), esc(r.type || "Progress Report"),
+                  stu ? saStudentPerson(stu) : saPerson(r.name || "—", r.roll || ""),
+                  esc(r.cls || "—"), esc(r.type || "Progress Report"),
                   esc(r.rating || "—"), esc(r.remarks || ""), esc(r.by || "—"),
                   esc(r.date ? fmtDate(r.date) : "—")
                 ],
-                csv: [r.name || "", r.cls || "", r.type || "", r.rating || "", r.remarks || "", r.by || "", r.date || ""]
+                csv: [r.name || "", r.cls || "", r.type || "", r.rating || "", r.remarks || "", r.by || "", r.date || ""],
+                actions: stu ? [{ v: "profile", label: "View Profile" }] : []
               };
-            })
+            }),
+            onAction: function (value, row) {
+              if (value === "profile" && row.student) saStudentPopup(row.student.roll);
+            }
           };
         },
 
@@ -7607,7 +8328,7 @@
               return {
                 idx: i, cls: c.name,
                 search: c.name + " " + c.room + " " + c.teacher,
-                cells: ["<b>" + esc(c.name) + "</b>", "A", esc(c.room), String(c.strength), esc(c.teacher), rs(c.fee)],
+                cells: ["<b>" + esc(c.name) + "</b>", "A", esc(c.room), String(c.strength), saTeacherBtn(c.teacher), rs(c.fee)],
                 csv: [c.name, "A", c.room, c.strength, c.teacher, c.fee],
                 actions: [
                   { v: "students", label: "View Students" },
@@ -7689,11 +8410,12 @@
               var st = staffAttendance[e.key] || "P";
               var badge = st === "A" ? saBadge("Absent", "unpaid") : st === "L" ? saBadge("Leave", "pending") : saBadge("Present", "paid");
               return {
-                idx: i, emp: e,
+                idx: i, emp: e, cert: { kind: "staff", id: e.key },
                 search: e.obj.name + " " + e.obj.role + " " + st,
-                cells: [saPerson(e.obj.name, e.obj.role), esc(e.obj.role), badge],
+                cells: [saStaffPerson(e, e.obj.role), esc(e.obj.role), badge],
                 csv: [e.obj.name, e.obj.role, st === "A" ? "Absent" : st === "L" ? "Leave" : "Present"],
                 actions: [
+                  { v: "profile", label: "View Profile" },
                   { v: "P", label: "Mark Present" },
                   { v: "A", label: "Mark Absent" },
                   { v: "L", label: "Mark Leave" }
@@ -7701,10 +8423,12 @@
               };
             }),
             onAction: function (value, row) {
+              if (value === "profile") { saStaffPopup(row.emp.key); return; }
               staffAttendance[row.emp.key] = value;
               try { ssmsSave(); } catch (e) { /* autosave dobara try karega */ }
               toast(row.emp.obj.name + " — " + (value === "A" ? "Absent" : value === "L" ? "Leave" : "Present") + " mark ho gaya ✓");
-              saOpenDetail("staff-attendance");
+              saRefreshDetailPreserve();
+              renderSaDashboard();
             }
           };
         },
@@ -7726,7 +8450,7 @@
               return {
                 idx: i, cls: c.name,
                 search: c.name + " " + c.teacher + " " + c.room,
-                cells: ["<b>" + esc(c.name) + "</b>", esc(c.room), esc(c.teacher), "7",
+                cells: ["<b>" + esc(c.name) + "</b>", esc(c.room), saTeacherBtn(c.teacher), "7",
                   has ? saBadge("Available", "paid") : saBadge("Not Set", "grey")],
                 csv: [c.name, c.room, c.teacher, 7, has ? "Available" : "Not set"],
                 actions: has ? [{ v: "timetable", label: "Open Timetable" }] : [{ v: "add", label: "Add Timetable" }]
@@ -7758,7 +8482,7 @@
               return {
                 idx: i, cls: c.name,
                 search: c.name + " " + c.teacher,
-                cells: ["<b>" + esc(c.name) + "</b>", esc(c.room), esc(c.teacher),
+                cells: ["<b>" + esc(c.name) + "</b>", esc(c.room), saTeacherBtn(c.teacher),
                   has ? saBadge("Ready", "paid") : saBadge("Pending", "pending")],
                 csv: [c.name, c.room, c.teacher, has ? "Ready" : "Pending"],
                 actions: [{ v: "timetable", label: has ? "Open Timetable" : "Open Timetable Section" }]
@@ -7901,15 +8625,18 @@
             rows: list.map(function (e, i) {
               var o = e.obj;
               return {
-                idx: i,
+                idx: i, emp: e, cert: { kind: "staff", id: e.key },
                 search: o.name + " " + o.role + " salary",
-                cells: [saPerson(o.name, o.role), esc(o.role), esc(SALARY_MONTH), rs(o.salary || 0),
+                cells: [saStaffPerson(e, o.role), esc(o.role), esc(SALARY_MONTH), rs(o.salary || 0),
                   o.salPaid ? saBadge("Paid", "paid") : saBadge("Unpaid", "unpaid")],
                 csv: [o.name, o.role, SALARY_MONTH, o.salary || 0, o.salPaid ? "Paid" : "Unpaid"],
-                actions: [{ v: "salary", label: "Salary Management" }]
+                actions: [{ v: "profile", label: "View Profile" }, { v: "salary", label: "Salary Management" }]
               };
             }),
-            onAction: function () { saGo("detail:salary-loan", "salary-loan"); }
+            onAction: function (value, row) {
+              if (value === "profile") saStaffPopup(row.emp.key);
+              else saGo("detail:salary-loan", "salary-loan");
+            }
           };
         },
         "salary-loan": function () {
@@ -7930,22 +8657,23 @@
             rows: list.map(function (e, i) {
               var o = e.obj;
               return {
-                idx: i, emp: e,
+                idx: i, emp: e, cert: { kind: "staff", id: e.key },
                 search: o.name + " " + o.role + " " + (o.salPaid ? "paid" : "unpaid"),
-                cells: [saPerson(o.name, o.role), esc(o.role), esc(SALARY_MONTH), rs(o.salary || 0),
+                cells: [saStaffPerson(e, o.role), esc(o.role), esc(SALARY_MONTH), rs(o.salary || 0),
                   o.salPaid ? saBadge("Paid", "paid") : saBadge("Unpaid", "unpaid")],
                 csv: [o.name, o.role, SALARY_MONTH, o.salary || 0, o.salPaid ? "Paid" : "Unpaid"],
-                actions: [{ v: "toggle", label: o.salPaid ? "Mark Unpaid" : "Mark Paid" }, { v: "hr", label: "Open HR / Payroll" }]
+                actions: [{ v: "profile", label: "View Profile" }, { v: "toggle", label: o.salPaid ? "Mark Unpaid" : "Mark Paid" }, { v: "hr", label: "Open HR / Payroll" }]
               };
             }),
             onAction: function (value, row) {
+              if (value === "profile") { saStaffPopup(row.emp.key); return; }
               if (value === "hr") { saGo("view:teachers#budget", "hr-payroll"); return; }
               var o = row.emp.obj;
               o.salPaid = !o.salPaid;
               saTodayLog("expense", o.salPaid ? (o.salary || 0) : -(o.salary || 0));
               renderBudget();
               toast(o.name + " — salary " + (o.salPaid ? "Paid" : "Unpaid") + " mark ho gayi (" + SALARY_MONTH + ") ✓");
-              saOpenDetail("salary-loan");
+              saRefreshDetailPreserve();
             }
           };
         },
@@ -8158,8 +8886,8 @@
             if (!b) return;
             saHideSearch();
             input.value = "";
-            saActiveKey = "student-info"; renderSaNav();
-            saOpenDetail("student-profile", b.getAttribute("data-sa-student"));
+            /* Search se bhi detail POPUP mein khulti hai, page wahi rehta hai */
+            saStudentPopup(b.getAttribute("data-sa-student"));
           });
           document.addEventListener("click", function (e) {
             if (!e.target.closest(".sa-search")) saHideSearch();
@@ -8170,8 +8898,7 @@
           var matches = saSearchMatches(input.value);
           if (matches.length) {
             saHideSearch(); input.value = "";
-            saActiveKey = "student-info"; renderSaNav();
-            saOpenDetail("student-profile", matches[0].roll);
+            saStudentPopup(matches[0].roll);
           } else {
             toast("Koi student nahi mila — naam, roll ya GR number check karein.");
           }
