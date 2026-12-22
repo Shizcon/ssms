@@ -85,10 +85,11 @@
         position: sticky; top: 10px; z-index: 40;
         display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
         margin-bottom: 16px; padding: 6px;
-        background: rgba(8, 17, 38, .55);
-        border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
-        backdrop-filter: blur(14px) saturate(1.3);
-        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        background: linear-gradient(120deg, rgba(255, 255, 255, .12), rgba(8, 17, 38, .5) 55%, rgba(45, 212, 191, .10));
+        border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+        backdrop-filter: blur(16px) saturate(1.4);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        box-shadow: 0 16px 32px -18px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .3);
       }
       .topbar .grow { flex: 1; min-width: 8px; }
       .topbar .admin-chip { box-shadow: none; min-width: 0; }
@@ -718,7 +719,8 @@
       .role-note b { color: #fff; }
 
       /* ---------- Remote home — button system after login ----------
-         Tall white remote (like a TV remote) on the Glass Tilt stage:
+         Tall frosted-glass remote (like a TV remote) on the Glass Tilt
+         stage: translucent panel with backdrop blur over the deep navy,
          yellow power button (logout), big blue OK, then a 2-column grid
          of big solid-colour buttons, one per real section of the role. */
       .remote-stage { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
@@ -727,13 +729,29 @@
       .remote-copy p { color: var(--ink-2); font-weight: 700; margin: 10px 0 0; max-width: 46ch; }
       .remote-legend { display: none; list-style: none; margin: 26px 0 0; padding: 0; }
       .remote {
+        position: relative;
         width: min(430px, 100%); margin: 0 auto; text-align: center;
-        background: linear-gradient(180deg, #ffffff, #eef2f9); color: #141a26;
-        border: 2.5px solid #141a26; border-radius: 110px 110px 46px 46px;
+        background:
+          linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 42%, rgba(45, 212, 191, .07) 78%, rgba(245, 158, 11, .08));
+        color: #f2f6ff;
+        border: 1.5px solid rgba(255, 255, 255, .38); border-radius: 110px 110px 46px 46px;
         padding: 30px 22px 24px;
-        box-shadow: 0 34px 60px -18px rgba(0, 0, 0, .65), inset 0 2px 0 #ffffff;
+        backdrop-filter: blur(18px) saturate(1.45);
+        -webkit-backdrop-filter: blur(18px) saturate(1.45);
+        box-shadow:
+          0 34px 60px -18px rgba(0, 0, 0, .65),
+          -18px -10px 44px -22px rgba(45, 212, 191, .5),
+          18px 22px 48px -22px rgba(245, 158, 11, .45),
+          inset 0 1px 0 rgba(255, 255, 255, .45),
+          inset 0 -1px 0 rgba(255, 255, 255, .12);
         transition: transform .35s ease;
       }
+      /* Diagonal sheen across the glass, under the buttons */
+      .remote::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        background: linear-gradient(115deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .04) 34%, transparent 55%);
+      }
+      .remote > * { position: relative; z-index: 1; }
       .remote-led { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; margin: 0 auto 14px; box-shadow: 0 0 10px rgba(239, 68, 68, .85); }
       .remote-power {
         width: 64px; height: 64px; border-radius: 50%; border: 0; margin: 0 auto;
@@ -744,9 +762,11 @@
       .remote-power svg { width: 30px; height: 30px; }
       .remote-power:active { transform: scale(.95); }
       .remote-ok-ring {
-        width: 168px; height: 168px; border-radius: 50%; background: #e6ebf4;
+        width: 168px; height: 168px; border-radius: 50%;
+        background: rgba(255, 255, 255, .09);
+        border: 1px solid rgba(255, 255, 255, .28);
         margin: 22px auto 8px; display: grid; place-items: center;
-        box-shadow: inset 0 3px 10px rgba(20, 26, 38, .14);
+        box-shadow: inset 0 3px 12px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .18);
       }
       .remote-ok {
         width: 104px; height: 104px; border-radius: 50%; border: 0; color: #fff;
@@ -755,13 +775,13 @@
         box-shadow: 0 16px 28px -10px rgba(37, 99, 235, .8), inset 0 -4px 0 rgba(0, 0, 0, .18);
       }
       .remote-ok:active { transform: scale(.96); }
-      .remote-ok-cap { font-size: 12.5px; font-weight: 800; color: #5b6b82; margin-bottom: 18px; }
+      .remote-ok-cap { font-size: 12.5px; font-weight: 800; color: #c6d4ef; margin-bottom: 18px; }
       .remote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .remote-btn {
-        border: 0; border-radius: 16px; min-height: 66px; padding: 12px 8px;
+        border: 1px solid rgba(255, 255, 255, .3); border-radius: 16px; min-height: 66px; padding: 12px 8px;
         font-weight: 900; font-size: 15px; letter-spacing: .045em; text-transform: uppercase; line-height: 1.2;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16), 0 8px 16px -10px rgba(20, 26, 38, .5);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -4px 0 rgba(0, 0, 0, .16), 0 8px 16px -10px rgba(0, 0, 0, .55);
         transition: transform .12s ease;
       }
       .remote-btn:active { transform: scale(.97); }
@@ -777,7 +797,7 @@
       .remote-grid.mgmt .remote-btn { min-height: 88px; font-size: 19px; border-radius: 20px; }
       .remote-brand {
         margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 8px;
-        font-weight: 900; letter-spacing: .22em; font-size: 13px; color: #141a26;
+        font-weight: 900; letter-spacing: .22em; font-size: 13px; color: #e8f0ff;
       }
       .remote-brand .rb-mark {
         width: 26px; height: 26px; border-radius: 8px; letter-spacing: 0;
