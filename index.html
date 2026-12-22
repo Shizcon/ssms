@@ -351,14 +351,6 @@
       .ocr-mode-opt input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--teal); flex: none; }
       .ocr-mode-opt small { display: block; font-weight: 600; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
       .ocr-mode-note { margin: 2px 6px 0; font-size: 12.5px; font-weight: 700; color: var(--ink-3); line-height: 1.5; }
-      .hf-token-box { border: 1.5px solid var(--amber); background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
-      .hf-token-box[hidden] { display: none !important; }
-      .hf-token-box p { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; line-height: 1.55; }
-      .hf-token-row { display: flex; gap: 8px; flex-wrap: wrap; }
-      .hf-token-row input { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
-      .hf-token-msg { color: var(--red); font-weight: 800; }
-      .hf-token-box .hf-token-note { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
-
       /* ---------- Account approvals (Head / Owner) ---------- */
       .approval-list { display: flex; flex-direction: column; gap: 10px; }
       .approval-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
@@ -773,31 +765,99 @@
       }
       .role-note b { color: #fff; }
 
-      /* ---------- Management home — three big colour circles ---------- */
-      .mgmt-circles { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; padding: 26px 6px 12px; }
-      .mgmt-circle {
-        width: 216px; height: 216px; border-radius: 50%; flex: none;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
-        padding: 26px; text-align: center; color: #fff;
-        border: 2px solid rgba(255, 255, 255, .4);
-        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        transition: transform .18s ease;
+      /* ---------- Remote home — button system after login ----------
+         Tall white remote (like a TV remote) on the Glass Tilt stage:
+         yellow power button (logout), big blue OK, then a 2-column grid
+         of big solid-colour buttons, one per real section of the role. */
+      .remote-stage { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+      .remote-copy h2 { font-size: clamp(30px, 6vw, 46px); color: #fff; letter-spacing: -.01em; }
+      .remote-copy h2 span { color: #60a5fa; }
+      .remote-copy p { color: var(--ink-2); font-weight: 700; margin: 10px 0 0; max-width: 46ch; }
+      .remote-legend { display: none; list-style: none; margin: 26px 0 0; padding: 0; }
+      .remote {
+        width: min(430px, 100%); margin: 0 auto; text-align: center;
+        background: linear-gradient(180deg, #ffffff, #eef2f9); color: #141a26;
+        border: 2.5px solid #141a26; border-radius: 110px 110px 46px 46px;
+        padding: 30px 22px 24px;
+        box-shadow: 0 34px 60px -18px rgba(0, 0, 0, .65), inset 0 2px 0 #ffffff;
+        transition: transform .35s ease;
       }
-      .mgmt-circle svg { width: 48px; height: 48px; }
-      .mgmt-circle b { font-family: "Fraunces", Georgia, serif; font-size: 20px; line-height: 1.15; }
-      .mgmt-circle span { font-size: 12.5px; font-weight: 700; opacity: .88; line-height: 1.35; }
-      .mgmt-circle:hover { transform: translateY(-4px); }
-      .mgmt-circle.blue { background: radial-gradient(circle at 32% 28%, #7db4ff, #2563eb 58%, #1d4ed8); box-shadow: 0 26px 40px -14px rgba(37, 99, 235, .65), inset 0 2px 0 rgba(255, 255, 255, .35); }
-      .mgmt-circle.teal { background: radial-gradient(circle at 32% 28%, #5eead4, #0d9488 58%, #0f766e); box-shadow: 0 26px 40px -14px rgba(13, 148, 136, .65), inset 0 2px 0 rgba(255, 255, 255, .35); }
-      .mgmt-circle.amber { background: radial-gradient(circle at 32% 28%, #fcd34d, #f59e0b 58%, #d97706); box-shadow: 0 26px 40px -14px rgba(245, 158, 11, .6), inset 0 2px 0 rgba(255, 255, 255, .4); color: #2a1802; }
-      @media (max-width: 560px) {
-        .mgmt-circles { gap: 20px; padding-top: 18px; }
-        .mgmt-circle { width: 168px; height: 168px; padding: 18px; }
-        .mgmt-circle svg { width: 38px; height: 38px; }
-        .mgmt-circle b { font-size: 17px; }
+      .remote-led { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; margin: 0 auto 14px; box-shadow: 0 0 10px rgba(239, 68, 68, .85); }
+      .remote-power {
+        width: 64px; height: 64px; border-radius: 50%; border: 0; margin: 0 auto;
+        display: grid; place-items: center; color: #3a2703;
+        background: radial-gradient(circle at 32% 28%, #fde68a, #fbbf24 60%, #f59e0b);
+        box-shadow: 0 10px 20px -8px rgba(245, 158, 11, .85), inset 0 -3px 0 rgba(0, 0, 0, .16);
+      }
+      .remote-power svg { width: 30px; height: 30px; }
+      .remote-power:active { transform: scale(.95); }
+      .remote-ok-ring {
+        width: 168px; height: 168px; border-radius: 50%; background: #e6ebf4;
+        margin: 22px auto 8px; display: grid; place-items: center;
+        box-shadow: inset 0 3px 10px rgba(20, 26, 38, .14);
+      }
+      .remote-ok {
+        width: 104px; height: 104px; border-radius: 50%; border: 0; color: #fff;
+        font-weight: 900; font-size: 26px; letter-spacing: .06em;
+        background: radial-gradient(circle at 32% 28%, #7db4ff, #2563eb 62%, #1d4ed8);
+        box-shadow: 0 16px 28px -10px rgba(37, 99, 235, .8), inset 0 -4px 0 rgba(0, 0, 0, .18);
+      }
+      .remote-ok:active { transform: scale(.96); }
+      .remote-ok-cap { font-size: 12.5px; font-weight: 800; color: #5b6b82; margin-bottom: 18px; }
+      .remote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .remote-btn {
+        border: 0; border-radius: 16px; min-height: 66px; padding: 12px 8px;
+        font-weight: 900; font-size: 15px; letter-spacing: .045em; text-transform: uppercase; line-height: 1.2;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16), 0 8px 16px -10px rgba(20, 26, 38, .5);
+        transition: transform .12s ease;
+      }
+      .remote-btn:active { transform: scale(.97); }
+      .remote-btn small { font-size: 11.5px; font-weight: 800; text-transform: none; letter-spacing: 0; opacity: .88; line-height: 1.3; }
+      .rb-yellow { background: #fbbf24; color: #231300; }
+      .rb-green { background: #7ac74f; color: #14260a; }
+      .rb-blue { background: #2563eb; color: #ffffff; }
+      .rb-black { background: #1f2430; color: #ffffff; }
+      .rb-teal { background: #0d9488; color: #ffffff; }
+      .rb-amber { background: #f59e0b; color: #2a1802; }
+      /* Management: its three modules as three big full-width buttons */
+      .remote-grid.mgmt { grid-template-columns: 1fr; }
+      .remote-grid.mgmt .remote-btn { min-height: 88px; font-size: 19px; border-radius: 20px; }
+      .remote-brand {
+        margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 8px;
+        font-weight: 900; letter-spacing: .22em; font-size: 13px; color: #141a26;
+      }
+      .remote-brand .rb-mark {
+        width: 26px; height: 26px; border-radius: 8px; letter-spacing: 0;
+        background: linear-gradient(135deg, #2dd4bf, #0ea5a4); color: #04241f;
+        display: grid; place-items: center; font-family: "Fraunces", Georgia, serif; font-size: 15px;
+      }
+      @media (min-width: 1024px) {
+        .remote-stage { grid-template-columns: minmax(0, 1fr) 430px; gap: 48px; padding: 8px 14px 0 0; }
+        .remote { transform: rotate(2deg); }
+        .remote:hover { transform: rotate(0deg); }
+        .remote-legend { display: grid; gap: 12px; }
+        .remote-legend button {
+          display: flex; align-items: center; gap: 14px; width: 100%;
+          background: transparent; border: 0; color: var(--ink-2);
+          font-weight: 700; text-align: left; padding: 2px 0; min-height: 40px;
+        }
+        .remote-legend button:hover { color: #fff; }
+        .legend-chip {
+          flex: none; min-width: 132px; text-align: center; border-radius: 10px; padding: 9px 10px;
+          font-weight: 900; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase;
+          box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .16);
+        }
+      }
+      @media (max-width: 480px) {
+        .remote { border-radius: 84px 84px 38px 38px; padding: 26px 16px 20px; }
+        .remote-btn { font-size: 13.5px; min-height: 62px; }
+        .remote-grid.mgmt .remote-btn { font-size: 17px; min-height: 80px; }
+        .remote-ok-ring { width: 148px; height: 148px; }
+        .remote-ok { width: 92px; height: 92px; }
       }
 
-      /* ---------- Management role: no tabs / sidebar — circles only ---------- */
+      /* ---------- Management role: no tabs / sidebar — remote only ---------- */
       body.role-management .sidebar { display: none !important; }
       body.role-management .shell { grid-template-columns: 1fr; }
       body.role-management .menu-btn { display: none !important; }
@@ -1038,8 +1098,8 @@
         </div>
         <div class="nav-label">Menu</div>
         <nav id="mainNav">
-          <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
-          <button class="nav-btn" data-view="management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="7" width="20" height="14" rx="2"/></svg>Management</button>
+          <button class="nav-btn active" data-view="remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 6h.01M10 11h.01M14 11h.01M10 15h.01M14 15h.01"/></svg>Remote</button>
+          <button class="nav-btn" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
           <button class="nav-btn" data-view="grbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>GR Book</button>
           <button class="nav-btn" data-view="students"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Students</button>
           <button class="nav-btn" data-view="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Attendance</button>
@@ -1080,8 +1140,27 @@
           <button class="btn ghost small logout-btn" id="logoutBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button>
         </div>
 
+        <!-- ============ REMOTE HOME (first screen after login) ============ -->
+        <section class="view active" id="view-remote">
+          <div class="remote-stage">
+            <div class="remote-copy">
+              <h2>Your whole school.<br /><span>One remote.</span></h2>
+              <p id="remoteWho">Button dabayein, section khul jayega.</p>
+              <div class="remote-legend" id="remoteLegend"></div>
+            </div>
+            <div class="remote" role="group" aria-label="Shizcon School remote — choose a section">
+              <div class="remote-led" aria-hidden="true"></div>
+              <button type="button" class="remote-power" id="remotePower" aria-label="Power — Logout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+              <div class="remote-ok-ring"><button type="button" class="remote-ok" id="remoteOk">OK</button></div>
+              <div class="remote-ok-cap" id="remoteOkCap"></div>
+              <div class="remote-grid" id="remoteGrid"></div>
+              <div class="remote-brand"><span class="rb-mark" aria-hidden="true">S</span>SHIZCON SCHOOL</div>
+            </div>
+          </div>
+        </section>
+
         <!-- ============ DASHBOARD ============ -->
-        <section class="view active" id="view-dashboard">
+        <section class="view" id="view-dashboard">
           <div class="feature-banner">
             <span class="feature-tag">NEW FEATURE</span>
             <p><b>Apna purana record image / camera se fetch karein</b> — purane register ki photo lein ya camera se scan karein, GR Book mein data khud aa jayega.</p>
@@ -1171,34 +1250,6 @@
         </section>
 
         <!-- ============ MANAGEMENT HOME ============ -->
-        <section class="view" id="view-management">
-          <div class="view-head">
-            <h2>Management</h2>
-            <p>School management office — tap a circle to open that section.</p>
-          </div>
-          <div class="feature-banner">
-            <span class="feature-tag">NEW FEATURE</span>
-            <p><b>Apna purana record image / camera se fetch karein</b> — purane register ki photo lein ya camera se scan karein, GR Book mein data khud aa jayega.</p>
-            <button type="button" class="feature-link" data-goto="grbook">Open GR Book</button>
-          </div>
-          <div class="mgmt-circles">
-            <button type="button" class="mgmt-circle blue" data-goto="teachers" aria-label="Open HR — Teachers and Staff section">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              <b>HR</b>
-              <span id="mgmtHrLine">Teachers &amp; staff</span>
-            </button>
-            <button type="button" class="mgmt-circle teal" data-goto="students" aria-label="Open Admin — student list and new admission">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-              <b>Admin</b>
-              <span id="mgmtStudentsLine">Student list · New Admission</span>
-            </button>
-            <button type="button" class="mgmt-circle amber" data-goto="grbook" aria-label="Open GR Book — General Register of all students">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              <b>GR Book</b>
-              <span id="mgmtGrLine">General Register · All students</span>
-            </button>
-          </div>
-        </section>
 
         <!-- ============ GR BOOK (General Register) ============ -->
         <section class="view" id="view-grbook">
@@ -1223,7 +1274,7 @@
           <div class="form-card" id="ocrCard">
             <h3 style="margin-bottom:4px;">Attach Register Photo — Scan &amp; Fetch</h3>
             <p style="margin:0 0 12px;color:var(--ink-3);font-weight:700;font-size:13.5px;line-height:1.55;">Attach a photo or scan of an old register page (JPG, PNG or PDF). The register number, student name, father's name, date of birth, last institution, date of admission and class are read from the image and shown in a review table — correct anything, then confirm to add the entries to the GR Book. If the scan cannot be read clearly, the photo stays on screen and you can type the entries in manually.</p>
-            <p class="ocr-hand-note"><b>Note:</b> Printed / computer-typed page ke liye <b>Printed page</b> mode best hai. Haath se likhe (handwritten) page ke liye neeche <b>Handwritten page (online, free)</b> mode select karein — photo HuggingFace ke server se parhi jayegi, phone par koi model download nahi hoga. Phir bhi har entry review table mein check karke hi confirm karein. <b>Tip:</b> photo seedhi lein, page bilkul flat rakhein, achi roshni ho aur ek waqt mein sirf ek hi page ki photo lein.</p>
+            <p class="ocr-hand-note"><b>Note:</b> Printed / computer-typed page ke liye <b>Printed page</b> mode best hai. Haath se likhe (handwritten) page ke liye neeche <b>Handwritten page (online, free)</b> mode select karein — photo aik public scan server (HuggingFace Space) se parhi jayegi; na token chahiye, na account, aur phone par koi model download nahi hoga. Server free aur shared hai, is liye soya ho to jaagne mein thora waqt lag sakta hai. Phir bhi har entry review table mein check karke hi confirm karein. <b>Tip:</b> photo seedhi lein, page bilkul flat rakhein, achi roshni ho aur ek waqt mein sirf ek hi page ki photo lein.</p>
             <fieldset class="ocr-mode">
               <legend>Scan mode — page kaisa hai?</legend>
               <label class="ocr-mode-opt">
@@ -1232,19 +1283,10 @@
               </label>
               <label class="ocr-mode-opt">
                 <input type="radio" name="ocrScanMode" value="handwritten" />
-                <span><b>Handwritten page (online, free)</b><small>Haath se likha hua register page — HuggingFace ka server parhta hai; koi model download nahi hota aur phone par kuch heavy nahi chalta.</small></span>
+                <span><b>Handwritten page (online, free)</b><small>Haath se likha hua register page — public TrOCR server parhta hai; token ya account nahi chahiye, koi model download nahi hota aur phone par kuch heavy nahi chalta.</small></span>
               </label>
-              <p class="ocr-mode-note">Handwritten scan mein photo parhne ke liye HuggingFace ke server ko bheji jati hai — phone par koi bara model download ya load nahi hota. Free limit hoti hai (limit khatam ho to kuch dair baad dobara try karein). Jo bhi parha jayega, wo pehle review table mein dikhega — check karke hi Confirm hoga, kuch khud se GR Book mein nahi jayega.</p>
+              <p class="ocr-mode-note">Handwritten scan mein photo parhne ke liye public scan server (HuggingFace Space) ko bheji jati hai — koi token ya account nahi chahiye, aur phone par koi bara model download ya load nahi hota. Server free hai aur sab ke saath share hota hai: soya ho to jaagne mein 1–2 minute lag sakta hai, aur busy ho to queue mein intezar hota hai — ye best-effort hai. Jo bhi parha jayega, wo pehle review table mein dikhega — check karke hi Confirm hoga, kuch khud se GR Book mein nahi jayega.</p>
             </fieldset>
-            <div class="hf-token-box" id="hfTokenBox" hidden>
-              <p><b>Handwritten scan ke liye free HuggingFace token chahiye</b> — huggingface.co par free account banayein, Settings → Access Tokens → New token (Read), yahan paste karein.</p>
-              <div class="hf-token-row">
-                <input type="password" id="hfTokenInput" placeholder="hf_ token yahan paste karein" autocomplete="off" aria-label="HuggingFace access token" />
-                <button class="btn small" type="button" id="hfTokenSaveBtn">Save Token</button>
-              </div>
-              <p class="hf-token-msg" id="hfTokenMsg" hidden></p>
-              <p class="hf-token-note">Token sirf is browser mein save hota hai aur sirf huggingface.co ko bheja jata hai.</p>
-            </div>
             <div class="ocr-top">
               <input type="file" id="ocrFile" accept="image/*,.pdf,application/pdf" capture="environment" hidden />
               <button class="btn" type="button" id="ocrAttachBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Attach Register Photo</button>
@@ -1664,21 +1706,21 @@
 
         <!-- ============ TEACHER: PARENTS REPORT ============ -->
         <section class="view" id="view-t-parents">
-          <div class="view-head"><h2>Parents Report</h2><p>Teacher workspace — write a progress report for a student's parents: how the child is doing in class, attendance and behaviour.</p></div>
-          <div class="form-card">
+          <div class="view-head"><h2>Parents Report</h2><p id="parViewNote">Write a progress report for a student's parents — how the child is doing in class, attendance and behaviour. Sent reports appear in the parents' own Parents Report section.</p></div>
+          <div class="form-card" id="parFormCard">
             <h3 style="margin-bottom:12px;">Write Report for Parents</h3>
             <form id="tParForm">
               <div class="form-grid">
                 <label>Student<select id="tParStudent"></select></label>
                 <label>Report Type<select id="tParType"><option>Progress Report</option><option>Attendance Report</option><option>Behaviour Report</option><option>Result Report</option></select></label>
                 <label>Overall Performance<select id="tParRating"><option>Excellent</option><option selected>Good</option><option>Satisfactory</option><option>Needs Improvement</option></select></label>
-                <label style="grid-column:1/-1;">Teacher's Remarks<textarea class="field" id="tParRemarks" rows="3" required placeholder="Write for the parents — strengths, what to practise at home, any concern…"></textarea></label>
+                <label style="grid-column:1/-1;">Remarks for Parents<textarea class="field" id="tParRemarks" rows="3" required placeholder="Write for the parents — strengths, what to practise at home, any concern…"></textarea></label>
               </div>
-              <div class="form-actions"><button class="btn" type="submit">Send Report to Parents</button><span class="form-msg" id="tParMsg">Report ready ✓ — preview below</span></div>
+              <div class="form-actions"><button class="btn" type="submit">Send Report to Parents</button><span class="form-msg" id="tParMsg">Report sent ✓ — parents ko unke Parents Report section mein dikhega</span></div>
               <div class="report-preview" id="tParPreview"></div>
             </form>
           </div>
-          <div class="card"><h3>Reports written in this session</h3><div class="sub">Reports are saved on this device</div><div class="entry-list" id="parReportList"><div class="entry-item"><p>No report written yet in this session. Use the form above.</p></div></div></div>
+          <div class="card"><h3 id="parListTitle">Reports sent to parents</h3><div class="sub" id="parListSub">Har bheja gaya report parents ko unke login mein yahin dikhta hai</div><div class="entry-list" id="parReportList"><div class="entry-item"><p>Abhi koi report nahi bheja gaya.</p></div></div></div>
         </section>
 
         <!-- ============ TEACHER: LESSON PLAN ============ -->
@@ -1778,7 +1820,7 @@
                     <option value="exam">Exam</option>
                   </select>
                 </label>
-                <label>Date<input class="field" name="date" type="date" required /></label>
+                <label>Date<input class="field" name="date" id="noticeDate" type="date" required /></label>
                 <label style="grid-column:1/-1;">Details<textarea class="field" name="body" rows="2" required placeholder="Write the notice for parents…"></textarea></label>
               </div>
               <div class="form-actions">
@@ -2084,8 +2126,15 @@
         return a + " yrs";
       }
       function fmtDate(iso) {
+        if (!iso) return "";
         var d = new Date(iso + "T00:00:00");
+        if (isNaN(d.getTime())) return String(iso);
         return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      }
+      function todayISO() {
+        var d = new Date();
+        function p2(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
       }
       var toastTimer = null;
       function toast(msg) {
@@ -2104,20 +2153,20 @@
       var CHILD_NAME = "Ali Hamza";
       var ROLES = {
         teacher: { label: "Teacher", email: "teacher@shizcon.edu", name: "Miss Ayesha Khan", sub: "Teacher · Class 3", initials: "AK", color: "#0e6e64",
-          views: ["t-create-result", "t-attendance", "t-books", "t-syllabus", "t-test", "t-parents", "t-lesson-plan", "attendance", "timetable", "students", "results", "result-cards", "admit-cards"], home: "t-attendance",
+          views: ["remote", "t-create-result", "t-attendance", "t-books", "t-syllabus", "t-test", "t-parents", "t-lesson-plan", "attendance", "timetable", "students", "results", "result-cards", "admit-cards"], home: "remote",
           sees: "Your Teacher Workspace — Create Result, Mark Attendance, Subject Books, Syllabus, Assign Test, Parents Report and Lesson Plan — plus the class register, your own personal Timetable, Students list, Results, printable Result Cards and Admit Cards." },
         student: { label: "Student", email: "student@shizcon.edu", name: "Ali Hamza", sub: "Student · Class 3 · Roll BB-601", initials: "AH", color: "#3f6fb5",
-          views: ["timetable", "results", "notices", "fees", "result-cards", "admit-cards"], home: "timetable",
+          views: ["remote", "timetable", "results", "notices", "fees", "result-cards", "admit-cards"], home: "remote",
           sees: "Your Timetable, Results, printable Result Card and Admit Card, Notices and Fees status — view only." },
         parents: { label: "Parents", email: "parent@shizcon.edu", name: "Hamza Yousuf", sub: "Parent of Ali Hamza · Class 3", initials: "HY", color: "#c47f10",
-          views: ["attendance", "fees", "results", "notices", "result-cards", "admit-cards"], home: "attendance",
-          sees: "Your child Ali Hamza's Attendance, Fees, Results, printable Result Card and Admit Card, and school Notices — view only." },
+          views: ["remote", "attendance", "fees", "results", "notices", "t-parents", "result-cards", "admit-cards"], home: "remote",
+          sees: "Your child Ali Hamza's Attendance, Fees, Results, school Notices, Parents Report (teacher/owner ke bheje gaye reports), printable Result Card and Admit Card — view only." },
         owner: { label: "Owner", email: "owner@shizcon.edu", name: "Shizcon Owner", sub: "Owner · Full Dashboard", initials: "SO", color: "#0a4f47",
-          views: ["dashboard", "students", "attendance", "fees", "teachers", "classes", "timetable", "results", "notices", "result-cards", "admit-cards"], home: "dashboard",
-          sees: "The full dashboard — all sections: students, attendance, fees, teachers, classes, timetable, results, printable result cards, admit cards and notices." },
+          views: ["remote", "dashboard", "students", "attendance", "fees", "teachers", "classes", "timetable", "results", "notices", "t-parents", "result-cards", "admit-cards", "grbook"], home: "remote",
+          sees: "Login ke baad pehle School Remote khulta hai — Fees, Attendance, Results, Notices, Parents Report, HR/Payroll, Timetable, GR Book, Students, Teachers, Admit Cards aur baaki sab sections ke bare rang-birange button. Dashboard par account approvals bhi hain." },
         management: { label: "Management", email: "management@shizcon.edu", name: "School Manager", sub: "Management · School Office", initials: "SM", color: "#2563eb",
-          views: ["management", "students", "teachers", "grbook"], home: "management",
-          sees: "The Management home — three big colour circles only, no tabs or side menu: HR (Teachers & Staff), Admin (student list & new admission) and GR Book (the General Register of all students). Tap a circle to open it; a Back button returns to the circles." }
+          views: ["remote", "students", "teachers", "grbook"], home: "remote",
+          sees: "The Management remote — three big buttons only, no tabs or side menu: HR (Teachers & Staff), Admin (student list & new admission) and GR Book (the General Register of all students). Tap a button to open it; Back to Management returns to the remote." }
       };
       var currentRole = null; // null = logged out; login screen is shown
       var currentUserName = ""; // display name of whoever is logged in (demo profile or sign-up name)
@@ -2156,7 +2205,7 @@
         // Warm the OCR engine in the background from login on, so a register
         // scan later never waits for the engine and reading data to load.
         try { warmOcrEngine(); } catch (e) { /* warm-up is best-effort */ }
-        // Management gets no sidebar / tabs at all — just its three circles
+        // Management gets no sidebar / tabs at all — just its remote buttons
         document.body.classList.toggle("role-management", roleKey === "management");
         $("loginError").classList.remove("show");
         $("loginPassword").value = "";
@@ -2170,9 +2219,18 @@
           b.style.display = r.views.indexOf(b.dataset.view) > -1 ? "" : "none";
         });
         var sep = $("teacherNavSep"); if (sep) sep.style.display = roleKey === "teacher" ? "" : "none";
+        renderRemote(roleKey, r); // first screen after login: the school remote
         // Role limits: the Owner and Management can add students; only the Owner posts notices
         $("admissionCard").style.display = (roleKey === "owner" || roleKey === "management") ? "" : "none";
         $("noticeFormCard").style.display = roleKey === "owner" ? "" : "none";
+        if (roleKey === "owner" && !$("noticeDate").value) $("noticeDate").value = todayISO();
+        /* Parents Report: Owner/Teacher report bhejte hain, Parents sirf apne
+           bachay ke reports dekhte hain (form parents ko nahi dikhta). */
+        $("parFormCard").style.display = roleKey === "parents" ? "none" : "";
+        $("parViewNote").textContent = roleKey === "parents"
+          ? "School ki taraf se " + CHILD_NAME + " (Class 3) ke liye bheje gaye reports — teacher ya owner jo report bheje ga, wo yahan dikhe ga."
+          : "Write a progress report for a student's parents — how the child is doing in class, attendance and behaviour. Sent reports appear in the parents' own Parents Report section.";
+        $("parListTitle").textContent = roleKey === "parents" ? "Reports for " + CHILD_NAME : "Reports sent to parents";
         // Account Approvals panel — only the Head (Owner) sees and decides sign-ups
         var apprCard = $("accountApprovalsCard");
         if (apprCard) apprCard.style.display = roleKey === "owner" ? "" : "none";
@@ -2208,7 +2266,12 @@
         $("acRoleNote").innerHTML = lockCls ? "<b>" + r.label + " view:</b> exam admit card for <b>" + CHILD_NAME + "</b> (Class 3) — pick the exam and print." : "";
         $("acRoleNote").classList.toggle("show", lockCls);
         renderAttendance(); renderFees(); renderResults(); renderTimetable(); renderResultCards(); renderAdmitCards(); renderMgmtCounts(); renderGrBook();
-        if (roleKey === "teacher") { renderTAttendance(); renderBooks(); renderSyllabus(); renderTests(); renderLessonPlans(); renderTResStudents(); renderTResList(); renderParStudents(); }
+        if (roleKey === "teacher") { renderTAttendance(); renderBooks(); renderSyllabus(); renderTests(); renderLessonPlans(); renderTResStudents(); renderTResList(); }
+        /* Notices + parents reports har login par fresh render + cloud se
+           taaza copy, taake owner/teacher ka bheja hua parents ko dikhe. */
+        renderNotices("noticeList", NOTICES); renderNotices("dashNotices", NOTICES.slice(0, 3));
+        renderParStudents(); renderParReports();
+        try { cloudRefreshThrottled(); } catch (e) { /* offline — local copy is shown */ }
         showView(r.home);
         window.scrollTo({ top: 0 });
         toast("Welcome, " + r.label + " — logged in ✓");
@@ -2438,14 +2501,135 @@
         toast("Logged out — see you again!");
       });
 
+      /* ================= Remote home (button system) =================
+         Login ke baad pehli screen: TV-remote jaisa panel. Har button us
+         role ke kisi asal section ko kholta hai — koi dead/fake button
+         nahi (SSMS mein AI ya Accounts module hai hi nahi, is liye un ke
+         button bhi nahi). Power button = Logout, OK = role ka main
+         section. Management ke teen button wahi purane hain: HR (blue),
+         Admin (teal), GR Book (amber). */
+      var REMOTE_BUTTONS = {
+        owner: [
+          { view: "fees", label: "Fees", color: "yellow", desc: "Challans, installments & fee status" },
+          { view: "attendance", label: "Attendance", color: "green", desc: "Daily register — present, absent, leave" },
+          { view: "results", label: "Results", color: "blue", desc: "Mid-Term results, class by class" },
+          { view: "notices", label: "Notices", color: "black", desc: "Notice board — parents ko yahin dikhta hai" },
+          { view: "t-parents", label: "Parents Report", color: "yellow", desc: "Parents ko report bhejein" },
+          { view: "teachers", label: "HR / Payroll", color: "green", desc: "Staff salaries & budget", hrTab: true },
+          { view: "timetable", label: "Timetable", color: "blue", desc: "Har class ka weekly timetable" },
+          { view: "grbook", label: "GR Book", color: "black", desc: "General Register — admission & withdraw" },
+          { view: "students", label: "Students", color: "yellow", desc: "Student list & new admission" },
+          { view: "teachers", label: "Teachers", color: "green", desc: "Teacher profiles & staff", hrTab: false },
+          { view: "admit-cards", label: "Admit Cards", color: "blue", desc: "Exam admit cards, print-ready" },
+          { view: "result-cards", label: "Result Cards", color: "black", desc: "A4 result cards, print-ready" },
+          { view: "classes", label: "Classes", color: "yellow", desc: "Play Group to Matric — rooms & strength" },
+          { view: "dashboard", label: "Dashboard", color: "green", desc: "School overview & account approvals" }
+        ],
+        teacher: [
+          { view: "t-attendance", label: "Mark Attendance", color: "green", desc: "Aaj ka class register" },
+          { view: "timetable", label: "My Timetable", color: "blue", desc: "Aap ke periods, poora hafta" },
+          { view: "t-create-result", label: "Create Result", color: "yellow", desc: "Marks enter karke result banayein" },
+          { view: "results", label: "Results", color: "black", desc: "Class results dekhein" },
+          { view: "t-parents", label: "Parents Report", color: "yellow", desc: "Parents ko progress report bhejein" },
+          { view: "attendance", label: "Attendance", color: "green", desc: "Class attendance register" },
+          { view: "students", label: "Students", color: "blue", desc: "Student list" },
+          { view: "t-books", label: "Subject Books", color: "black", desc: "Har subject ki book" },
+          { view: "t-syllabus", label: "Syllabus", color: "yellow", desc: "Term-wise syllabus plan" },
+          { view: "t-test", label: "Assign Test", color: "green", desc: "Class test set karein" },
+          { view: "t-lesson-plan", label: "Lesson Plan", color: "blue", desc: "Weekly lesson planning" },
+          { view: "result-cards", label: "Result Cards", color: "black", desc: "A4 result cards print karein" },
+          { view: "admit-cards", label: "Admit Cards", color: "yellow", desc: "Exam admit cards print karein" }
+        ],
+        student: [
+          { view: "timetable", label: "Timetable", color: "blue", desc: "Aap ki class ka timetable" },
+          { view: "results", label: "Results", color: "yellow", desc: "Mid-Term result" },
+          { view: "notices", label: "Notices", color: "black", desc: "School notices" },
+          { view: "fees", label: "Fees", color: "green", desc: "Fee status" },
+          { view: "result-cards", label: "Result Card", color: "blue", desc: "Apna result card print karein" },
+          { view: "admit-cards", label: "Admit Card", color: "yellow", desc: "Exam admit card print karein" }
+        ],
+        parents: [
+          { view: "attendance", label: "Attendance", color: "green", desc: "Bachay ki attendance" },
+          { view: "fees", label: "Fees", color: "yellow", desc: "Fee status" },
+          { view: "results", label: "Results", color: "blue", desc: "Mid-Term result" },
+          { view: "notices", label: "Notices", color: "black", desc: "School notices" },
+          { view: "t-parents", label: "Parents Report", color: "yellow", desc: "Teacher / owner ke bheje gaye reports" },
+          { view: "result-cards", label: "Result Card", color: "green", desc: "Result card print karein" },
+          { view: "admit-cards", label: "Admit Card", color: "blue", desc: "Exam admit card print karein" }
+        ],
+        management: [
+          { view: "teachers", label: "HR", color: "blue", desc: "Teachers & staff", subId: "mgmtHrLine", sub: "Teachers & staff" },
+          { view: "students", label: "Admin", color: "teal", desc: "Student list · New Admission", subId: "mgmtStudentsLine", sub: "Student list · New Admission" },
+          { view: "grbook", label: "GR Book", color: "amber", desc: "General Register · All students", subId: "mgmtGrLine", sub: "General Register · All students" }
+        ]
+      };
+      var REMOTE_OK = {
+        owner: { view: "dashboard", cap: "OK — Dashboard kholein" },
+        teacher: { view: "t-attendance", cap: "OK — Mark Attendance kholein" },
+        student: { view: "timetable", cap: "OK — Timetable kholein" },
+        parents: { view: "attendance", cap: "OK — Attendance kholein" },
+        management: { view: "teachers", cap: "OK — HR kholein" }
+      };
+      function remoteBtnAttrs(d) {
+        return ' data-remote-view="' + d.view + '" data-goto="' + d.view + '"' +
+          (d.hrTab != null ? ' data-hr-tab="' + (d.hrTab ? "budget" : "teachers") + '"' : "");
+      }
+      function renderRemote(roleKey, profile) {
+        var defs = REMOTE_BUTTONS[roleKey] || [];
+        var grid = $("remoteGrid");
+        grid.className = "remote-grid" + (roleKey === "management" ? " mgmt" : "");
+        grid.innerHTML = defs.map(function (d) {
+          return '<button type="button" class="remote-btn rb-' + d.color + '"' + remoteBtnAttrs(d) +
+            ' aria-label="Open ' + esc(d.label) + '">' + esc(d.label) +
+            (d.subId ? '<small id="' + d.subId + '">' + esc(d.sub) + "</small>" : "") + "</button>";
+        }).join("");
+        $("remoteLegend").innerHTML = defs.map(function (d) {
+          return '<button type="button"' + remoteBtnAttrs(d) + ' aria-label="Open ' + esc(d.label) + '">' +
+            '<span class="legend-chip rb-' + d.color + '">' + esc(d.label) + "</span><span>" + esc(d.desc) + "</span></button>";
+        }).join("");
+        var r = profile || ROLES[roleKey];
+        $("remoteWho").textContent = "Assalam-o-Alaikum, " + (r.name || r.label) + " — ye aap ka " + r.label +
+          " remote hai. Jo button dabayein ge, wahi section khul jayega. " +
+          (roleKey === "management"
+            ? "Wapas remote par aane ke liye Back to Management dabayein."
+            : "Wapas remote par aane ke liye menu mein Remote dabayein.");
+        var ok = REMOTE_OK[roleKey];
+        $("remoteOkCap").textContent = ok ? ok.cap : "";
+        $("remoteOk").dataset.remoteView = ok ? ok.view : "";
+        $("remoteOk").setAttribute("aria-label", ok ? ok.cap : "OK");
+      }
+      function openRemoteTarget(el) {
+        var view = el.dataset.remoteView;
+        if (!view) return;
+        showView(view);
+        if (el.dataset.hrTab) { try { setHrTab(el.dataset.hrTab === "budget"); } catch (e) { /* HR tabs render on open */ } }
+      }
+      $("remoteGrid").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-remote-view]"); if (b) openRemoteTarget(b);
+      });
+      $("remoteLegend").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-remote-view]"); if (b) openRemoteTarget(b);
+      });
+      $("remoteOk").addEventListener("click", function () { openRemoteTarget(this); });
+      $("remotePower").addEventListener("click", function () { $("logoutBtn").click(); });
+
       /* ================= Navigation ================= */
       function showView(name) {
+        if (name === "management") name = "remote"; // Management home is the remote now ("Back to Management" lands here)
         if (currentRole && !roleCan(name)) name = ROLES[currentRole].home; // roles only open their own sections
         document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
         $("view-" + name).classList.add("active");
         document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.view === name); });
         $("sidebar").classList.remove("open"); $("scrim").classList.remove("show");
         window.scrollTo({ top: 0 });
+        /* Notice Board / Parents Report khulte hi taaza data: pehle local
+           copy render, phir cloud se fresh copy (throttled) — is liye jo
+           notice/report abhi bheja gaya ho wo parents ko baghair reload
+           kiye dikh jata hai. */
+        if (name === "notices") { renderNotices("noticeList", NOTICES); renderNotices("dashNotices", NOTICES.slice(0, 3)); }
+        if (name === "t-parents") renderParReports();
+        if (name === "notices" || name === "t-parents") { try { cloudRefreshThrottled(); } catch (e) { /* offline */ } }
+        if (name === "remote" && currentRole === "management") renderMgmtCounts(); // taaza counts remote buttons par
       }
       $("mainNav").addEventListener("click", function (e) {
         var b = e.target.closest(".nav-btn"); if (b) showView(b.dataset.view);
@@ -2471,9 +2655,11 @@
         }).join("");
       }
       function renderNotices(target, list) {
+        if (!list.length) { $(target).innerHTML = '<div class="notice"><p>Abhi koi notice nahi hai.</p></div>'; return; }
         $(target).innerHTML = list.map(function (n) {
           var tagCls = n.cat === "event" ? "tag event" : n.cat === "fee" ? "tag fee" : "tag";
-          var tagTxt = n.cat === "general" ? "Notice" : n.cat.charAt(0).toUpperCase() + n.cat.slice(1);
+          var cat = n.cat || "general";
+          var tagTxt = cat === "general" ? "Notice" : cat.charAt(0).toUpperCase() + cat.slice(1);
           return '<div class="notice"><b>' + esc(n.title) + '<span class="' + tagCls + '">' + tagTxt + '</span></b><p>' + esc(n.body) + '</p><time>' + fmtDate(n.date) + "</time></div>";
         }).join("");
       }
@@ -2620,9 +2806,11 @@
 
       /* ================= Management home ================= */
       function renderMgmtCounts() {
-        $("mgmtHrLine").textContent = (TEACHERS.length + STAFF.length) + " staff · Teachers, profiles & salary budget";
-        $("mgmtStudentsLine").textContent = STUDENTS.length + " students · List & New Admission";
-        $("mgmtGrLine").textContent = (STUDENTS.length + REGISTER.length) + " entries · Admission & Withdraw Register";
+        // Ye lines sirf Management remote ke buttons par hain — baaki roles
+        // ke remote par ye ids maujood nahi, is liye pehle check karein.
+        if ($("mgmtHrLine")) $("mgmtHrLine").textContent = (TEACHERS.length + STAFF.length) + " staff · Teachers, profiles & salary budget";
+        if ($("mgmtStudentsLine")) $("mgmtStudentsLine").textContent = STUDENTS.length + " students · List & New Admission";
+        if ($("mgmtGrLine")) $("mgmtGrLine").textContent = (STUDENTS.length + REGISTER.length) + " entries · Admission & Withdraw Register";
       }
 
       /* ================= GR Book — Admission and Withdraw Register ================= */
@@ -2714,7 +2902,9 @@
         return names.length ? names.join("; ") : "None";
       }
       function grAvatar(s) {
-        if (s.photoUrl) return '<img class="gr-photo" src="' + s.photoUrl + '" alt="Photo of ' + esc(s.name) + '" />';
+        /* Stored/cloud photoUrl is untrusted: only this session's blob: photo
+           or an inline data:image/ may render, and always attribute-escaped. */
+        if (s.photoUrl && /^(blob:|data:image\/)/.test(s.photoUrl)) return '<img class="gr-photo" src="' + esc(s.photoUrl) + '" alt="Photo of ' + esc(s.name) + '" />';
         return '<span class="avatar" style="background:' + avColor(s.name) + '">' + initials(s.name) + "</span>";
       }
       function admissionISO(s) {
@@ -2816,10 +3006,11 @@
          Printed pages use the
          Tesseract.js OCR engine bundled with the app under assets/ (PDFs are
          first rendered to an image with the bundled PDF.js); handwritten
-         pages are read server-side by the HuggingFace Inference API
-         (microsoft/trocr-base-handwritten) — nothing big downloads and no
-         heavy model runs on the phone. The page's line crops are POSTed
-         one by one and the returned lines join the same parser below.
+         pages are read server-side by a public HuggingFace Space
+         running TrOCR (microsoft/trocr-base-handwritten) — no token or
+         account is needed, nothing big downloads and no heavy model runs
+         on the phone. The page's line crops are sent one by one and the
+         returned lines join the same parser below.
          Whatever is read is only a draft — the user reviews and confirms every
          field before anything joins the register. Failures are shown, never
          hidden: a library that cannot load and a scan that finds no rows get
@@ -3193,63 +3384,63 @@
         $("ocrError").hidden = false;
       }
       function ocrHideError() { $("ocrError").hidden = true; var tb = $("ocrErrorTessBtn"); if (tb) tb.hidden = true; }
-      /* ---------- Handwritten pages: HuggingFace Inference API ----------
+      /* ---------- Handwritten pages: public TrOCR Space (no token) ----------
          The bundled Tesseract engine reads printed text only, so a
-         handwritten register page is read SERVER-SIDE by the HuggingFace
-         Inference API (free tier), model microsoft/trocr-base-handwritten
-         (falling back to microsoft/trocr-small-handwritten if the base
-         model is not served). Nothing big downloads and no heavy model
-         runs on the phone: the page is split into the same line / cell
-         crops the app already produces, each crop is POSTed as JPEG bytes
-         to the HF router endpoint, and the returned generated_text lines
-         are joined in order and fed into the SAME parser and review table
-         as the Tesseract path — the review-before-confirm flow is
-         identical. The request is first tried WITHOUT a token; if
-         HuggingFace answers 401/403, the token box in the scan card asks
-         for a free HuggingFace token, which is kept only in this
-         browser's localStorage and sent only to huggingface.co as a
-         Bearer header. A 503 means the model is still loading on the
-         server — the same line is retried after the estimated wait. A
-         429 means the free limit is finished. Every failure lands in the
-         visible error + manual table path, with the printed-page scan
-         offered too — never a blank table.
-         VERIFIED against the live endpoint (Dec 2026): an anonymous
-         (no-token) POST is answered 401 with an HTML page that carries
-         NO Access-Control-Allow-Origin header, so a browser fetch()
-         rejects with "TypeError: Failed to fetch" even on a healthy
-         connection — the readable JSON 401 only comes back when SOME
-         Bearer token is sent. hfNetError() below therefore treats a
-         fetch rejection with no saved token as "token required", and
-         only a browser that itself reports offline (navigator.onLine
-         === false) may say the internet is missing. */
-      var HF_MODELS = ["microsoft/trocr-base-handwritten", "microsoft/trocr-small-handwritten"];
-      var HF_MODEL_IDX = 0; // advances only if the base model answers 404
-      var HF_TOKEN_KEY = "ssmsHfToken";
-      function hfError(kind, detail) { var e = new Error("Handwritten scan failed"); e.ocrKind = kind; if (detail) e.hfDetail = String(detail).slice(0, 160); return e; }
-      function hfNetError(err) {
-        // fetch() rejected before any readable response arrived. Two very
-        // different causes hide behind the same TypeError and must NOT be
-        // reported as one: (a) the phone really is offline, and (b) the
-        // request reached HuggingFace but the browser could not read the
-        // answer. Case (b) is what an anonymous (no-token) call hits:
-        // HuggingFace answers it with a 401 HTML page that carries no
-        // CORS header, so the browser blocks the response and fetch
-        // reports "Failed to fetch" even on a healthy 4G connection
-        // (verified against the live endpoint). With no token saved,
-        // that failure means "token required", not "no internet" — and
-        // with a token saved, the real error name/message is carried in
-        // hfDetail so the visible error names the actual cause.
+         handwritten register page is read SERVER-SIDE by a PUBLIC
+         HuggingFace Space that runs TrOCR (microsoft/trocr-base-
+         handwritten): the Space "handwriting" by abdulrafay9
+         (https://abdulrafay9-handwriting.hf.space). No token, no
+         account and no model download are involved: the page is split
+         into the same line / cell crops the app already produces, each
+         crop is sent to the Space's Gradio API as a base64 data URL,
+         and the recognised lines are joined in order and fed into the
+         SAME parser and review table as the Tesseract path — the
+         review-before-confirm flow is identical. The Space is a free
+         public demo on shared CPU, so it is best-effort: it sleeps
+         when idle and the first call can take a minute or two while
+         it wakes ("Server jaag raha hai…"), and it can be busy when
+         others are using it. Every failure lands in the visible error
+         + manual table path, with the printed-page scan offered too —
+         never a blank table.
+         VERIFIED against the live Space (10 Dec 2026, from the build
+         sandbox): the Space is public (visibility "public") and its
+         Gradio API answered after waking from sleep. Its API info
+         names ONE endpoint, /ocr_handwritten, with ONE parameter,
+         "input_image" — a Gradio FileData object whose "url" field
+         accepts a base64-encoded image — and ONE string return,
+         "Extracted Text". The call flow is the Gradio queue flow:
+         POST /gradio_api/call/ocr_handwritten with
+         {"data":[{"url":"data:image/jpeg;base64,…","meta":{"_type":
+         "gradio.FileData"}}]} answers {"event_id":"…"}, and GET
+         /gradio_api/call/ocr_handwritten/<event_id> streams back
+         server-sent events ending in "event: complete" with
+         data: ["<recognised text>"] — a test image reading "Ahmed
+         Khan" came back exactly as "Ahmed Khan" (join ~1s, result
+         ~4s once awake; the very first POST during wake-up took over
+         a minute). CORS is open to browser calls: the preflight from
+         another origin is answered with Access-Control-Allow-Origin
+         echoing that origin and POST + content-type allowed, so
+         fetch() from this page can read the answers — unlike the
+         token-less Inference API this replaces, whose 401 HTML answer
+         carried no CORS header at all and could only ever surface as
+         "Failed to fetch". */
+      var SP_BASE = "https://abdulrafay9-handwriting.hf.space";
+      var SP_CALL = SP_BASE + "/gradio_api/call/ocr_handwritten";
+      function spError(kind, detail) { var e = new Error("Handwritten scan failed"); e.ocrKind = kind; if (detail) e.spDetail = String(detail).slice(0, 160); return e; }
+      function spNetError(err) {
+        // fetch() rejected before any readable response arrived: the
+        // phone really is offline, or the request never reached the
+        // Space (it is down, or this browser / preview frame blocked
+        // the connection). Only a browser that itself reports offline
+        // (navigator.onLine === false) may say the internet is missing.
         var name = err && err.name ? String(err.name) : "Error";
         var msg = err && err.message ? String(err.message) : "";
-        if (name === "AbortError") return hfError("hf-net", "request timed out (90s) \u2014 server ne waqt par jawab nahi diya");
+        if (name === "AbortError") return spError("sp-net", "request timed out — server ne waqt par jawab nahi diya");
         var offline = false;
         try { offline = typeof navigator !== "undefined" && navigator.onLine === false; } catch (e) { offline = false; }
-        if (offline) { var oe = hfError("hf-net", "browser offline hai (navigator.onLine = false)"); oe.hfOffline = true; return oe; }
-        if (!hfToken()) return hfError("hf-auth", "token ke baghair HuggingFace ka jawab browser nahi parh saka (" + name + (msg ? ": " + msg : "") + ") \u2014 token lazmi hai");
-        return hfError("hf-net", name + (msg ? ": " + msg : "") + " \u2014 server ka jawab browser tak nahi pahuncha");
+        if (offline) { var oe = spError("sp-net", "browser offline hai (navigator.onLine = false)"); oe.spOffline = true; return oe; }
+        return spError("sp-net", name + (msg ? ": " + msg : "") + " — server ka jawab browser tak nahi pahuncha");
       }
-      function hfToken() { try { return localStorage.getItem(HF_TOKEN_KEY) || ""; } catch (e) { return ""; } }
-      function hfSaveToken(t) { try { localStorage.setItem(HF_TOKEN_KEY, t); } catch (e) { /* storage unavailable — the token simply will not persist */ } }
       function ocrGetScanMode() {
         var el = document.querySelector('input[name="ocrScanMode"]:checked');
         return el && el.value === "handwritten" ? "handwritten" : "tesseract";
@@ -3258,19 +3449,28 @@
         var r = document.querySelector('input[name="ocrScanMode"][value="' + mode + '"]');
         if (r) r.checked = true;
         var chip = document.querySelector('#ocrSteps span[data-step="1"]');
-        if (chip) chip.textContent = mode === "handwritten" ? "1 \u00b7 Photo tayyar karna" : "1 \u00b7 Loading engine";
+        if (chip) chip.textContent = mode === "handwritten" ? "1 · Photo tayyar karna" : "1 · Loading engine";
       }
-      function ocrShowTokenBox(wrong) {
-        var box = $("hfTokenBox"); if (!box) return;
-        box.hidden = false;
-        var msg = $("hfTokenMsg");
-        if (msg) {
-          if (wrong) { msg.textContent = "Token ghalat hai \u2014 dobara check karein, phir Save Token dabayein."; msg.hidden = false; }
-          else msg.hidden = true;
+      function spSleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+      function spFetch(url, opts, timeoutMs) {
+        // fetch() with a hard timeout (AbortController where present).
+        var ctrl = null, timer = null, job;
+        try {
+          if (typeof AbortController !== "undefined") {
+            ctrl = new AbortController();
+            timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs);
+          }
+          var o = {};
+          for (var k in opts) o[k] = opts[k];
+          if (ctrl) o.signal = ctrl.signal;
+          job = fetch(url, o);
+        } catch (e) {
+          return Promise.reject(e);
         }
+        function done() { if (timer) clearTimeout(timer); }
+        return job.then(function (res) { done(); return res; }, function (err) { done(); throw err; });
       }
-      function hfSleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
-      function hfSourceCanvas(file, isPdf) {
+      function spSourceCanvas(file, isPdf) {
         // The page at most 1800px on its longest side — the size the printed
         // path uses. The server model shrinks every crop to its own input
         // size anyway; a bigger page would only slow the line reads.
@@ -3278,12 +3478,12 @@
           return pdfFirstPageCanvas(file, 1800).then(function (canvas) {
             try { ocrShowThumb(canvas.toDataURL("image/jpeg", 0.85)); } catch (e) { /* thumbnail is best-effort */ }
             return canvas;
-          }, function () { throw hfError("hf-api"); });
+          }, function () { throw spError("sp-api"); });
         }
         return new Promise(function (resolve, reject) {
           var url = "";
           try { url = URL.createObjectURL(file); } catch (e) { url = ""; }
-          if (!url) { reject(hfError("hf-api")); return; }
+          if (!url) { reject(spError("sp-api")); return; }
           var img = new Image();
           img.onload = function () {
             try {
@@ -3294,13 +3494,13 @@
               canvas.height = Math.max(1, Math.round(h * scale));
               canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
               resolve(canvas);
-            } catch (e) { reject(hfError("hf-api")); }
+            } catch (e) { reject(spError("sp-api")); }
           };
-          img.onerror = function () { reject(hfError("hf-api")); };
+          img.onerror = function () { reject(spError("sp-api")); };
           img.src = url;
         });
       }
-      function hfLineCrops(src) {
+      function spLineCrops(src) {
         // Split the page into the single lines / cells the server model can read.
         // An ink-projection pass over a binarised copy finds the text
         // bands: a row that is almost entirely ink is one of the
@@ -3376,115 +3576,165 @@
         if (!crops.length) return [src];
         return crops.slice(0, 140);
       }
-      function hfCropBlob(crop) {
-        // One line crop as JPEG bytes for the POST body; falls back to a
-        // PNG data-URL decode where canvas.toBlob itself is missing.
-        return new Promise(function (resolve, reject) {
-          function fallback() {
-            try {
-              var durl = crop.toDataURL("image/png");
-              var parts = durl.split(",");
-              var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
-              var bin = atob(parts[1]), arr = new Uint8Array(bin.length);
-              for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-              resolve(new Blob([arr], { type: mime }));
-            } catch (e) { reject(hfError("hf-api", "line crop tayyar nahi hua")); }
-          }
-          try {
-            if (typeof crop.toBlob !== "function") { fallback(); return; }
-            crop.toBlob(function (blob) { if (blob) resolve(blob); else fallback(); }, "image/jpeg", 0.92);
-          } catch (e) { fallback(); }
-        });
+      function spCropDataUrl(crop) {
+        // One line crop as a base64 data URL — the form the Space's
+        // Gradio API accepts for its image input (its "url" field
+        // takes a base64-encoded image, verified in its API info), so
+        // no separate file-upload step is needed.
+        try { return crop.toDataURL("image/jpeg", 0.92); } catch (e) { return crop.toDataURL("image/png"); }
       }
-      function hfRecognizeLine(blob, run, ci, total) {
-        // POST one line crop to the HuggingFace router endpoint. The
-        // response is JSON: [{ "generated_text": "..." }] (an object with
-        // generated_text is accepted too). 401/403 = a token is required
-        // (or the saved one is wrong); 429 = free limit finished; 503 =
-        // the model is loading on the server, so wait its estimated_time
-        // and retry the same line (up to 3 waits); 404 = this model is
-        // not served, so move on to the small variant for good.
-        var waits = 0;
-        function once() {
-          var url = "https://router.huggingface.co/hf-inference/models/" + HF_MODELS[HF_MODEL_IDX];
-          var headers = {};
-          var tok = hfToken();
-          if (tok) headers["Authorization"] = "Bearer " + tok;
-          var ctrl = null, timer = null, job;
-          try {
-            if (typeof AbortController !== "undefined") {
-              ctrl = new AbortController();
-              timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 90000);
-            }
-            job = fetch(url, { method: "POST", headers: headers, body: blob, signal: ctrl ? ctrl.signal : undefined });
-          } catch (e) {
-            return Promise.reject(hfNetError(e));
-          }
-          return job.then(function (res) {
-            if (timer) clearTimeout(timer);
-            if (res.status === 401 || res.status === 403) throw hfError("hf-auth");
-            if (res.status === 429) throw hfError("hf-rate");
-            if (res.status === 404 && HF_MODEL_IDX < HF_MODELS.length - 1) { HF_MODEL_IDX++; return once(); }
-            return res.text().then(function (bodyText) {
-              var data = null;
-              try { data = JSON.parse(bodyText); } catch (e) { data = null; }
-              if (res.status === 503 && waits < 3) {
-                waits++;
-                var wait = 15;
-                if (data && data.estimated_time) wait = Math.min(30, Math.max(5, Math.ceil(data.estimated_time)));
-                if (run === ocrRunId) ocrSetStatus("Server par handwriting model tayyar ho raha hai \u2014 " + wait + " second intezar\u2026 (line " + (ci + 1) + "/" + total + ")", 0.08 + (ci / Math.max(1, total)) * 0.84);
-                return hfSleep(wait * 1000).then(once);
-              }
-              if (!res.ok) throw hfError("hf-api", "HTTP " + res.status + (data && data.error ? " \u2014 " + String(data.error).slice(0, 120) : ""));
-              var t = "";
-              if (data && data.length && data[0]) t = data[0].generated_text || "";
-              else if (data && data.generated_text) t = data.generated_text;
-              return String(t || "");
-            });
-          }, function (err) {
-            if (timer) clearTimeout(timer);
-            if (err && err.ocrKind) throw err;
-            throw hfNetError(err);
-          });
+      function spParseResult(body) {
+        // The result endpoint streams server-sent events; the job's
+        // outcome is the data line under the LAST event header: under
+        // "event: complete" it is a JSON array whose first item is the
+        // recognised text; under "event: error" the job failed on the
+        // server (sp-job — one line's failure, not the whole scan's).
+        // A stream with no complete event is a bad answer (sp-api).
+        var lines = String(body || "").split("\n");
+        var ev = "", dataLine = "";
+        for (var i = 0; i < lines.length; i++) {
+          var ln = lines[i];
+          if (ln.indexOf("event:") === 0) ev = ln.slice(6).trim();
+          else if (ln.indexOf("data:") === 0 && (ev === "complete" || ev === "error")) dataLine = ln.slice(5).trim();
         }
-        return once();
+        if (ev === "error") throw spError("sp-job", dataLine ? dataLine.slice(0, 140) : "server ne is line par error diya");
+        if (ev !== "complete" || !dataLine) throw spError("sp-api", "server ke jawab mein result nahi mila");
+        var data = null;
+        try { data = JSON.parse(dataLine); } catch (e) { data = null; }
+        if (!data || !data.length) return "";
+        return String(data[0] || "");
       }
-      function runHfScan(file, run, isPdf) {
-        // Step 1 — prepare the page and split it into line crops (no
-        // download, nothing heavy on the phone). Step 2 — send the crops
-        // to HuggingFace one by one, with per-line progress. Step 3 —
-        // the joined lines go to the shared parser (handled by the caller).
-        ocrSetStep(1);
-        ocrSetStatus("Step 1 of 3 \u2014 Photo tayyar ho rahi hai \u2014 lines alag ki ja rahi hain\u2026", 0.05);
-        return hfSourceCanvas(file, isPdf).then(function (canvas) {
-          if (run !== ocrRunId) return null;
-          var crops = hfLineCrops(canvas);
-          if (!crops.length) throw hfError("hf-api", "photo se lines nahi niklein");
-          ocrSetStep(2);
-          var lines = [];
-          var chain = Promise.resolve();
-          crops.forEach(function (crop, ci) {
-            chain = chain.then(function () {
-              if (run !== ocrRunId) return null;
-              ocrSetStatus("Step 2 of 3 \u2014 Line " + (ci + 1) + "/" + crops.length + " parhi ja rahi hai\u2026", 0.08 + (ci / crops.length) * 0.84);
-              return hfCropBlob(crop).then(function (blob) {
-                return hfRecognizeLine(blob, run, ci, crops.length);
-              }).then(function (t) {
-                t = String(t || "").trim();
-                if (t) lines.push(t);
-                return null;
+      function spRecognizeLine(dataUrl, run, ci, total) {
+        // One line crop through the Space's Gradio queue: POST the
+        // call (joins the queue, answers an event_id), then GET the
+        // result stream for that event and read its final text. A
+        // sleeping Space can hold the POST for a minute or more while
+        // it wakes, so both calls get long timeouts (240s), and a
+        // failed attempt is retried (3 attempts, waiting in between)
+        // before the line is given up — the waiting status says the
+        // server is waking, because on a cold start that is literally
+        // what is happening. A 429 / 503 from either call means the
+        // shared server is overloaded (sp-busy, a global failure);
+        // a rejected fetch is sp-net via spNetError.
+        var attempts = 0;
+        function once() {
+          attempts++;
+          var joinBody = JSON.stringify({ data: [{ url: dataUrl, meta: { "_type": "gradio.FileData" } }] });
+          return spFetch(SP_CALL, { method: "POST", headers: { "Content-Type": "application/json" }, body: joinBody }, 240000).then(function (res) {
+            return res.text().then(function (txt) {
+              if (res.status === 429 || res.status === 503) throw spError("sp-busy", "queue join: HTTP " + res.status);
+              if (!res.ok) throw spError("sp-api", "queue join: HTTP " + res.status + (txt ? " — " + txt.slice(0, 100) : ""));
+              var j = null;
+              try { j = JSON.parse(txt); } catch (e) { j = null; }
+              if (!j || !j.event_id) throw spError("sp-api", "queue join ke jawab mein event_id nahi mila");
+              return j.event_id;
+            });
+          }).then(function (eventId) {
+            return spFetch(SP_CALL + "/" + eventId, { method: "GET" }, 240000).then(function (res) {
+              return res.text().then(function (txt) {
+                if (res.status === 429 || res.status === 503) throw spError("sp-busy", "result: HTTP " + res.status);
+                if (!res.ok) throw spError("sp-api", "result: HTTP " + res.status);
+                return spParseResult(txt);
               });
             });
+          }).then(function (text) { return text; }, function (err) {
+            if (err && err.ocrKind) throw err;
+            throw spNetError(err);
           });
-          return chain.then(function () { return lines.join("\n"); });
+        }
+        function tryOnce() {
+          return once().then(null, function (err) {
+            if (attempts >= 3) throw err;
+            if (err && err.ocrKind === "sp-busy") throw err; // queue full: retrying this line at once only adds load
+            var waitS = attempts === 1 ? 15 : 30;
+            if (run === ocrRunId) ocrSetStatus("Server jaag raha hai, thora wait karein… line " + (ci + 1) + "/" + total + " dobara bheji ja rahi hai (" + waitS + "s)…", 0.08 + (ci / Math.max(1, total)) * 0.84);
+            return spSleep(waitS * 1000).then(tryOnce);
+          });
+        }
+        return tryOnce();
+      }
+      function runSpScan(file, run, isPdf) { return spScanPage(file, run, isPdf); }
+      function spScanPage(file, run, isPdf) {
+        // Step 1 — prepare the page and split it into line crops (no
+        // download, nothing heavy on the phone). Step 2 — send the crops
+        // to the Space's Gradio queue: the FIRST line goes alone, because a cold model
+        // answers 503 while it loads on the server and that one call
+        // waits the loading out (spRecognizeLine retries it) instead of
+        // every parallel call queueing behind the same wait; once the
+        // model answers, the remaining lines run 4 at a time — strictly
+        // one-by-one, a full register page (dozens of lines at several
+        // seconds each on the free tier) could not finish inside any
+        // sane budget, which is what used to surface as a "timeout".
+        // Results land in an indexed array, so the joined text keeps
+        // reading order however the calls finish, and progress reports
+        // lines completed out of the total. A line that fails on its own
+        // is skipped (the review table is where rows get checked);
+        // server-busy failures are global and stop the scan at
+        // once. The whole step has a generous 8-minute budget: lines not
+        // yet started when it runs out are skipped and the lines already
+        // read still go to the parser — only when nothing was read at
+        // all does the scan fail, as sp-timeout. Step 3 — the joined
+        // lines go to the shared parser (handled by the caller).
+        ocrSetStep(1);
+        ocrSetStatus("Step 1 of 3 \u2014 Photo tayyar ho rahi hai \u2014 lines alag ki ja rahi hain\u2026", 0.05);
+        return spSourceCanvas(file, isPdf).then(function (canvas) {
+          if (run !== ocrRunId) return null;
+          var crops = spLineCrops(canvas);
+          if (!crops.length) throw spError("sp-api", "photo se lines nahi niklein");
+          ocrSetStep(2);
+          var total = crops.length;
+          var texts = new Array(total);
+          var doneCount = 0, nextIdx = 0, fatalErr = null, firstErr = null;
+          var deadline = Date.now() + 480000;
+          function noteProgress() {
+            if (run !== ocrRunId) return;
+            ocrSetStatus("Step 2 of 3 \u2014 Line " + doneCount + "/" + total + " parhi gayi\u2026", 0.08 + (doneCount / total) * 0.84);
+          }
+          function readOne(ci) {
+            return spRecognizeLine(spCropDataUrl(crops[ci]), run, ci, total).then(function (t) {
+              texts[ci] = String(t || "").trim();
+              doneCount++; noteProgress();
+              return null;
+            }, function (err) {
+              if (err && err.ocrKind === "sp-busy") { fatalErr = err; throw err; }
+              if (!firstErr) firstErr = err;
+              doneCount++; noteProgress();
+              return null;
+            });
+          }
+          function lane() {
+            if (run !== ocrRunId || fatalErr) return null;
+            if (nextIdx >= total) return null;
+            if (Date.now() > deadline) return null;
+            var ci = nextIdx++;
+            return readOne(ci).then(lane, lane);
+          }
+          ocrSetStatus("Step 2 of 3 \u2014 Pehli line bheji gayi hai \u2014 server soya ho to jaagne mein 1\u20132 minute lag sakta hai\u2026", 0.08);
+          return readOne(0).then(function () {
+            nextIdx = 1;
+            var lanes = [];
+            var nLanes = Math.min(4, total - 1);
+            for (var k = 0; k < nLanes; k++) lanes.push(lane());
+            return Promise.all(lanes);
+          }).then(function () {
+            if (fatalErr) throw fatalErr;
+            var lines = [];
+            for (var i = 0; i < total; i++) if (texts[i]) lines.push(texts[i]);
+            if (!lines.length) {
+              if (firstErr) throw firstErr;
+              throw spError("sp-timeout", "8 minute ka waqt khatam \u2014 koi line nahi parhi gayi");
+            }
+            return lines.join("\n");
+          });
         }).then(function (text) {
           if (run === ocrRunId && text) { ocrSetStatus("Step 3 of 3 \u2014 Extracting rows from the page\u2026", 0.95); ocrSetStep(3); }
           return text;
         }, function (err) {
           if (err && err.ocrKind) throw err;
-          throw hfError("hf-api", err && err.message ? err.message : "");
+          throw spError("sp-api", err && err.message ? err.message : "");
         });
       }
+
       /* The OCR engine (Tesseract.js + English traineddata) and PDF.js are
          bundled inside this app under assets/ — no CDN is involved, so the
          scan works even when a CDN is slow or blocked. Paths are resolved
@@ -3744,10 +3994,10 @@
         var mode = ocrGetScanMode();
         var textReady;
         if (mode === "handwritten") {
-          // Handwritten page: the line crops are read server-side by the
-          // HuggingFace Inference API and the joined text joins the exact
+          // Handwritten page: the line crops are read server-side by
+          // the public TrOCR Space and the joined text joins the exact
           // same parser + review flow below.
-          textReady = runHfScan(file, run, isPdf);
+          textReady = runSpScan(file, run, isPdf);
         } else {
           var sourceReady = isPdf
             ? pdfFirstPageCanvas(file).then(function (canvas) {
@@ -3773,34 +4023,31 @@
           // Failures get distinct messages — and the manual table still
           // opens underneath at once, with the error kept visible above it.
           ocrOpenReview([], "");
-          if (err && err.ocrKind === "hf-auth") {
-            var hadToken = !!hfToken();
-            ocrSetStatus(hadToken ? "Scan ruk gaya \u2014 HuggingFace token ghalat hai." : "Scan ruk gaya \u2014 HuggingFace token chahiye.", 0);
-            ocrShowError((hadToken
-              ? "Token ghalat hai \u2014 dobara check karein. Neeche token box mein sahi token paste karke Save karein, phir scan khud dobara chalega. Ya neeche Printed (Offline) Scan try karein ya manual entry use karein \u2014 table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai."
-              : "Handwritten scan ke liye free HuggingFace token chahiye \u2014 token ke baghair HuggingFace apna jawab aisi surat mein bhejta hai jo browser parh hi nahi sakta, is liye scan pehli line par ruk jata hai (internet maujood hone ke bawajood). Neeche token box mein token paste karke Save karein, phir scan khud dobara chalega. Ya neeche Printed (Offline) Scan try karein ya manual entry use karein \u2014 table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai.") + (err.hfDetail ? " (Technical detail: " + err.hfDetail + ")" : ""));
-            ocrShowTokenBox(hadToken);
-            var tb1 = $("ocrErrorTessBtn"); if (tb1) tb1.hidden = false;
-          } else if (err && err.ocrKind === "hf-rate") {
-            ocrSetStatus("Scan ruk gaya \u2014 HuggingFace ki free limit khatam ho gayi.", 0);
-            ocrShowError("HuggingFace ki free limit khatam ho gayi hai \u2014 kuch dair baad Retry Scan dabayein. Abhi ke liye neeche Printed (Offline) Scan try karein ya manual entry use karein \u2014 table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai.");
-            var tb2 = $("ocrErrorTessBtn"); if (tb2) tb2.hidden = false;
-          } else if (err && err.ocrKind === "hf-net") {
-            if (err.hfOffline) {
+          if (err && err.ocrKind === "sp-net") {
+            if (err.spOffline) {
               // Only here may the message blame the connection: the
               // browser itself reported the phone offline.
-              ocrSetStatus("Scan ruk gaya \u2014 internet connection nahi mila.", 0);
-              ocrShowError("Handwritten scan ke liye internet chahiye \u2014 phone ka internet band lag raha hai (browser offline dikha raha hai). Connection on karke Retry Scan dabayein. Ya neeche Printed (Offline) Scan try karein (us ke liye internet nahi chahiye) ya manual entry use karein \u2014 table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.hfDetail ? " (Technical detail: " + err.hfDetail + ")" : ""));
+              ocrSetStatus("Scan ruk gaya — internet connection nahi mila.", 0);
+              ocrShowError("Handwritten scan ke liye internet chahiye — phone ka internet band lag raha hai (browser offline dikha raha hai). Connection on karke Retry Scan dabayein. Ya neeche Printed (Offline) Scan try karein (us ke liye internet nahi chahiye) ya manual entry use karein — table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.spDetail ? " (Technical detail: " + err.spDetail + ")" : ""));
             } else {
-              ocrSetStatus("Scan ruk gaya \u2014 HuggingFace server se jawab nahi aaya.", 0);
-              ocrShowError("Handwritten scan nahi ho saka \u2014 internet maujood hai, lekin HuggingFace server ka jawab browser tak nahi pahuncha (request block hui, ya server ne waqt par jawab nahi diya). Thodi dair baad Retry Scan dabayein \u2014 ya neeche Printed (Offline) Scan try karein ya manual entry use karein \u2014 table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.hfDetail ? " (Technical detail: " + err.hfDetail + ")" : ""));
+              ocrSetStatus("Scan ruk gaya — scan server tak request nahi pahunchi.", 0);
+              ocrShowError("Handwritten scan nahi ho saka — internet maujood hai, lekin public scan server (HuggingFace Space) tak request nahi pahunchi ya us ka jawab browser tak nahi aaya: server soya hua ya band ho sakta hai, ya is browser/preview ne connection rok di. Thodi dair baad Retry Scan dabayein — server ko jagane mein 1–2 minute lag sakta hai. Ya neeche Printed (Offline) Scan try karein ya manual entry use karein — table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.spDetail ? " (Technical detail: " + err.spDetail + ")" : ""));
             }
             var tb3 = $("ocrErrorTessBtn"); if (tb3) tb3.hidden = false;
-          } else if (err && err.ocrKind === "hf-api") {
-            ocrSetStatus("Scan ruk gaya \u2014 HuggingFace server se jawab nahi aaya.", 0);
-            ocrShowError("Handwritten scan nahi ho saka \u2014 HuggingFace server busy hai ya jawab nahi de raha. Thodi dair baad Retry Scan dabayein \u2014 ya neeche Printed (Offline) Scan try karein ya manual entry use karein. Neeche table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.hfDetail ? " (Technical detail: " + err.hfDetail + ")" : ""));
+          } else if (err && err.ocrKind === "sp-busy") {
+            ocrSetStatus("Scan ruk gaya — scan server busy hai.", 0);
+            ocrShowError("Public scan server abhi busy hai — queue bhari hai ya server abhi jaag raha hai, is liye lines waqt par nahi parhi ja sakein. Ye free public server hai aur sab ke saath share hota hai. Kuch dair ruk kar Retry Scan dabayein. Abhi ke liye neeche Printed (Offline) Scan try karein ya manual entry use karein — table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.spDetail ? " (Technical detail: " + err.spDetail + ")" : ""));
+            var tb2 = $("ocrErrorTessBtn"); if (tb2) tb2.hidden = false;
+          } else if (err && err.ocrKind === "sp-timeout") {
+            ocrSetStatus("Scan ruk gaya — scan server bohat slow raha.", 0);
+            ocrShowError("Handwritten scan mein bohat zyada time lag gaya — public scan server slow tha (server jaag raha tha, ya page ki lines zyada thin), is liye page waqt par nahi parha ja saka. Ab server jaag chuka hoga: thodi dair mein Retry Scan dabayein — is dafa lines jaldi parhi jayengi. Ya neeche Printed (Offline) Scan try karein ya manual entry use karein — table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.spDetail ? " (Technical detail: " + err.spDetail + ")" : ""));
+            var tb5 = $("ocrErrorTessBtn"); if (tb5) tb5.hidden = false;
+          } else if ((err && err.ocrKind === "sp-api") || (err && err.ocrKind === "sp-job")) {
+            ocrSetStatus("Scan ruk gaya — scan server se sahi jawab nahi aaya.", 0);
+            ocrShowError("Handwritten scan nahi ho saka — public scan server ne jawab diya lekin lines parhi nahi ja sakein (server error ya kharab jawab). Thodi dair baad Retry Scan dabayein — ya neeche Printed (Offline) Scan try karein ya manual entry use karein. Neeche table mein entries khud bhi type kar sakte hain; photo upar reference ke liye maujood hai." + (err.spDetail ? " (Technical detail: " + err.spDetail + ")" : ""));
             var tb4 = $("ocrErrorTessBtn"); if (tb4) tb4.hidden = false;
-
+          }
+ else if (err && err.ocrKind === "timeout") {
             ocrSetStatus("Scan ruk gaya — bohat zyada time lag gaya.", 0);
             ocrShowError("Scan mein bohat zyada time lag gaya, is liye usay rok diya gaya — review table neeche khol diya hai, entries wahan khud add kar lein. Engine peeche dobara tayyar ho raha hai: thodi dair mein Retry Scan dabayein — is dafa engine pehle se garam hoga, load ka wait nahi hoga, aur page hisson mein parha jayega. Photo upar reference ke liye maujood hai.");
           } else if (err && err.ocrKind === "lib") {
@@ -3825,17 +4072,9 @@
       });
       $("ocrRetryBtn").addEventListener("click", function () { if (ocrLastFile) startOcrScan(ocrLastFile); });
       Array.prototype.forEach.call(document.querySelectorAll('input[name="ocrScanMode"]'), function (r) {
-        r.addEventListener("change", function () { ocrSetScanMode(ocrGetScanMode()); });
-      });
-      $("hfTokenSaveBtn").addEventListener("click", function () {
-        var inp = $("hfTokenInput");
-        var t = inp ? inp.value.trim() : "";
-        var msg = $("hfTokenMsg");
-        if (!t) { if (msg) { msg.textContent = "Pehle token paste karein, phir Save Token dabayein."; msg.hidden = false; } return; }
-        hfSaveToken(t);
-        if (inp) inp.value = "";
-        if (msg) { msg.textContent = "Token save ho gaya \u2713 \u2014 scan dobara chal raha hai\u2026"; msg.hidden = false; }
-        if (ocrLastFile) startOcrScan(ocrLastFile);
+        r.addEventListener("change", function () {
+          ocrSetScanMode(ocrGetScanMode());
+        });
       });
       $("ocrErrorTessBtn").addEventListener("click", function () {
         // The handwritten scan failed — fall back to the offline
@@ -3845,7 +4084,7 @@
         if (ocrLastFile) startOcrScan(ocrLastFile);
       });
       /* Warm the OCR engine the moment the GR Book is opened — by whichever
-         route (sidebar button, Management circle, feature link) — so the
+         route (sidebar button, remote button, feature link) — so the
          engine and its reading data are already loaded by the time a photo
          is attached, instead of that wait landing inside the first scan. */
       document.addEventListener("click", function (e) {
@@ -4373,24 +4612,60 @@
       $("tPlanFilterClass").addEventListener("change", renderLessonPlans);
       $("tPlanFilterSubject").addEventListener("change", renderLessonPlans);
 
-      /* --- Parents Report --- */
+      /* --- Parents Report ---
+         Owner/Teacher yahan se report bhejte hain; Parents apne login ke
+         Parents Report section mein sirf apne bachay (Ali Hamza, BB-601)
+         ke reports dekhte hain. Reports local storage + cloud (Firestore
+         "parentReports") dono mein save hote hain, is liye doosre device
+         par parent login kare to bhi report dikhta hai. */
       function renderParStudents() {
-        $("tParStudent").innerHTML = STUDENTS.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + ' — ' + esc(s.cls) + "</option>"; }).join("");
-        var idx = -1; STUDENTS.forEach(function (s, i) { if (s.name === CHILD_NAME) idx = i; }); if (idx > -1) $("tParStudent").selectedIndex = idx;
+        var sel = $("tParStudent");
+        var keep = sel.value;
+        sel.innerHTML = STUDENTS.map(function (s) { return '<option value="' + esc(s.roll) + '">' + esc(s.name) + ' — ' + esc(s.cls) + " (Roll " + esc(s.roll) + ")</option>"; }).join("");
+        sel.value = keep;
+        if (!sel.value) sel.value = CHILD_ROLL;
+      }
+      function parReportForChild(r) {
+        return r.roll ? r.roll === CHILD_ROLL : r.name === CHILD_NAME; // purane records mein roll nahi tha
       }
       function renderParReports() {
-        if (!PARENT_REPORTS.length) return;
-        $("parReportList").innerHTML = PARENT_REPORTS.map(function (r) { return '<div class="entry-item"><b>' + esc(r.type) + ' — ' + esc(r.name) + '</b><p>' + esc(r.remarks) + '</p><div class="meta"><span>Performance: ' + esc(r.rating) + '</span><span>By Miss Ayesha Khan</span><span>24 Nov 2026</span></div></div>'; }).join("");
+        var list = currentRole === "parents" ? PARENT_REPORTS.filter(parReportForChild) : PARENT_REPORTS;
+        if (!list.length) {
+          $("parReportList").innerHTML = '<div class="entry-item"><p>' + (currentRole === "parents"
+            ? "Abhi " + esc(CHILD_NAME) + " ke liye koi report nahi bheja gaya. Teacher ya owner report bheje ga to wo yahan dikhe ga."
+            : "Abhi koi report nahi bheja gaya. Upar wale form se pehla report parents ko bhejein.") + "</p></div>";
+          return;
+        }
+        $("parReportList").innerHTML = list.map(function (r) {
+          return '<div class="entry-item"><b>' + esc(r.type || "Progress Report") + ' — ' + esc(r.name) + '</b><p>' + esc(r.remarks) + '</p><div class="meta"><span>Performance: ' + esc(r.rating || "—") + "</span>" +
+            (r.cls ? "<span>" + esc(r.cls) + "</span>" : "") +
+            "<span>By " + esc(r.by || "Miss Ayesha Khan") + "</span>" +
+            (r.date ? "<span>" + fmtDate(r.date) + "</span>" : "") + "</div></div>";
+        }).join("");
       }
       $("tParForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var r = { name: $("tParStudent").value, type: $("tParType").value, rating: $("tParRating").value, remarks: $("tParRemarks").value };
+        var stu = null;
+        STUDENTS.forEach(function (s) { if (s.roll === $("tParStudent").value) stu = s; });
+        if (!stu) stu = { name: CHILD_NAME, roll: CHILD_ROLL, cls: "Class 3" };
+        var r = {
+          id: "report-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36),
+          name: stu.name, roll: stu.roll, cls: stu.cls,
+          type: $("tParType").value, rating: $("tParRating").value,
+          remarks: $("tParRemarks").value.trim(),
+          by: currentUserName || (ROLES[currentRole] ? ROLES[currentRole].name : "School"),
+          date: todayISO()
+        };
+        if (!r.remarks) return;
         PARENT_REPORTS.unshift(r); renderParReports();
         var pv = $("tParPreview");
-        pv.innerHTML = "<b>Report for parents of " + esc(r.name) + " — " + esc(r.type) + "</b><p>Overall performance: " + esc(r.rating) + "\n" + esc(r.remarks) + "\n— Miss Ayesha Khan, Class Teacher</p>";
+        pv.innerHTML = "<b>Report for parents of " + esc(r.name) + " — " + esc(r.type) + "</b><p>Overall performance: " + esc(r.rating) + "\n" + esc(r.remarks) + "\n— " + esc(r.by) + "</p>";
         pv.classList.add("show");
-        $("tParMsg").classList.add("show"); setTimeout(function () { $("tParMsg").classList.remove("show"); }, 3000);
-        toast("Parents report ready ✓");
+        $("tParRemarks").value = "";
+        $("tParMsg").classList.add("show"); setTimeout(function () { $("tParMsg").classList.remove("show"); }, 4000);
+        /* Foran save + cloud push, taake parents ko doosre device par bhi dikhe */
+        try { ssmsSave(); } catch (err) { /* autosave will retry */ }
+        toast("Report parents ko bhej diya ✓ — unke Parents Report section mein dikhega");
       });
 
       /* ================= Result Cards & Admit Cards (A4 print) ================= */
@@ -4653,13 +4928,15 @@
       $("noticeForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var f = new FormData(e.target);
-        NOTICES.unshift({ title: f.get("title"), body: f.get("body"), date: f.get("date"), cat: f.get("cat") });
-        e.target.reset();
+        NOTICES.unshift({ title: f.get("title"), body: f.get("body"), date: f.get("date") || todayISO(), cat: f.get("cat") });
+        e.target.reset(); $("noticeDate").value = todayISO();
         $("noticeMsg").classList.add("show");
         setTimeout(function () { $("noticeMsg").classList.remove("show"); }, 3000);
         renderNotices("noticeList", NOTICES);
         renderNotices("dashNotices", NOTICES.slice(0, 3));
-        toast("Notice posted to the board ✓");
+        /* Foran save + cloud push, taake parents ko doosre device par bhi dikhe */
+        try { ssmsSave(); } catch (err) { /* autosave will retry */ }
+        toast("Notice parents ko bhej diya ✓ — unke Notice Board mein dikhega");
       });
 
       /* ================= Saved data — local browser storage =================
@@ -4750,7 +5027,7 @@
         messagingSenderId: "883822873727",
         appId: "1:883822873727:web:e3916f54b28ecee3c9c34a"
       };
-      var CLOUD_COLLECTIONS = ["students", "grBook", "teachers", "attendance", "results", "admissions", "notices", "accounts"];
+      var CLOUD_COLLECTIONS = ["students", "grBook", "teachers", "attendance", "results", "admissions", "notices", "parentReports", "accounts"];
       var cloudDb = null;
       var cloudOnline = false;
       var cloudApplying = false;
@@ -4813,6 +5090,12 @@
           var d = cloudCleanRecord(n, false); d._ord = i;
           return { id: "notice-" + cloudHash(String(n.title || "") + "|" + String(n.date || "") + "|" + String(n.body || "").slice(0, 40)), data: d };
         });
+        /* Parents reports — teacher/owner ke bheje gaye reports, taake
+           parents ko apne device par login karne par bhi dikhein. */
+        out.parentReports = PARENT_REPORTS.map(function (r, i) {
+          var d = cloudCleanRecord(r, false); d._ord = i;
+          return { id: cloudDocId(r.id) || ("report-" + cloudHash(String(r.name || "") + "|" + String(r.type || "") + "|" + String(r.remarks || "").slice(0, 60))), data: d };
+        });
         /* Sign-up accounts — one document per email, carrying only the
            Head approval data (name, email, role, status, dates), so a
            sign-up or an approval made on any device appears on every
@@ -4852,6 +5135,7 @@
           if (cloudData.grBook && cloudData.grBook.length) REGISTER = cloudMergeList(local.grBook, cloudData.grBook);
           if (cloudData.teachers && cloudData.teachers.length) TEACHERS = cloudMergeList(local.teachers, cloudData.teachers);
           if (cloudData.notices && cloudData.notices.length) NOTICES = cloudMergeList(local.notices, cloudData.notices);
+          if (cloudData.parentReports && cloudData.parentReports.length) PARENT_REPORTS = cloudMergeList(local.parentReports, cloudData.parentReports);
           if (cloudData.attendance && cloudData.attendance.length) {
             var att = {}, r;
             for (r in attendance) if (Object.prototype.hasOwnProperty.call(attendance, r)) att[r] = attendance[r];
@@ -4888,6 +5172,7 @@
           renderAttendance(); renderFees(); updateFeeStats(); renderTeachers(); renderBudget();
           renderResults(); renderResultCards(); renderAdmitCards();
           renderNotices("noticeList", NOTICES); renderNotices("dashNotices", NOTICES.slice(0, 3));
+          renderParReports();
           renderMgmtCounts(); fillNextGr(); renderApprovals();
         } catch (e) { /* screens also refresh on navigation */ }
       }
@@ -4968,6 +5253,17 @@
           cloudSetStatus("offline");
         });
       }
+      var cloudLastRefresh = 0;
+      /* Taaza notices/reports lane ke liye halki refresh — login par aur
+         Notice Board / Parents Report khulne par, zyada se zyada har
+         15 second mein aik dafa. Cloud band ho to local copy hi dikhti hai. */
+      function cloudRefreshThrottled() {
+        var now = Date.now();
+        if (now - cloudLastRefresh < 15000) return;
+        cloudLastRefresh = now;
+        if (!cloudDb) { cloudInit(); return; }
+        cloudBootstrap();
+      }
       function cloudInit() {
         cloudSetStatus("connecting");
         try {
@@ -5031,6 +5327,8 @@
       renderFees(); updateFeeStats(); fillTeacherClassSelect(); renderTeachers(); renderBudget(); renderTimetable(); renderResults();
       renderNotices("noticeList", NOTICES);
       renderNotices("dashNotices", NOTICES.slice(0, 3));
+      renderParReports();
+      $("noticeDate").value = todayISO();
       /* Connect to Firestore in the background — the app is already fully
          usable on local data; cloud data merges in when it arrives. */
       cloudInit();
