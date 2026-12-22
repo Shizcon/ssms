@@ -226,6 +226,7 @@
       .form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
       .form-grid input, .form-grid select, .form-grid textarea { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; }
       .form-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+      .form-actions[hidden] { display: none; } /* scan retry row sirf error par dikhe */
       .form-msg { font-weight: 800; font-size: 13.5px; color: var(--green); display: none; }
       .form-msg.show { display: inline; }
 
@@ -246,6 +247,118 @@
       table.data.gr-table { font-size: 13px; }
       table.data.gr-table th, table.data.gr-table td { padding: 10px 10px; }
       table.data.gr-table .stu { min-width: 150px; }
+
+      /* ---------- GR Book: per-entry attachments ---------- */
+      .gr-attach-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 5px 11px; min-height: 34px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+      .gr-attach-btn svg { flex: none; }
+      .gr-attach-btn:hover { border-color: var(--teal); color: var(--teal); }
+      .gr-attach-btn.has { background: var(--amber-soft); border-color: var(--amber); color: var(--ink); }
+      .gr-attach-count { background: var(--amber); color: #231300; border-radius: 99px; padding: 0 7px; font-size: 11.5px; font-weight: 900; line-height: 1.55; }
+      #grAttachCard[hidden] { display: none; }
+      .gr-attach-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+      .gr-attach-head h3 { flex: 1; min-width: 200px; }
+      .gr-attach-add { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-top: 12px; }
+      .gr-attach-add label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+      .gr-attach-add select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 700; min-height: 42px; }
+      .gr-attach-msg { margin: 12px 0 0; font-weight: 800; font-size: 13.5px; line-height: 1.55; display: none; }
+      .gr-attach-msg.show { display: block; }
+      .gr-attach-msg.ok { color: var(--green); }
+      .gr-attach-msg.err { color: var(--red); }
+      .gr-attach-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .gr-attach-empty { margin: 0; color: var(--ink-3); font-weight: 700; font-size: 13.5px; }
+      .gr-attach-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); }
+      .gr-attach-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: none; border: 1px solid var(--line); background: var(--surface); }
+      .gr-attach-pdf { width: 52px; height: 52px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--red-soft); color: var(--red); font-weight: 900; font-size: 13px; letter-spacing: .04em; border: 1px solid var(--line); }
+      .gr-attach-meta { flex: 1; min-width: 150px; }
+      .gr-attach-meta b { display: block; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+      .gr-attach-meta span { display: block; font-size: 12.5px; color: var(--ink-3); font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+      .gr-attach-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn.danger { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); box-shadow: none; }
+      #grAttachViewer { display: none; }
+      #grAttachViewer.open { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 95; background: rgba(4, 10, 24, .94); padding: 14px 12px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .gr-viewer-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 960px; width: 100%; margin: 0 auto 12px; color: #f2f6ff; }
+      .gr-viewer-bar b { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+      .gr-viewer-body { flex: 1; min-height: 0; max-width: 960px; width: 100%; margin: 0 auto; display: grid; place-items: center; }
+      .gr-viewer-body img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+      .gr-viewer-body iframe { width: 100%; height: 100%; min-height: 60vh; border: 0; border-radius: 10px; background: #fff; }
+      .attach-panel[hidden] { display: none; }
+      .entry-attach-row { margin-top: 9px; }
+      /* ---------- Lesson Plan / Syllabus: scan a page into the form ---------- */
+      .scan-box { border: 1.5px dashed var(--line); border-radius: 12px; padding: 13px 15px; margin: 14px 0 4px; background: var(--surface-2); }
+      .scan-box h4 { margin: 0 0 4px; font-size: 15px; }
+      .scan-box > p { margin: 0 0 10px; color: var(--ink-3); font-weight: 700; font-size: 13px; line-height: 1.55; }
+      .scan-modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+      .scan-mode-opt { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--surface); }
+      .scan-mode-opt input { width: 17px; height: 17px; accent-color: var(--teal); margin: 0; }
+      .scan-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+      .scan-actions label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+      .scan-actions select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 700; min-height: 42px; }
+      .scan-status { margin: 11px 0 0; font-weight: 800; font-size: 13.5px; line-height: 1.55; display: none; }
+      .scan-status.show { display: block; }
+      .scan-status.ok { color: var(--green); }
+      .scan-status.err { color: var(--red); }
+      .scan-status.busy { color: var(--ink-2); }
+      .scan-thumb { width: 130px; max-width: 40vw; border-radius: 10px; border: 1px solid var(--line); margin-top: 11px; }
+      .scan-thumb[hidden] { display: none; }
+
+      /* ---------- Lesson Plan: saved plans as documents ----------
+         Har saved plan ek saaf document ki tarah dikhta hai — Topic
+         heading, Class/Subject/Week/Status ki labelled patti, phir
+         Objectives, Activities, Materials aur Homework ke alag
+         labelled sections. Table ke ek khane mein detail ghusane ki
+         jagah yehi style hai, taake save ke baad poori detail
+         parhna asaan ho, phone par bhi. */
+      #view-t-lesson-plan .scan-box {
+        border: 1.5px dashed rgba(45, 212, 191, .45); border-radius: 16px;
+        padding: 16px; background: rgba(6, 12, 28, .35);
+      }
+      #view-t-lesson-plan .scan-box h4 { color: var(--ink); font-size: 15.5px; }
+      #view-t-lesson-plan .attach-panel { border-radius: 18px; }
+      #view-t-lesson-plan .gr-attach-item { background: rgba(6, 12, 28, .35); border-color: rgba(255, 255, 255, .16); border-radius: 14px; }
+      .plan-saved-head { margin: 4px 0 14px; scroll-margin-top: 92px; }
+      .plan-saved-head h3 { font-size: 21px; }
+      .plan-saved-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+      .plan-doc-list { display: flex; flex-direction: column; gap: 16px; }
+      .plan-doc {
+        min-width: 0; border-radius: 18px; padding: 20px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .05) 55%, rgba(45, 212, 191, .06));
+        border: 1px solid rgba(255, 255, 255, .24);
+        box-shadow: 0 22px 40px -22px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .2);
+        backdrop-filter: blur(14px) saturate(1.3);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+      }
+      .plan-doc.is-new { border-color: rgba(45, 212, 191, .85); animation: planDocNew 2.6s ease-out; }
+      @keyframes planDocNew {
+        0% { box-shadow: 0 0 0 3px rgba(45, 212, 191, .55), 0 22px 40px -22px rgba(0, 0, 0, .6); }
+        100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0), 0 22px 40px -22px rgba(0, 0, 0, .6); }
+      }
+      @media (prefers-reduced-motion: reduce) { .plan-doc.is-new { animation: none; } }
+      .plan-doc-topic-label { display: block; font-size: 12.5px; font-weight: 900; color: var(--teal); margin-bottom: 3px; }
+      .plan-doc-topic { font-size: clamp(21px, 4.5vw, 27px); line-height: 1.2; overflow-wrap: anywhere; }
+      .plan-doc-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+      .plan-doc-meta-item { min-width: 0; background: rgba(6, 12, 28, .38); border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; padding: 10px 12px; }
+      .plan-doc-meta-item > span { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-3); margin-bottom: 4px; }
+      .plan-doc-meta-item > b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
+      .plan-doc-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+      .plan-doc-section { min-width: 0; background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 14px 16px; }
+      .plan-doc-section h4 { margin: 0; font-size: 14.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 9px; }
+      .plan-doc-section h4::before { content: ""; width: 9px; height: 9px; border-radius: 3px; flex: none; background: var(--teal); }
+      .plan-doc-section.s-activities h4::before { background: var(--amber); }
+      .plan-doc-section.s-materials h4::before { background: #60a5fa; }
+      .plan-doc-section.s-homework h4::before { background: var(--coral); }
+      .plan-doc-section p { margin: 7px 0 0; color: var(--ink-2); font-size: 14.5px; font-weight: 600; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .plan-doc-section p.plan-doc-empty-text { color: var(--ink-3); font-style: italic; }
+      .plan-doc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, .2); }
+      .plan-doc-foot > span { font-size: 13px; font-weight: 800; color: var(--ink-3); }
+      .plan-doc-foot .gr-attach-btn { margin-top: 0; min-height: 40px; padding: 8px 16px; font-size: 13.5px; }
+      .plan-empty { border: 1.5px dashed rgba(255, 255, 255, .25); border-radius: 16px; padding: 22px 18px; text-align: center; color: var(--ink-3); font-weight: 700; line-height: 1.6; background: rgba(255, 255, 255, .04); }
+      @media (max-width: 760px) {
+        .plan-doc { padding: 16px 14px; border-radius: 16px; }
+        .plan-doc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .plan-doc-sections { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .plan-doc-section { padding: 13px 14px; }
+        .plan-doc-foot > span { flex: 1 1 100%; }
+      }
 
       /* ---------- Attendance ---------- */
       .att-summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -390,6 +503,9 @@
       .book-card:nth-child(odd) .book-spine { background: var(--amber); }
       .book-card b { display: block; font-size: 15px; line-height: 1.3; }
       .book-card span { font-size: 13px; color: var(--ink-2); font-weight: 700; display: block; }
+      .book-card .book-pages-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 3px; }
+      .book-pages-row .gr-attach-btn { margin-top: 0; }
+      .book-card .gr-attach-count { display: inline-block; }
       .report-preview { border: 1.5px dashed var(--amber); background: var(--amber-soft); border-radius: 12px; padding: 14px 16px; margin-top: 12px; display: none; }
       .report-preview.show { display: block; }
       .report-preview b { display: block; margin-bottom: 4px; }
@@ -721,7 +837,7 @@
       /* ---------- Remote home — button system after login ----------
          Tall frosted-glass remote (like a TV remote) on the Glass Tilt
          stage: translucent panel with backdrop blur over the deep navy,
-         yellow power button (logout), big blue OK, then a 2-column grid
+         yellow power button (logout), then a 2-column grid
          of big solid-colour buttons, one per real section of the role. */
       .remote-stage { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
       .remote-copy h2 { font-size: clamp(30px, 6vw, 46px); color: #fff; letter-spacing: -.01em; }
@@ -761,22 +877,7 @@
       }
       .remote-power svg { width: 30px; height: 30px; }
       .remote-power:active { transform: scale(.95); }
-      .remote-ok-ring {
-        width: 168px; height: 168px; border-radius: 50%;
-        background: rgba(255, 255, 255, .09);
-        border: 1px solid rgba(255, 255, 255, .28);
-        margin: 22px auto 8px; display: grid; place-items: center;
-        box-shadow: inset 0 3px 12px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .18);
-      }
-      .remote-ok {
-        width: 104px; height: 104px; border-radius: 50%; border: 0; color: #fff;
-        font-weight: 900; font-size: 26px; letter-spacing: .06em;
-        background: radial-gradient(circle at 32% 28%, #7db4ff, #2563eb 62%, #1d4ed8);
-        box-shadow: 0 16px 28px -10px rgba(37, 99, 235, .8), inset 0 -4px 0 rgba(0, 0, 0, .18);
-      }
-      .remote-ok:active { transform: scale(.96); }
-      .remote-ok-cap { font-size: 12.5px; font-weight: 800; color: #c6d4ef; margin-bottom: 18px; }
-      .remote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .remote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
       .remote-btn {
         border: 1px solid rgba(255, 255, 255, .3); border-radius: 16px; min-height: 66px; padding: 12px 8px;
         font-weight: 900; font-size: 15px; letter-spacing: .045em; text-transform: uppercase; line-height: 1.2;
@@ -826,8 +927,6 @@
         .remote { border-radius: 84px 84px 38px 38px; padding: 26px 16px 20px; }
         .remote-btn { font-size: 13.5px; min-height: 62px; }
         .remote-grid.mgmt .remote-btn { font-size: 17px; min-height: 80px; }
-        .remote-ok-ring { width: 148px; height: 148px; }
-        .remote-ok { width: 92px; height: 92px; }
       }
 
       /* ---------- Management role: remote only ---------- */
@@ -1079,8 +1178,6 @@
             <div class="remote" role="group" aria-label="Shizcon School remote — choose a section">
               <div class="remote-led" aria-hidden="true"></div>
               <button type="button" class="remote-power" id="remotePower" aria-label="Power — Logout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
-              <div class="remote-ok-ring"><button type="button" class="remote-ok" id="remoteOk">OK</button></div>
-              <div class="remote-ok-cap" id="remoteOkCap"></div>
               <div class="remote-grid" id="remoteGrid"></div>
               <div class="remote-brand"><span class="rb-mark" aria-hidden="true">S</span>SHIZCON SCHOOL</div>
             </div>
@@ -1184,7 +1281,7 @@
           <button type="button" class="btn ghost small mgmt-back" data-goto="management"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to Management</button>
           <div class="view-head">
             <h2 class="reg-title">Admission and Withdraw Register</h2>
-            <p>The school's GR Book in the paper register's format: register number, student and father's name, religion, caste, date of birth in words and figures, place of birth, last institution attended, date of admission and class admitted — with the removal columns filled when a student leaves. New admissions from Admin join this register automatically with the next register number. Search by name or register number, or filter by class.</p>
+            <p>The school's GR Book in the paper register's format: register number, student and father's name, religion, caste, date of birth in words and figures, place of birth, last institution attended, date of admission and class admitted — with the removal columns filled when a student leaves. New admissions from Admin join this register automatically with the next register number. Search by name or register number, or filter by class. Har entry ke naam ke neeche <b>Attachments</b> button hai — CRC, certificate, Father CNIC ya pic usi student ke record ke saath attach karein.</p>
           </div>
           <div class="toolbar">
             <div class="search-box">
@@ -1277,6 +1374,7 @@
               </div>
             </form>
           </div>
+          <div data-attach-slot="gr"></div>
           <div class="table-card reg-scroll">
             <table class="data gr-table reg-table">
               <thead><tr><th>Register No.</th><th>Name of the Student</th><th>Father's Name</th><th>Religion</th><th>Caste</th><th>Date of Birth (in words)</th><th>Date of Birth</th><th>Place of Birth</th><th>Last Institution Attended</th><th>Date of Admission</th><th>Class in which Admitted</th><th>Date of Removal</th><th>Class at the time of Removal</th><th>Cause of Removal</th><th>REMARKS</th><th>Action</th></tr></thead>
@@ -1590,7 +1688,8 @@
               <div class="form-actions"><button class="btn" type="submit">Add Book</button><span class="form-msg" id="tBookMsg">Book added ✓</span></div>
             </form>
           </div>
-          <div class="card"><h3>Books in use</h3><div class="sub">Added books are saved on this device</div><div class="book-grid" id="bookList"></div></div>
+          <div data-attach-slot="book"></div>
+          <div class="card"><h3>Books in use</h3><div class="sub">Har book ke total pages ke paas <b>Attachments</b> button hai — book ki PDF ya photo wahi attach karein. Books save aur sync hoti hain.</div><div class="book-grid" id="bookList"></div></div>
         </section>
 
         <!-- ============ TEACHER: SYLLABUS ============ -->
@@ -1603,13 +1702,35 @@
                 <label>Class<select name="cls" id="tSylClass"></select></label>
                 <label>Subject<select name="subject"><option>English</option><option>Mathematics</option><option>Urdu</option><option>Science</option><option>Islamiat</option><option>Computer</option><option>Art</option></select></label>
                 <label>Term<select name="term"><option>Term 1</option><option selected>Term 2</option><option>Term 3</option></select></label>
-                <label style="grid-column:1/-1;">Topics / Chapters<textarea class="field" name="topics" rows="3" required placeholder="e.g. Unit 5: Comprehension · Unit 6: Grammar — nouns &amp; verbs · Writing: paragraph"></textarea></label>
+                <label style="grid-column:1/-1;">Topics / Chapters<textarea class="field" name="topics" id="tSylTopics" rows="3" required placeholder="e.g. Unit 5: Comprehension · Unit 6: Grammar — nouns &amp; verbs · Writing: paragraph"></textarea></label>
                 <label>Completion so far (%)<input class="field" name="progress" type="number" min="0" max="100" value="0" /></label>
+              </div>
+              <div class="scan-box" data-scan-box="syl">
+                <h4>Scan se Syllabus bharein</h4>
+                <p>Syllabus wale page ki photo lein ya file/PDF attach karein — parha hua text upar <b>Topics / Chapters</b> field mein aa jayega. Check karke theek karein, phir Create Syllabus dabayein. Printed page phone par hi parha jata hai (internet nahi chahiye); handwritten page public scan server parhta hai (token/account nahi chahiye, server soya ho to 1–2 minute lag sakta hai).</p>
+                <div class="scan-modes" role="radiogroup" aria-label="Scan mode">
+                  <label class="scan-mode-opt"><input type="radio" name="sylScanMode" value="tesseract" checked /> Printed page (offline)</label>
+                  <label class="scan-mode-opt"><input type="radio" name="sylScanMode" value="handwritten" /> Handwritten page (online, free)</label>
+                </div>
+                <div class="scan-actions">
+                  <button class="btn amber" type="button" data-scan-camera="syl">Camera se Scan Karein</button>
+                  <button class="btn ghost" type="button" data-scan-file-btn="syl">File / PDF se Scan Karein</button>
+                  <input type="file" id="sylScanCamera" accept="image/*" capture="environment" hidden />
+                  <input type="file" id="sylScanFile" accept="image/*,.pdf,application/pdf" hidden />
+                </div>
+                <img class="scan-thumb" id="sylScanThumb" alt="Scan ke liye attach ki gayi syllabus page ki photo" hidden />
+                <p class="scan-status" id="sylScanStatus" role="status"></p>
+                <div class="form-actions" id="sylScanRetryRow" hidden>
+                  <button class="btn small" type="button" data-scan-retry="syl">Retry Scan</button>
+                  <button class="btn ghost small" type="button" data-scan-printed="syl">Printed (Offline) Scan Try Karein</button>
+                  <button class="btn ghost small" type="button" data-scan-manual="syl">Khud Type Karein</button>
+                </div>
               </div>
               <div class="form-actions"><button class="btn" type="submit">Create Syllabus</button><span class="form-msg" id="tSylMsg">Syllabus created ✓</span></div>
             </form>
           </div>
-          <div class="card"><h3>Syllabus plans</h3><div class="sub">New plans are saved on this device</div><div class="entry-list" id="sylList"></div></div>
+          <div data-attach-slot="syl"></div>
+          <div class="card"><h3>Syllabus plans</h3><div class="sub">Har plan ke saath photo/PDF attach kar sakte hain — Attachments button dabayein. Plans save aur sync hote hain.</div><div class="entry-list" id="sylList"></div></div>
         </section>
 
         <!-- ============ TEACHER: ASSIGN TEST ============ -->
@@ -1653,7 +1774,7 @@
 
         <!-- ============ TEACHER: LESSON PLAN ============ -->
         <section class="view" id="view-t-lesson-plan">
-          <div class="view-head"><h2>Lesson Plan</h2><p>Teacher workspace — plan your lessons week by week: topic, learning objectives, activities, materials and homework (saved on this device).</p></div>
+          <div class="view-head"><h2>Lesson Plan</h2><p>Teacher workspace — plan your lessons week by week: topic, learning objectives, activities, materials and homework (save aur sync hota hai — har plan ke saath attachment bhi lag sakta hai).</p></div>
           <div class="form-card">
             <h3 style="margin-bottom:12px;">Create Lesson Plan</h3>
             <form id="tPlanForm">
@@ -1661,26 +1782,55 @@
                 <label>Class<select name="cls" id="tPlanClass"></select></label>
                 <label>Subject<select name="subject"><option>English</option><option>Maths</option><option>Urdu</option><option>Science</option></select></label>
                 <label>Week / Date<input class="field" name="week" required placeholder="e.g. Week 12 · 24 Nov 2026" /></label>
-                <label>Topic<input class="field" name="topic" required placeholder="e.g. Reading Comprehension" /></label>
+                <label>Topic<input class="field" name="topic" id="tPlanTopic" required placeholder="e.g. Reading Comprehension" /></label>
                 <label>Status<select name="status"><option>Planned</option><option>In Progress</option><option>Completed</option></select></label>
                 <label>Materials Needed<input class="field" name="materials" placeholder="e.g. Reader book, flashcards, whiteboard" /></label>
-                <label style="grid-column:1/-1;">Learning Objectives<textarea class="field" name="objectives" rows="2" required placeholder="What students will learn in this lesson…"></textarea></label>
-                <label style="grid-column:1/-1;">Activities<textarea class="field" name="activities" rows="2" placeholder="Class activities — reading aloud, pair work, worksheet…"></textarea></label>
-                <label style="grid-column:1/-1;">Homework<textarea class="field" name="homework" rows="2" placeholder="Homework to set after this lesson…"></textarea></label>
+                <label style="grid-column:1/-1;">Learning Objectives<textarea class="field" name="objectives" id="tPlanObjectives" rows="2" required placeholder="What students will learn in this lesson…"></textarea></label>
+                <label style="grid-column:1/-1;">Activities<textarea class="field" name="activities" id="tPlanActivities" rows="2" placeholder="Class activities — reading aloud, pair work, worksheet…"></textarea></label>
+                <label style="grid-column:1/-1;">Homework<textarea class="field" name="homework" id="tPlanHomework" rows="2" placeholder="Homework to set after this lesson…"></textarea></label>
+              </div>
+              <div class="scan-box" data-scan-box="plan">
+                <h4>Scan se Lesson Plan bharein</h4>
+                <p>Lesson plan wale page ki photo lein ya file/PDF attach karein — parha hua text chune hue field mein aa jayega. Check karke theek karein, phir Save Lesson Plan dabayein. Printed page phone par hi parha jata hai (internet nahi chahiye); handwritten page public scan server parhta hai (token/account nahi chahiye, server soya ho to 1–2 minute lag sakta hai).</p>
+                <div class="scan-modes" role="radiogroup" aria-label="Scan mode">
+                  <label class="scan-mode-opt"><input type="radio" name="planScanMode" value="tesseract" checked /> Printed page (offline)</label>
+                  <label class="scan-mode-opt"><input type="radio" name="planScanMode" value="handwritten" /> Handwritten page (online, free)</label>
+                </div>
+                <div class="scan-actions">
+                  <label>Scan ka text kis field mein jaye?
+                    <select id="planScanTarget">
+                      <option value="tPlanObjectives" selected>Learning Objectives</option>
+                      <option value="tPlanActivities">Activities</option>
+                      <option value="tPlanHomework">Homework</option>
+                      <option value="tPlanTopic">Topic</option>
+                    </select>
+                  </label>
+                  <button class="btn amber" type="button" data-scan-camera="plan">Camera se Scan Karein</button>
+                  <button class="btn ghost" type="button" data-scan-file-btn="plan">File / PDF se Scan Karein</button>
+                  <input type="file" id="planScanCamera" accept="image/*" capture="environment" hidden />
+                  <input type="file" id="planScanFile" accept="image/*,.pdf,application/pdf" hidden />
+                </div>
+                <img class="scan-thumb" id="planScanThumb" alt="Scan ke liye attach ki gayi lesson plan page ki photo" hidden />
+                <p class="scan-status" id="planScanStatus" role="status"></p>
+                <div class="form-actions" id="planScanRetryRow" hidden>
+                  <button class="btn small" type="button" data-scan-retry="plan">Retry Scan</button>
+                  <button class="btn ghost small" type="button" data-scan-printed="plan">Printed (Offline) Scan Try Karein</button>
+                  <button class="btn ghost small" type="button" data-scan-manual="plan">Khud Type Karein</button>
+                </div>
               </div>
               <div class="form-actions"><button class="btn" type="submit">Save Lesson Plan</button><span class="form-msg" id="tPlanMsg">Lesson plan saved ✓ — see list below</span></div>
             </form>
           </div>
+          <div data-attach-slot="plan"></div>
           <div class="toolbar">
             <label style="font-weight:800;font-size:13.5px;color:var(--ink-2);">Class&nbsp;<select class="filter" id="tPlanFilterClass"></select></label>
             <label style="font-weight:800;font-size:13.5px;color:var(--ink-2);">Subject&nbsp;<select class="filter" id="tPlanFilterSubject"><option value="all">All Subjects</option><option>English</option><option>Maths</option><option>Urdu</option><option>Science</option></select></label>
           </div>
-          <div class="table-card">
-            <table class="data">
-              <thead><tr><th>Class</th><th>Subject</th><th>Week / Date</th><th>Topic</th><th>Status</th></tr></thead>
-              <tbody id="planRows"></tbody>
-            </table>
+          <div class="plan-saved-head" id="planSavedHead">
+            <h3>Saved Lesson Plans</h3>
+            <p>Har saved plan ki poori detail neeche document ki tarah hai — Class, Subject, Week / Date, Topic, Status, Learning Objectives, Activities, Materials Needed aur Homework, sab apni heading ke neeche.</p>
           </div>
+          <div class="plan-doc-list" id="planList"></div>
           <p class="count-line" id="planCount"></p>
         </section>
 
@@ -1777,6 +1927,14 @@
       <div id="printSheets"></div>
     </div>
 
+    <div id="grAttachViewer" role="dialog" aria-modal="true" aria-label="Attachment viewer">
+      <div class="gr-viewer-bar">
+        <b id="grViewerTitle">Attachment</b>
+        <a class="btn ghost small" id="grViewerDownload" href="#" download>Download</a>
+        <button class="btn small" type="button" id="grViewerClose">Band Karein ✕</button>
+      </div>
+      <div class="gr-viewer-body" id="grViewerBody"></div>
+    </div>
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -2486,13 +2644,6 @@
           { view: "grbook", label: "GR Book", color: "amber", desc: "General Register · All students", subId: "mgmtGrLine", sub: "General Register · All students" }
         ]
       };
-      var REMOTE_OK = {
-        owner: { view: "dashboard", cap: "OK — Dashboard kholein" },
-        teacher: { view: "t-attendance", cap: "OK — Mark Attendance kholein" },
-        student: { view: "timetable", cap: "OK — Timetable kholein" },
-        parents: { view: "attendance", cap: "OK — Attendance kholein" },
-        management: { view: "teachers", cap: "OK — HR kholein" }
-      };
       function remoteBtnAttrs(d) {
         return ' data-remote-view="' + d.view + '" data-goto="' + d.view + '"' +
           (d.hrTab != null ? ' data-hr-tab="' + (d.hrTab ? "budget" : "teachers") + '"' : "");
@@ -2512,10 +2663,6 @@
         }).join("");
         var r = profile || ROLES[roleKey];
         $("remoteWho").textContent = "Assalam-o-Alaikum, " + (r.name || r.label) + " — button dabayein, section khul jayega.";
-        var ok = REMOTE_OK[roleKey];
-        $("remoteOkCap").textContent = ok ? ok.cap : "";
-        $("remoteOk").dataset.remoteView = ok ? ok.view : "";
-        $("remoteOk").setAttribute("aria-label", ok ? ok.cap : "OK");
       }
       function openRemoteTarget(el) {
         var view = el.dataset.remoteView;
@@ -2529,7 +2676,6 @@
       $("remoteLegend").addEventListener("click", function (e) {
         var b = e.target.closest("[data-remote-view]"); if (b) openRemoteTarget(b);
       });
-      $("remoteOk").addEventListener("click", function () { openRemoteTarget(this); });
       $("remotePower").addEventListener("click", function () { $("logoutBtn").click(); });
 
       /* ================= Navigation ================= */
@@ -2856,7 +3002,7 @@
           var withdrawn = !!r.removalDate;
           return '<tr' + (withdrawn ? ' class="withdrawn"' : "") + ">" +
             '<td data-l="Register No."><b>' + esc(r.regNo) + "</b></td>" +
-            '<td class="stu-cell" data-l="Name of the Student"><span class="stu">' + grAvatar(r) + '<span><b>' + esc(r.name) + "</b>" + (withdrawn ? '<span class="wd-tag">Withdrawn</span>' : "") + (sub.length ? '<span class="reg-sub">' + sub.join(" · ") + "</span>" : "") + (docsHtml ? '<span class="reg-sub">' + docsHtml + "</span>" : "") + "</span></span></td>" +
+            '<td class="stu-cell" data-l="Name of the Student"><span class="stu">' + grAvatar(r) + '<span><b>' + esc(r.name) + "</b>" + (withdrawn ? '<span class="wd-tag">Withdrawn</span>' : "") + (sub.length ? '<span class="reg-sub">' + sub.join(" · ") + "</span>" : "") + (docsHtml ? '<span class="reg-sub">' + docsHtml + "</span>" : "") + '<span class="reg-sub">' + attachBtnHTML("gr", r.regNo, r.student ? "student" : "register", r.ref, "GR No. " + r.regNo + " " + r.name) + "</span></span></span></td>" +
             '<td data-l="Father\'s Name">' + esc(r.father || "—") + "</td>" +
             '<td data-l="Religion">' + esc(r.religion || "—") + "</td>" +
             '<td data-l="Caste">' + esc(r.caste || "—") + "</td>" +
@@ -2911,10 +3057,407 @@
         var cf = $("grClassFilter").value;
         var rows = [["Register No.", "Name of the Student", "Father's Name", "Religion", "Caste", "Date of Birth (in words)", "Date of Birth", "Place of Birth", "Last Institution Attended", "Date of Admission", "Class in which Admitted", "Date of Removal", "Class at the time of Removal", "Cause of Removal", "Remarks", "Roll No", "Class Passed", "Documents Attached"]];
         allRegRows().forEach(function (r) {
-          if (cf === "all" || r.clsAdmitted === cf) rows.push([r.regNo, r.name, r.father || "", r.religion || "", r.caste || "", r.dobWords || "", r.dob ? fmtRegDate(r.dob) : "", r.pob || "", r.lastSchool || "", r.adate ? fmtRegDate(r.adate) : "", r.clsAdmitted, r.removalDate ? fmtRegDate(r.removalDate) : "", r.removalClass || "", r.cause || "", r.remarks || "", r.roll || "", r.classPassed || "", r.student ? docNames(r.student) : ""]);
+          if (cf === "all" || r.clsAdmitted === cf) rows.push([r.regNo, r.name, r.father || "", r.religion || "", r.caste || "", r.dobWords || "", r.dob ? fmtRegDate(r.dob) : "", r.pob || "", r.lastSchool || "", r.adate ? fmtRegDate(r.adate) : "", r.clsAdmitted, r.removalDate ? fmtRegDate(r.removalDate) : "", r.removalClass || "", r.cause || "", r.remarks || "", r.roll || "", r.classPassed || "", (r.student ? docNames(r.student) : "") + (attachCount(r.ref) ? (r.student ? "; " : "") + attachList(r.ref).map(function (a) { return (a.label || "Attachment") + ": " + (a.name || ""); }).join("; ") : "")]);
         });
         downloadCSV("shizcon-admission-withdraw-register.csv", rows);
         toast("Register downloaded ✓");
+      });
+
+      /* ================= Attachments — GR Book, Lesson Plan, Syllabus, Subject Books =================
+         Har entry (GR register entry / student, lesson plan, syllabus plan)
+         ke saath photo/PDF attach hota hai. Attachment entry ke apne record
+         mein `attachments` array mein rehta hai, is liye wohi localStorage +
+         Firestore sync use hota hai jo baaki data ka hai (GR: grBook/students,
+         lesson plans: lessonPlans, syllabus: syllabi, subject books: books). Photo pehle compress
+         hoti hai; PDF ya total size had se zyada ho to saaf Roman Urdu message
+         aata hai aur kuch save nahi hota — "save ho gaya" sirf tab kaha jata
+         hai jab localStorage mein likhna confirm ho jaye. Delete par id
+         `attachmentsDeleted` mein note hoti hai taake cloud merge delete ko
+         wapas zinda na kare (cloudMergeList dono taraf union karta hai). */
+      var ATTACH_MAX_ENTRY_CHARS = 720000; /* per entry, base64 chars — Firestore doc had ke andar */
+      var ATTACH_MAX_PDF_BYTES = 450 * 1024;
+      var ATTACH_IMG_TARGET_CHARS = 400000;
+      var ATTACH_LABELS = {
+        gr: ["CRC", "Last School Certificate", "Father CNIC", "Pic", "Other Document"],
+        plan: ["Lesson Plan Page", "Worksheet", "Book Page", "Other Document"],
+        syl: ["Syllabus Page", "Book Page", "Timetable", "Other Document"],
+        book: ["Book PDF", "Cover Photo", "Book Page", "Other Document"]
+      };
+      var attachCtx = null; /* { kind, key, src, ref, title } — khula hua panel */
+      var attachConfirmDeleteId = "";
+      function attachValidUrl(u) {
+        return typeof u === "string" && /^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(u);
+      }
+      function attachList(ref) {
+        if (!ref || !Array.isArray(ref.attachments)) return [];
+        return ref.attachments.filter(function (a) { return a && attachValidUrl(a.dataUrl); });
+      }
+      function attachCount(ref) { return attachList(ref).length; }
+      function attachChars(ref) {
+        return attachList(ref).reduce(function (n, a) { return n + a.dataUrl.length; }, 0);
+      }
+      function attachNewId() {
+        return "att-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+      }
+      /* Lesson plan / syllabus entries ke paas pehle se id nahi thi. Bina id
+         wali (seeded/purani) entry ko us ke content se deterministic id milti
+         hai, taake doosre device par wohi entry wohi id rakhe aur cloud mein
+         duplicate na bane. Nayi entries ko ban-te waqt unique id milti hai. */
+      function ensureEntryIds(list, prefix, coreFn) {
+        var seen = {};
+        (list || []).forEach(function (e, i) {
+          if (!e || typeof e !== "object") return;
+          if (!e.id) e.id = prefix + "-" + cloudHash(coreFn(e));
+          if (seen[e.id]) e.id = e.id + "-" + i;
+          seen[e.id] = true;
+        });
+      }
+      function ensurePlanIds() {
+        ensureEntryIds(LESSON_PLANS, "plan", function (p) { return [p.cls, p.subject, p.week, p.topic].join("|"); });
+      }
+      function ensureSylIds() {
+        ensureEntryIds(SYLLABI, "syl", function (s) { return [s.cls, s.subject, s.term, s.topics].join("|"); });
+      }
+      function ensureBookIds() {
+        ensureEntryIds(BOOKS, "book", function (b) { return [b.cls, b.subject, b.title, b.author].join("|"); });
+      }
+      function attachBtnHTML(kind, key, src, ref, label) {
+        var n = attachCount(ref);
+        return '<button type="button" class="gr-attach-btn' + (n ? " has" : "") + '" data-attach-open="' + kind + '" data-attach-key="' + esc(key) + '" data-attach-src="' + esc(src || "") + '" aria-label="Attachments — ' + esc(label || "") + '">' +
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>' +
+          "Attachments" + (n ? ' <span class="gr-attach-count">' + n + "</span>" : "") + "</button>";
+      }
+      function attachResolve(kind, key, src) {
+        if (kind === "gr") {
+          var rows = allRegRows();
+          for (var i = 0; i < rows.length; i++) {
+            if (String(rows[i].regNo) === String(key) && ((src === "student") === !!rows[i].student)) {
+              return { ref: rows[i].ref, title: "GR No. " + rows[i].regNo + " · " + rows[i].name };
+            }
+          }
+          return null;
+        }
+        if (kind === "plan") {
+          ensurePlanIds();
+          for (var j = 0; j < LESSON_PLANS.length; j++) if (LESSON_PLANS[j].id === key) {
+            return { ref: LESSON_PLANS[j], title: LESSON_PLANS[j].topic + " — " + LESSON_PLANS[j].cls + " " + LESSON_PLANS[j].subject };
+          }
+          return null;
+        }
+        if (kind === "syl") {
+          ensureSylIds();
+          for (var k = 0; k < SYLLABI.length; k++) if (SYLLABI[k].id === key) {
+            return { ref: SYLLABI[k], title: SYLLABI[k].subject + " — " + SYLLABI[k].cls + " (" + SYLLABI[k].term + ")" };
+          }
+          return null;
+        }
+        if (kind === "book") {
+          ensureBookIds();
+          for (var m = 0; m < BOOKS.length; m++) if (BOOKS[m].id === key) {
+            return { ref: BOOKS[m], title: BOOKS[m].title + " — " + BOOKS[m].cls + " " + BOOKS[m].subject };
+          }
+          return null;
+        }
+        return null;
+      }
+      function attachPanelHTML(kind) {
+        var labels = ATTACH_LABELS[kind].map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + "</option>"; }).join("");
+        return '<div class="form-card attach-panel" id="attachPanel-' + kind + '" hidden>' +
+          '<div class="gr-attach-head"><h3 id="attachTitle-' + kind + '">Attachments</h3>' +
+          '<button type="button" class="btn ghost small" data-attach-close="' + kind + '">Band Karein ✕</button></div>' +
+          '<p style="margin:4px 0 0;color:var(--ink-3);font-weight:700;font-size:13.5px;line-height:1.55;">Photo (camera ya file) ya PDF attach karein. Photo khud chhoti (compress) ho kar save hoti hai aur baaki data ki tarah sync hoti hai. PDF sirf 450 KB tak save ho sakti hai — bari PDF ki photo le kar attach karein.</p>' +
+          '<div class="gr-attach-add">' +
+          '<label>Document ki qisam<select id="attachLabel-' + kind + '">' + labels + "</select></label>" +
+          '<button type="button" class="btn amber" data-attach-camera="' + kind + '">Camera se Photo</button>' +
+          '<button type="button" class="btn ghost" data-attach-file-btn="' + kind + '">File / PDF Choose Karein</button>' +
+          '<input type="file" id="attachCamera-' + kind + '" accept="image/*" capture="environment" hidden />' +
+          '<input type="file" id="attachFile-' + kind + '" accept="image/*,.pdf,application/pdf" multiple hidden />' +
+          "</div>" +
+          '<p class="gr-attach-msg" id="attachMsg-' + kind + '" role="status"></p>' +
+          '<div class="gr-attach-list" id="attachList-' + kind + '"></div>' +
+          "</div>";
+      }
+      function attachBuildPanels() {
+        document.querySelectorAll("[data-attach-slot]").forEach(function (slot) {
+          slot.innerHTML = attachPanelHTML(slot.getAttribute("data-attach-slot"));
+        });
+      }
+      function attachFmtSize(bytes) {
+        if (!bytes && bytes !== 0) return "";
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+      function attachSetMsg(kind, msg, cls) {
+        var el = $("attachMsg-" + kind);
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "gr-attach-msg" + (msg ? " show " + (cls || "ok") : "");
+      }
+      function attachRenderPanel() {
+        if (!attachCtx) return;
+        var kind = attachCtx.kind;
+        var title = $("attachTitle-" + kind), list = $("attachList-" + kind);
+        if (!title || !list) return;
+        var items = attachList(attachCtx.ref);
+        title.textContent = "Attachments — " + attachCtx.title + (items.length ? " (" + items.length + ")" : "");
+        if (!items.length) {
+          list.innerHTML = '<p class="gr-attach-empty">Abhi koi attachment nahi hai. Upar Camera ya File/PDF se pehla document attach karein.</p>';
+          return;
+        }
+        list.innerHTML = items.map(function (a) {
+          var isPdf = a.dataUrl.indexOf("data:application/pdf") === 0;
+          var thumb = isPdf
+            ? '<span class="gr-attach-pdf" aria-hidden="true">PDF</span>'
+            : '<img class="gr-attach-thumb" src="' + esc(a.dataUrl) + '" alt="' + esc(a.label || "Attachment") + " — " + esc(a.name || "") + '" />';
+          var meta = [a.label || "Document", attachFmtSize(a.size), a.addedAt ? fmtDate(a.addedAt.slice(0, 10)) : ""].filter(Boolean).join(" · ");
+          var actions = attachConfirmDeleteId === a.id
+            ? '<span style="font-weight:800;font-size:13px;">Pakka delete karein?</span>' +
+              '<button type="button" class="btn danger small" data-attach-del-yes="' + esc(a.id) + '">Haan, Delete</button>' +
+              '<button type="button" class="btn ghost small" data-attach-del-no="1">Nahi</button>'
+            : '<button type="button" class="btn ghost small" data-attach-view="' + esc(a.id) + '">Kholein / Dekhein</button>' +
+              '<button type="button" class="btn danger small" data-attach-del="' + esc(a.id) + '">Delete</button>';
+          return '<div class="gr-attach-item">' + thumb +
+            '<span class="gr-attach-meta"><b>' + esc(a.name || "Attachment") + "</b><span>" + esc(meta) + "</span></span>" +
+            '<span class="gr-attach-actions">' + actions + "</span></div>";
+        }).join("");
+      }
+      function attachRefreshLists(kind) {
+        if (kind === "gr") renderGrBook();
+        else if (kind === "plan") renderLessonPlans();
+        else if (kind === "syl") renderSyllabus();
+        else if (kind === "book") renderBooks();
+      }
+      function attachOpen(kind, key, src) {
+        var found = attachResolve(kind, key, src);
+        if (!found) { toast("Entry nahi mili — list refresh karke dobara try karein."); return; }
+        attachCtx = { kind: kind, key: key, src: src || "", ref: found.ref, title: found.title };
+        attachConfirmDeleteId = "";
+        ["gr", "plan", "syl", "book"].forEach(function (k) {
+          var p = $("attachPanel-" + k);
+          if (p) p.hidden = k !== kind;
+        });
+        attachSetMsg(kind, "");
+        attachRenderPanel();
+        var panel = $("attachPanel-" + kind);
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function attachClose(kind) {
+        var p = $("attachPanel-" + kind);
+        if (p) p.hidden = true;
+        if (attachCtx && attachCtx.kind === kind) attachCtx = null;
+        attachConfirmDeleteId = "";
+      }
+      /* Cloud se data aane par arrays naye objects se badal jati hain — khula
+         panel apni entry dobara dhoondh kar taaza record se jud jata hai. */
+      function attachRebindAfterCloud() {
+        if (!attachCtx) return;
+        var found = attachResolve(attachCtx.kind, attachCtx.key, attachCtx.src);
+        if (found) { attachCtx.ref = found.ref; attachCtx.title = found.title; attachRenderPanel(); }
+      }
+      function attachReadAsDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { resolve(String(r.result || "")); };
+          r.onerror = function () { reject(new Error("file read failed")); };
+          r.readAsDataURL(file);
+        });
+      }
+      /* Photo ko max 1400px aur JPEG mein compress karo; phir bhi bari ho to
+         quality/size aur kam karo taake save/sync mehfooz rahe. */
+      function attachCompressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var url = "";
+          try { url = URL.createObjectURL(file); } catch (e) { url = ""; }
+          if (!url) { reject(new Error("image open failed")); return; }
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) throw new Error("image size unknown");
+              var attempts = [[1400, 0.82], [1400, 0.68], [1100, 0.6], [900, 0.52], [720, 0.45]];
+              var out = "";
+              for (var i = 0; i < attempts.length; i++) {
+                var maxSide = attempts[i][0], q = attempts[i][1];
+                var scale = Math.min(1, maxSide / Math.max(w, h));
+                var c = document.createElement("canvas");
+                c.width = Math.max(1, Math.round(w * scale));
+                c.height = Math.max(1, Math.round(h * scale));
+                var ctx = c.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                out = c.toDataURL("image/jpeg", q);
+                if (out.length <= ATTACH_IMG_TARGET_CHARS) break;
+              }
+              try { URL.revokeObjectURL(url); } catch (e2) {}
+              resolve(out);
+            } catch (e) {
+              try { URL.revokeObjectURL(url); } catch (e3) {}
+              reject(e);
+            }
+          };
+          img.onerror = function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+            reject(new Error("image decode failed"));
+          };
+          img.src = url;
+        });
+      }
+      function attachPrepareFile(file) {
+        var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
+        var isImg = /^image\//.test(file.type || "") || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name || "");
+        if (isPdf) {
+          if (file.size > ATTACH_MAX_PDF_BYTES) {
+            return Promise.reject({ attachMsg: "Ye PDF bohat bari hai (" + attachFmtSize(file.size) + "). Sirf 450 KB tak ki PDF save ho sakti hai — is page ki photo le kar attach karein, ya PDF chhoti karke dobara try karein. Kuch save nahi hua." });
+          }
+          return attachReadAsDataUrl(file).then(function (dataUrl) {
+            if (!attachValidUrl(dataUrl)) throw { attachMsg: "Ye PDF parhi nahi ja saki — doosri PDF ya page ki photo attach karein. Kuch save nahi hua." };
+            return { dataUrl: dataUrl, type: "application/pdf" };
+          });
+        }
+        if (isImg) {
+          return attachCompressImage(file).then(function (dataUrl) {
+            if (!attachValidUrl(dataUrl) || dataUrl.length > ATTACH_IMG_TARGET_CHARS + 120000) {
+              throw { attachMsg: "Ye photo compress karne ke baad bhi bohat bari hai — qareeb se saaf photo le kar dobara try karein. Kuch save nahi hua." };
+            }
+            return { dataUrl: dataUrl, type: "image/jpeg" };
+          }, function () {
+            throw { attachMsg: "Ye photo khul nahi saki — doosri photo (JPG/PNG) attach karein ya camera se nayi photo lein. Kuch save nahi hua." };
+          });
+        }
+        return Promise.reject({ attachMsg: "Sirf photo (JPG/PNG) ya PDF attach ho sakti hai — ye file (" + (file.name || "bina naam") + ") save nahi hui." });
+      }
+      function attachAddFiles(kind, files) {
+        if (!attachCtx || attachCtx.kind !== kind || !files || !files.length) return;
+        var labelEl = $("attachLabel-" + kind);
+        var label = labelEl ? labelEl.value : "Other Document";
+        var queue = Array.prototype.slice.call(files);
+        var added = 0, errors = [];
+        attachSetMsg(kind, "Attachment save ho raha hai…", "busy");
+        function next() {
+          if (!queue.length) {
+            attachRenderPanel();
+            attachRefreshLists(kind);
+            if (added && !errors.length) {
+              attachSetMsg(kind, added + (added === 1 ? " attachment" : " attachments") + " save ho gaya ✓ — reload ke baad bhi yahin milega aur sync ho jayega.", "ok");
+              toast("Attachment save ho gaya ✓");
+            } else if (added && errors.length) {
+              attachSetMsg(kind, added + " attachment save ho gaya ✓. Baaki nahi hua: " + errors.join(" "), "err");
+            } else {
+              attachSetMsg(kind, errors.join(" ") || "Attachment save nahi hua — dobara try karein.", "err");
+            }
+            return;
+          }
+          var file = queue.shift();
+          attachPrepareFile(file).then(function (prep) {
+            /* Panel band/entry badal gayi ho to purani entry par na lagao. */
+            if (!attachCtx || attachCtx.kind !== kind) { errors.push("Panel band ho gaya tha, is liye " + (file.name || "file") + " save nahi hua."); next(); return; }
+            var ref = attachCtx.ref;
+            if (attachChars(ref) + prep.dataUrl.length > ATTACH_MAX_ENTRY_CHARS) {
+              errors.push("Is entry par pehle hi bohat attachments hain — jagah khatam hai, is liye " + (file.name || "file") + " save nahi hua. Pehle koi purana attachment delete karein.");
+              next(); return;
+            }
+            if (!Array.isArray(ref.attachments)) ref.attachments = [];
+            var name = file.name || (label + (prep.type === "application/pdf" ? ".pdf" : ".jpg"));
+            if (prep.type === "image/jpeg") name = name.replace(/\.[^.]+$/, "") + ".jpg";
+            var item = {
+              id: attachNewId(), name: name, label: label, type: prep.type,
+              size: Math.round(prep.dataUrl.length * 3 / 4), addedAt: new Date().toISOString(),
+              dataUrl: prep.dataUrl
+            };
+            ref.attachments.push(item);
+            if (!ssmsSave()) {
+              /* Device storage full/blocked — wapas hata do, jhooti tasalli nahi. */
+              ref.attachments = ref.attachments.filter(function (a) { return a.id !== item.id; });
+              errors.push("Device ki storage full hai ya band hai, is liye " + name + " save nahi hua. Kuch jagah khaali karke dobara try karein.");
+              next(); return;
+            }
+            added++;
+            try { cloudSchedulePush(); } catch (e) { /* autosave/sync dobara try karega */ }
+            next();
+          }, function (err) {
+            errors.push(err && err.attachMsg ? err.attachMsg : "File parhi nahi ja saki — kuch save nahi hua, dobara try karein.");
+            next();
+          });
+        }
+        next();
+      }
+      function attachDelete(kind, id) {
+        if (!attachCtx || attachCtx.kind !== kind) return;
+        var ref = attachCtx.ref;
+        var before = Array.isArray(ref.attachments) ? ref.attachments.slice() : [];
+        var beforeDeleted = Array.isArray(ref.attachmentsDeleted) ? ref.attachmentsDeleted.slice() : [];
+        ref.attachments = before.filter(function (a) { return a.id !== id; });
+        if (!Array.isArray(ref.attachmentsDeleted)) ref.attachmentsDeleted = [];
+        if (ref.attachmentsDeleted.indexOf(id) === -1) ref.attachmentsDeleted.push(id);
+        ref.attachmentsDeleted = ref.attachmentsDeleted.slice(-60);
+        attachConfirmDeleteId = "";
+        if (!ssmsSave()) {
+          ref.attachments = before;
+          ref.attachmentsDeleted = beforeDeleted;
+          attachRenderPanel();
+          attachSetMsg(kind, "Delete save nahi ho saka — device ki storage ka masla hai. Attachment abhi maujood hai, dobara try karein.", "err");
+          return;
+        }
+        try { cloudSchedulePush(); } catch (e) { /* sync dobara try karega */ }
+        attachRenderPanel();
+        attachRefreshLists(kind);
+        attachSetMsg(kind, "Attachment delete ho gaya ✓", "ok");
+        toast("Attachment delete ho gaya ✓");
+      }
+      function attachView(id) {
+        if (!attachCtx) return;
+        var item = null;
+        attachList(attachCtx.ref).forEach(function (a) { if (a.id === id) item = a; });
+        if (!item) { toast("Attachment nahi mila — list refresh karke dobara try karein."); return; }
+        var isPdf = item.dataUrl.indexOf("data:application/pdf") === 0;
+        $("grViewerTitle").textContent = (item.label ? item.label + " — " : "") + (item.name || "Attachment");
+        var dl = $("grViewerDownload");
+        dl.href = item.dataUrl;
+        dl.setAttribute("download", item.name || (isPdf ? "attachment.pdf" : "attachment.jpg"));
+        $("grViewerBody").innerHTML = isPdf
+          ? '<iframe title="' + esc(item.name || "PDF attachment") + '" src="' + esc(item.dataUrl) + '"></iframe>'
+          : '<img src="' + esc(item.dataUrl) + '" alt="' + esc(item.label || "Attachment") + " — " + esc(item.name || "") + '" />';
+        $("grAttachViewer").classList.add("open");
+      }
+      function attachViewerClose() {
+        $("grAttachViewer").classList.remove("open");
+        $("grViewerBody").innerHTML = "";
+      }
+      attachBuildPanels();
+      document.addEventListener("click", function (e) {
+        var open = e.target.closest("[data-attach-open]");
+        if (open) { attachOpen(open.getAttribute("data-attach-open"), open.getAttribute("data-attach-key"), open.getAttribute("data-attach-src")); return; }
+        var close = e.target.closest("[data-attach-close]");
+        if (close) { attachClose(close.getAttribute("data-attach-close")); return; }
+        var cam = e.target.closest("[data-attach-camera]");
+        if (cam) { var ci = $("attachCamera-" + cam.getAttribute("data-attach-camera")); if (ci) ci.click(); return; }
+        var fb = e.target.closest("[data-attach-file-btn]");
+        if (fb) { var fi = $("attachFile-" + fb.getAttribute("data-attach-file-btn")); if (fi) fi.click(); return; }
+        var view = e.target.closest("[data-attach-view]");
+        if (view && attachCtx) { attachView(view.getAttribute("data-attach-view")); return; }
+        var del = e.target.closest("[data-attach-del]");
+        if (del && attachCtx) { attachConfirmDeleteId = del.getAttribute("data-attach-del"); attachRenderPanel(); return; }
+        var delYes = e.target.closest("[data-attach-del-yes]");
+        if (delYes && attachCtx) { attachDelete(attachCtx.kind, delYes.getAttribute("data-attach-del-yes")); return; }
+        if (e.target.closest("[data-attach-del-no]")) { attachConfirmDeleteId = ""; attachRenderPanel(); return; }
+      });
+      ["gr", "plan", "syl", "book"].forEach(function (kind) {
+        ["attachCamera-", "attachFile-"].forEach(function (prefix) {
+          var input = $(prefix + kind);
+          if (!input) return;
+          input.addEventListener("change", function () {
+            var files = this.files;
+            attachAddFiles(kind, files);
+            this.value = "";
+          });
+        });
+      });
+      $("grViewerClose").addEventListener("click", attachViewerClose);
+      $("grAttachViewer").addEventListener("click", function (e) { if (e.target === this) attachViewerClose(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && $("grAttachViewer").classList.contains("open")) attachViewerClose();
       });
 
       /* ---------- Attach Register Photo: OCR fetch into the GR Book ----------
@@ -2942,8 +3485,10 @@
           document.head.appendChild(s);
         });
       }
+      var ocrStatusSink = null; /* Lesson Plan / Syllabus scan apna status yahan se leta hai */
       function ocrSetStatus(msg, pct) {
         $("ocrStatus").textContent = msg;
+        if (ocrStatusSink) { try { ocrStatusSink(msg, pct); } catch (e) { /* status best-effort */ } }
         if (typeof pct === "number") $("ocrBar").style.width = Math.round(pct * 100) + "%";
       }
       function ocrSetStep(n) {
@@ -3895,6 +4440,7 @@
       var ocrLastFile = null;
       function startOcrScan(file) {
         if (!file) return;
+        ocrStatusSink = null;
         ocrLastFile = file;
         var run = ++ocrRunId;
         ocrHideError();
@@ -4003,7 +4549,7 @@
          engine and its reading data are already loaded by the time a photo
          is attached, instead of that wait landing inside the first scan. */
       document.addEventListener("click", function (e) {
-        if (e.target.closest('[data-view="grbook"], [data-goto="grbook"]')) warmOcrEngine();
+        if (e.target.closest('[data-view="grbook"], [data-goto="grbook"], [data-view="t-lesson-plan"], [data-goto="t-lesson-plan"], [data-view="t-syllabus"], [data-goto="t-syllabus"]')) warmOcrEngine();
       });
       $("ocrErrorManualBtn").addEventListener("click", function () {
         ocrRunId++; // ignore any scan result still on its way
@@ -4467,24 +5013,26 @@
 
       /* --- Subject Books --- */
       function renderBooks() {
-        $("bookList").innerHTML = BOOKS.map(function (b) { return '<div class="book-card"><span class="book-spine"></span><span><b>' + esc(b.title) + '</b><span>' + esc(b.subject) + ' · ' + esc(b.cls) + '</span><span>' + esc(b.author) + (b.pages ? ' · ' + b.pages + ' pages' : '') + (b.edition ? ' · ' + esc(b.edition) : '') + '</span></span></div>'; }).join("");
+        ensureBookIds();
+        $("bookList").innerHTML = BOOKS.length ? BOOKS.map(function (b) { return '<div class="book-card"><span class="book-spine"></span><span><b>' + esc(b.title) + '</b><span>' + esc(b.subject) + ' · ' + esc(b.cls) + '</span><span class="book-pages-row"><span>' + esc(b.author) + (b.pages ? ' · ' + esc(b.pages) + ' pages' : '') + (b.edition ? ' · ' + esc(b.edition) : '') + '</span>' + attachBtnHTML("book", b.id, "", b, b.title) + '</span></span></div>'; }).join("") : '<div class="entry-item"><p>Abhi koi subject book nahi hai — upar form se add karein.</p></div>';
       }
       $("tBookForm").addEventListener("submit", function (e) {
         e.preventDefault(); var f = new FormData(e.target);
-        BOOKS.unshift({ subject: f.get("subject"), title: f.get("title"), author: f.get("author"), cls: f.get("cls"), pages: f.get("pages"), edition: f.get("edition") });
-        e.target.reset(); renderBooks();
+        BOOKS.unshift({ id: "book-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), subject: f.get("subject"), title: f.get("title"), author: f.get("author"), cls: f.get("cls"), pages: f.get("pages"), edition: f.get("edition"), attachments: [] });
+        e.target.reset(); $("tBookClass").value = "Class 3"; renderBooks(); ssmsSave();
         $("tBookMsg").classList.add("show"); setTimeout(function () { $("tBookMsg").classList.remove("show"); }, 3000);
         toast("Subject book added ✓");
       });
 
       /* --- Syllabus --- */
       function renderSyllabus() {
-        $("sylList").innerHTML = SYLLABI.map(function (s) { return '<div class="entry-item"><b>' + esc(s.subject) + ' — ' + esc(s.cls) + '</b><p>' + esc(s.topics) + '</p><div class="meta"><span>' + esc(s.term) + '</span><span>' + (s.progress || 0) + '% covered</span></div><div class="progress" style="margin-top:9px;"><i style="width:' + Math.min(100, Math.max(0, +s.progress || 0)) + '%"></i></div></div>'; }).join("");
+        ensureSylIds();
+        $("sylList").innerHTML = SYLLABI.length ? SYLLABI.map(function (s) { return '<div class="entry-item"><b>' + esc(s.subject) + ' — ' + esc(s.cls) + '</b><p>' + esc(s.topics) + '</p><div class="meta"><span>' + esc(s.term) + '</span><span>' + (s.progress || 0) + '% covered</span></div><div class="progress" style="margin-top:9px;"><i style="width:' + Math.min(100, Math.max(0, +s.progress || 0)) + '%"></i></div><div class="entry-attach-row">' + attachBtnHTML("syl", s.id, "", s, s.subject + " " + s.cls) + '</div></div>'; }).join("") : '<div class="entry-item"><p>Abhi koi syllabus plan nahi hai — upar form se banayein ya scan karein.</p></div>';
       }
       $("tSylForm").addEventListener("submit", function (e) {
         e.preventDefault(); var f = new FormData(e.target);
-        SYLLABI.unshift({ cls: f.get("cls"), subject: f.get("subject"), term: f.get("term"), topics: f.get("topics"), progress: f.get("progress") });
-        e.target.reset(); renderSyllabus();
+        SYLLABI.unshift({ id: "syl-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), cls: f.get("cls"), subject: f.get("subject"), term: f.get("term"), topics: f.get("topics"), progress: f.get("progress"), attachments: [] });
+        e.target.reset(); $("tSylClass").value = "Class 3"; renderSyllabus(); ssmsSave();
         $("tSylMsg").classList.add("show"); setTimeout(function () { $("tSylMsg").classList.remove("show"); }, 3000);
         toast("Syllabus created ✓");
       });
@@ -4501,26 +5049,59 @@
         toast("Test assigned ✓");
       });
 
-      /* --- Lesson Plan --- */
+      /* --- Lesson Plan ---
+         Saved plan table ki row nahi, poora document banta hai: Topic
+         heading, Class/Subject/Week/Status ki labelled patti, aur
+         Objectives/Activities/Materials/Homework ke labelled sections.
+         Khaali field bhi heading ke saath "Not added yet" dikhata hai,
+         taake detail adhoori na lage. */
       function planStatusPill(st) { return st === "Completed" ? "paid" : st === "In Progress" ? "cls" : "pending"; }
+      function planMetaItem(label, valueHTML) {
+        return '<div class="plan-doc-meta-item"><span>' + label + "</span><b>" + valueHTML + "</b></div>";
+      }
+      function planSection(cls, heading, value) {
+        var text = String(value == null ? "" : value).trim();
+        return '<section class="plan-doc-section ' + cls + '"><h4>' + heading + "</h4>" +
+          (text ? "<p>" + esc(text) + "</p>" : '<p class="plan-doc-empty-text">Not added yet</p>') + "</section>";
+      }
       function renderLessonPlans() {
+        ensurePlanIds();
         var fc = $("tPlanFilterClass").value, fs = $("tPlanFilterSubject").value;
         var rows = LESSON_PLANS.filter(function (p) { return (fc === "all" || p.cls === fc) && (fs === "all" || p.subject === fs); });
-        $("planRows").innerHTML = rows.length ? rows.map(function (p) {
-          var bits = [];
-          if (p.objectives) bits.push("<b>Objectives:</b> " + esc(p.objectives));
-          if (p.activities) bits.push("<b>Activities:</b> " + esc(p.activities));
-          if (p.materials) bits.push("<b>Materials:</b> " + esc(p.materials));
-          if (p.homework) bits.push("<b>Homework:</b> " + esc(p.homework));
-          var detail = bits.length ? '<div style="font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:3px;line-height:1.55;">' + bits.join("<br />") + "</div>" : "";
-          return '<tr><td data-l="Class"><span class="pill cls">' + esc(p.cls) + '</span></td><td data-l="Subject">' + esc(p.subject) + '</td><td data-l="Week / Date">' + esc(p.week) + '</td><td data-l="Topic"><b>' + esc(p.topic) + "</b>" + detail + '</td><td data-l="Status"><span class="pill ' + planStatusPill(p.status) + '">' + esc(p.status) + "</span></td></tr>";
-        }).join("") : '<tr class="empty-row"><td colspan="5">No lesson plans match this filter yet. Create one with the form above.</td></tr>';
-        $("planCount").textContent = "Showing " + rows.length + " of " + LESSON_PLANS.length + " lesson plans (saved on this device).";
+        $("planList").innerHTML = rows.length ? rows.map(function (p) {
+          return '<article class="plan-doc">' +
+            '<span class="plan-doc-topic-label">Topic</span>' +
+            '<h3 class="plan-doc-topic">' + esc(p.topic) + "</h3>" +
+            '<div class="plan-doc-meta">' +
+              planMetaItem("Class", '<span class="pill cls">' + esc(p.cls) + "</span>") +
+              planMetaItem("Subject", esc(p.subject)) +
+              planMetaItem("Week / Date", esc(p.week)) +
+              planMetaItem("Status", '<span class="pill ' + planStatusPill(p.status) + '">' + esc(p.status) + "</span>") +
+            "</div>" +
+            '<div class="plan-doc-sections">' +
+              planSection("s-objectives", "Learning Objectives", p.objectives) +
+              planSection("s-activities", "Activities", p.activities) +
+              planSection("s-materials", "Materials Needed", p.materials) +
+              planSection("s-homework", "Homework", p.homework) +
+            "</div>" +
+            '<div class="plan-doc-foot"><span>Is plan ke documents</span>' +
+              attachBtnHTML("plan", p.id, "", p, p.topic) +
+            "</div>" +
+          "</article>";
+        }).join("") : '<div class="plan-empty">Is filter par abhi koi lesson plan nahi hai.<br />Upar wale form se naya plan bana kar Save karein — us ki poori detail yahan document ki tarah dikhe gi.</div>';
+        $("planCount").textContent = "Showing " + rows.length + " of " + LESSON_PLANS.length + " lesson plans (save aur sync hote hain).";
       }
       $("tPlanForm").addEventListener("submit", function (e) {
         e.preventDefault(); var f = new FormData(e.target);
-        LESSON_PLANS.unshift({ cls: f.get("cls"), subject: f.get("subject"), week: f.get("week"), topic: f.get("topic"), objectives: f.get("objectives"), activities: f.get("activities"), materials: f.get("materials"), homework: f.get("homework"), status: f.get("status") });
-        e.target.reset(); $("tPlanClass").value = "Class 3"; renderLessonPlans();
+        LESSON_PLANS.unshift({ id: "plan-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), cls: f.get("cls"), subject: f.get("subject"), week: f.get("week"), topic: f.get("topic"), objectives: f.get("objectives"), activities: f.get("activities"), materials: f.get("materials"), homework: f.get("homework"), status: f.get("status"), attachments: [] });
+        e.target.reset(); $("tPlanClass").value = "Class 3";
+        /* Save ke baad naya plan foran nazar aaye: filter reset, list
+           par scroll, aur naye document par halki si highlight. */
+        $("tPlanFilterClass").value = "all"; $("tPlanFilterSubject").value = "all";
+        renderLessonPlans(); ssmsSave();
+        var first = $("planList").querySelector(".plan-doc");
+        if (first) first.classList.add("is-new");
+        $("planSavedHead").scrollIntoView({ behavior: "smooth", block: "start" });
         $("tPlanMsg").classList.add("show"); setTimeout(function () { $("tPlanMsg").classList.remove("show"); }, 3000);
         toast("Lesson plan saved ✓");
       });
@@ -4839,6 +5420,177 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("printOverlay").classList.contains("open")) closePrint(); });
       $("printDownload").addEventListener("click", function () { downloadPrintFile(false); });
 
+      /* ================= Scan into Lesson Plan / Syllabus =================
+         Wahi scan engine jo GR Book use karta hai: printed page ke liye
+         bundled Tesseract (offline), handwritten ke liye public TrOCR Space.
+         Parha hua text seedha form ke content field mein aata hai — teacher
+         check/theek karke khud save karta hai, scan khud kuch save nahi
+         karta. Fail ho to asal wajah + Retry / Printed / khud type karne ka
+         option milta hai, aur field ko haath nahi lagaya jata. */
+      function scanPageToText(file, mode, onStatus) {
+        var run = ++ocrRunId;
+        var sink = function (msg, pct) { if (onStatus) onStatus(msg, pct); };
+        ocrStatusSink = sink;
+        var isPdf = /\.pdf$/i.test(file.name || "") || file.type === "application/pdf";
+        var p;
+        if (mode === "handwritten") {
+          p = runSpScan(file, run, isPdf);
+        } else {
+          var objectUrl = "";
+          try { objectUrl = URL.createObjectURL(file); } catch (e) { objectUrl = ""; }
+          var sourceReady = isPdf ? pdfFirstPageCanvas(file)
+            : (objectUrl ? imageFileToCanvas(objectUrl) : Promise.resolve(file));
+          p = sourceReady.then(function (src) {
+            if (run !== ocrRunId) return null;
+            if (!src) throw new Error("no readable page");
+            return runOCR(src, run);
+          });
+        }
+        return p.then(function (text) {
+          if (ocrStatusSink === sink) ocrStatusSink = null;
+          return text;
+        }, function (err) {
+          if (ocrStatusSink === sink) ocrStatusSink = null;
+          throw err;
+        });
+      }
+      function scanErrorText(err) {
+        var detail = err && err.spDetail ? " (Technical detail: " + err.spDetail + ")" : "";
+        if (err && err.ocrKind === "sp-net" && err.spOffline) return "Handwritten scan ke liye internet chahiye — phone ka internet band lag raha hai (browser offline dikha raha hai). Connection on karke Retry Scan dabayein." + detail;
+        if (err && err.ocrKind === "sp-net") return "Handwritten scan nahi ho saka — internet maujood hai, lekin public scan server (HuggingFace Space) tak request nahi pahunchi ya jawab browser tak nahi aaya: server soya hua ya band ho sakta hai, ya is browser/preview ne connection rok di. Thodi dair baad Retry Scan dabayein — server ko jagane mein 1–2 minute lag sakta hai." + detail;
+        if (err && err.ocrKind === "sp-busy") return "Public scan server abhi busy hai — queue bhari hai ya server jaag raha hai. Kuch dair ruk kar Retry Scan dabayein." + detail;
+        if (err && err.ocrKind === "sp-timeout") return "Handwritten scan mein bohat zyada time lag gaya — public scan server slow tha. Ab server jaag chuka hoga, Retry Scan dabayein." + detail;
+        if (err && (err.ocrKind === "sp-api" || err.ocrKind === "sp-job")) return "Handwritten scan nahi ho saka — public scan server ne jawab diya lekin lines parhi nahi ja sakein (server error ya kharab jawab). Thodi dair baad Retry Scan dabayein." + detail;
+        if (err && err.ocrKind === "timeout") return "Scan mein bohat zyada time lag gaya, is liye rok diya gaya. Engine peeche dobara tayyar ho raha hai — thodi dair mein Retry Scan dabayein.";
+        if (err && err.ocrKind === "lib") return "OCR library load nahi hui — connection check karke Retry Scan dabayein.";
+        if (err && err.ocrKind === "engine") return "OCR engine start nahi ho saka — Retry Scan dabayein; phir bhi na chale to page dobara khol kar saaf photo attach karein.";
+        return "Ye file parhi nahi ja saki — doosri saaf photo ya PDF attach karein, ya Retry Scan dabayein.";
+      }
+      var scanState = { plan: { file: null, running: false }, syl: { file: null, running: false } };
+      function scanTargetField(kind) {
+        if (kind === "syl") return $("tSylTopics");
+        var sel = $("planScanTarget");
+        return $(sel ? sel.value : "tPlanObjectives");
+      }
+      function scanTargetName(kind) {
+        if (kind === "syl") return "Topics / Chapters";
+        var sel = $("planScanTarget");
+        return sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : "Learning Objectives";
+      }
+      function scanSetStatus(kind, msg, cls) {
+        var el = $(kind + "ScanStatus");
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "scan-status" + (msg ? " show " + (cls || "busy") : "");
+      }
+      function scanSetRunning(kind, running) {
+        scanState[kind].running = running;
+        document.querySelectorAll('[data-scan-camera="' + kind + '"], [data-scan-file-btn="' + kind + '"], [data-scan-retry="' + kind + '"], [data-scan-printed="' + kind + '"]').forEach(function (b) { b.disabled = running; });
+      }
+      function scanModeOf(kind) {
+        var r = document.querySelector('input[name="' + kind + 'ScanMode"]:checked');
+        return r ? r.value : "tesseract";
+      }
+      function scanSetMode(kind, mode) {
+        document.querySelectorAll('input[name="' + kind + 'ScanMode"]').forEach(function (r) { r.checked = r.value === mode; });
+      }
+      function startFormScan(kind, file) {
+        if (!file || scanState[kind].running) return;
+        scanState[kind].file = file;
+        var retryRow = $(kind + "ScanRetryRow");
+        if (retryRow) retryRow.hidden = true;
+        var isPdf = /\.pdf$/i.test(file.name || "") || file.type === "application/pdf";
+        var isImg = /^image\//.test(file.type || "") || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name || "");
+        var thumb = $(kind + "ScanThumb");
+        if (thumb) {
+          if (isImg && !isPdf) {
+            try { thumb.src = URL.createObjectURL(file); thumb.hidden = false; } catch (e) { thumb.hidden = true; }
+          } else thumb.hidden = true;
+        }
+        if (!isPdf && !isImg) {
+          scanSetStatus(kind, "Sirf photo (JPG/PNG) ya PDF scan ho sakti hai — ye file scan nahi hui aur field mein kuch nahi dala gaya. Saaf photo lein ya khud type kar lein.", "err");
+          if (retryRow) retryRow.hidden = false;
+          return;
+        }
+        var mode = scanModeOf(kind);
+        scanSetRunning(kind, true);
+        scanSetStatus(kind, mode === "handwritten"
+          ? "Handwritten scan shuru ho raha hai — server soya ho to jaagne mein 1–2 minute lag sakta hai…"
+          : "Scan shuru ho raha hai — printed page phone par hi parha jayega…", "busy");
+        scanPageToText(file, mode, function (msg) {
+          var clean = String(msg || "")
+            .replace(/register page/gi, "page")
+            .replace(/Extracting rows from the page…/gi, "Text tayyar ho raha hai…")
+            .replace(/Step \d of 3 — /g, "");
+          if (clean) scanSetStatus(kind, clean, "busy");
+        }).then(function (text) {
+          scanSetRunning(kind, false);
+          var cleanText = String(text || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
+          if (!cleanText || cleanText.length < 3) {
+            scanSetStatus(kind, "Scan chala lekin page se text nahi parha gaya — photo seedhi, flat aur achi roshni mein lein, ek waqt mein sirf ek page. Field mein kuch nahi dala gaya — Retry karein ya field mein khud type kar lein.", "err");
+            if (retryRow) retryRow.hidden = false;
+            var pb = document.querySelector('[data-scan-printed="' + kind + '"]');
+            if (pb) pb.hidden = mode === "tesseract";
+            return;
+          }
+          var field = scanTargetField(kind);
+          if (!field) return;
+          var existing = field.value.trim();
+          field.value = existing ? existing + "\n" + cleanText : cleanText;
+          try { field.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) { /* field value set hai */ }
+          scanSetStatus(kind, "Scan ho gaya ✓ — parha hua text '" + scanTargetName(kind) + "' field mein aa gaya hai. Check karke ghaltiyan theek karein, phir " + (kind === "syl" ? "Create Syllabus" : "Save Lesson Plan") + " dabayein — scan khud save nahi hota.", "ok");
+          toast("Scan ka text field mein aa gaya ✓");
+          field.scrollIntoView({ behavior: "smooth", block: "center" });
+          try { field.focus({ preventScroll: true }); } catch (e2) { field.focus(); }
+        }, function (err) {
+          scanSetRunning(kind, false);
+          scanSetStatus(kind, scanErrorText(err) + " Field mein kuch nahi dala gaya — Retry karein, Printed (Offline) Scan try karein, ya field mein khud type kar lein.", "err");
+          if (retryRow) retryRow.hidden = false;
+          var pb2 = document.querySelector('[data-scan-printed="' + kind + '"]');
+          if (pb2) pb2.hidden = mode === "tesseract";
+        });
+      }
+      ["plan", "syl"].forEach(function (kind) {
+        ["ScanCamera", "ScanFile"].forEach(function (suffix) {
+          var input = $(kind + suffix);
+          if (!input) return;
+          input.addEventListener("change", function () {
+            var file = this.files && this.files[0];
+            this.value = "";
+            if (file) startFormScan(kind, file);
+          });
+        });
+      });
+      document.addEventListener("click", function (e) {
+        var cam = e.target.closest("[data-scan-camera]");
+        if (cam) { var ci = $(cam.getAttribute("data-scan-camera") + "ScanCamera"); if (ci) ci.click(); return; }
+        var fb = e.target.closest("[data-scan-file-btn]");
+        if (fb) { var fi = $(fb.getAttribute("data-scan-file-btn") + "ScanFile"); if (fi) fi.click(); return; }
+        var retry = e.target.closest("[data-scan-retry]");
+        if (retry) {
+          var rk = retry.getAttribute("data-scan-retry");
+          if (scanState[rk].file) startFormScan(rk, scanState[rk].file);
+          else scanSetStatus(rk, "Pehle Camera ya File se page ki photo attach karein, phir scan hoga.", "err");
+          return;
+        }
+        var printed = e.target.closest("[data-scan-printed]");
+        if (printed) {
+          var pk = printed.getAttribute("data-scan-printed");
+          scanSetMode(pk, "tesseract");
+          if (scanState[pk].file) startFormScan(pk, scanState[pk].file);
+          return;
+        }
+        var manual = e.target.closest("[data-scan-manual]");
+        if (manual) {
+          var mk = manual.getAttribute("data-scan-manual");
+          var row = $(mk + "ScanRetryRow");
+          if (row) row.hidden = true;
+          scanSetStatus(mk, "Theek hai — '" + scanTargetName(mk) + "' field mein khud type karein, phir save kar dein. Photo upar reference ke liye maujood hai.", "busy");
+          var field = scanTargetField(mk);
+          if (field) { field.scrollIntoView({ behavior: "smooth", block: "center" }); try { field.focus({ preventScroll: true }); } catch (e2) { field.focus(); } }
+        }
+      });
+
       /* ================= Notices form ================= */
       $("noticeForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -4861,8 +5613,11 @@
          is kept in this browser's local storage on this device and restored
          on the next visit — closing the browser and reopening the page loses
          nothing. The autosave watches the data and writes back any change;
-         the key saves below also write immediately. Photo attachments are
-         kept as file names only (a picked file itself cannot be stored). */
+         the key saves below also write immediately. GR Book / lesson plan /
+         syllabus / subject book attachments are compressed and kept inside their entry's
+         record, so they save and sync with it. ssmsSave reports whether
+         the write really happened, so attachment saves never claim
+         success they did not get. */
       var SSMS_STORE_KEY = "ssms-school-data-v1";
       var ssmsLastSaved = "";
       function ssmsSnapshot() {
@@ -4885,11 +5640,12 @@
       function ssmsSave() {
         try {
           var snap = ssmsSnapshot();
-          if (snap === ssmsLastSaved) return;
+          if (snap === ssmsLastSaved) return true;
           window.localStorage.setItem(SSMS_STORE_KEY, snap);
           ssmsLastSaved = snap;
           cloudSchedulePush();
-        } catch (e) { /* storage full or blocked — the page keeps working for this visit */ }
+          return true;
+        } catch (e) { /* storage full or blocked — the page keeps working for this visit */ return false; }
       }
       function ssmsLoad() {
         var d = null;
@@ -4942,7 +5698,7 @@
         messagingSenderId: "883822873727",
         appId: "1:883822873727:web:e3916f54b28ecee3c9c34a"
       };
-      var CLOUD_COLLECTIONS = ["students", "grBook", "teachers", "attendance", "results", "admissions", "notices", "parentReports", "accounts"];
+      var CLOUD_COLLECTIONS = ["students", "grBook", "teachers", "attendance", "results", "admissions", "notices", "parentReports", "accounts", "lessonPlans", "syllabi", "books"];
       var cloudDb = null;
       var cloudOnline = false;
       var cloudApplying = false;
@@ -5004,6 +5760,23 @@
           var d = cloudCleanRecord(r, false); d._ord = i;
           return { id: cloudDocId(r.id) || ("report-" + cloudHash(String(r.name || "") + "|" + String(r.type || "") + "|" + String(r.remarks || "").slice(0, 60))), data: d };
         });
+        /* Lesson plans & syllabus plans — attachments samet, taake teacher
+           doosre device par login kare to plan aur us ke documents mil jayein. */
+        ensurePlanIds(); ensureSylIds(); ensureBookIds();
+        out.lessonPlans = LESSON_PLANS.map(function (pl, i) {
+          var d = cloudCleanRecord(pl, false); d._ord = i;
+          return { id: cloudDocId(pl.id) || ("plan-" + i), data: d };
+        });
+        out.syllabi = SYLLABI.map(function (sy, i) {
+          var d = cloudCleanRecord(sy, false); d._ord = i;
+          return { id: cloudDocId(sy.id) || ("syl-" + i), data: d };
+        });
+        /* Subject books — book attachment (PDF/photo) samet, taake teacher
+           doosre device par login kare to book aur us ki file mil jaye. */
+        out.books = BOOKS.map(function (bk, i) {
+          var d = cloudCleanRecord(bk, false); d._ord = i;
+          return { id: cloudDocId(bk.id) || ("book-" + i), data: d };
+        });
         /* Sign-up accounts — one document per email, carrying only the
            Head approval data (name, email, role, status, dates), so a
            sign-up or an approval made on any device appears on every
@@ -5032,7 +5805,29 @@
       function cloudMergeList(localDocs, cloudDocs) {
         var byId = {}, order = [];
         cloudSortedDocs(cloudDocs).forEach(function (doc) { byId[doc.id] = doc.data; order.push(doc.id); });
-        localDocs.forEach(function (doc) { if (!Object.prototype.hasOwnProperty.call(byId, doc.id)) { byId[doc.id] = doc.data; order.push(doc.id); } });
+        localDocs.forEach(function (doc) {
+          if (!Object.prototype.hasOwnProperty.call(byId, doc.id)) { byId[doc.id] = doc.data; order.push(doc.id); return; }
+          /* Attachments: cloud copy jeet-ti hai baaki fields mein, lekin
+             attachments dono taraf se union hote hain (minus delete ki gayi
+             ids) — taake abhi attach ki gayi file purani cloud copy se
+             mit na jaye, aur delete ki gayi wapas na aaye. */
+          var cloudRec = byId[doc.id], localRec = doc.data;
+          var hasAtt = (cloudRec && (Array.isArray(cloudRec.attachments) || Array.isArray(cloudRec.attachmentsDeleted))) ||
+                       (localRec && (Array.isArray(localRec.attachments) || Array.isArray(localRec.attachmentsDeleted)));
+          if (!hasAtt) return;
+          var deleted = {};
+          [cloudRec, localRec].forEach(function (r) {
+            ((r && r.attachmentsDeleted) || []).forEach(function (id) { deleted[id] = true; });
+          });
+          var merged = {}, attOrder = [];
+          [cloudRec, localRec].forEach(function (r) {
+            ((r && r.attachments) || []).forEach(function (a) {
+              if (a && a.id && !deleted[a.id] && !merged[a.id]) { merged[a.id] = a; attOrder.push(a.id); }
+            });
+          });
+          cloudRec.attachments = attOrder.map(function (id) { return merged[id]; });
+          cloudRec.attachmentsDeleted = Object.keys(deleted).slice(-60);
+        });
         return order.map(function (id) { return cloudCleanRecord(byId[id], true); });
       }
       function cloudApply(cloudData) {
@@ -5044,6 +5839,9 @@
           if (cloudData.teachers && cloudData.teachers.length) TEACHERS = cloudMergeList(local.teachers, cloudData.teachers);
           if (cloudData.notices && cloudData.notices.length) NOTICES = cloudMergeList(local.notices, cloudData.notices);
           if (cloudData.parentReports && cloudData.parentReports.length) PARENT_REPORTS = cloudMergeList(local.parentReports, cloudData.parentReports);
+          if (cloudData.lessonPlans && cloudData.lessonPlans.length) LESSON_PLANS = cloudMergeList(local.lessonPlans, cloudData.lessonPlans);
+          if (cloudData.syllabi && cloudData.syllabi.length) SYLLABI = cloudMergeList(local.syllabi, cloudData.syllabi);
+          if (cloudData.books && cloudData.books.length) BOOKS = cloudMergeList(local.books, cloudData.books);
           if (cloudData.attendance && cloudData.attendance.length) {
             var att = {}, r;
             for (r in attendance) if (Object.prototype.hasOwnProperty.call(attendance, r)) att[r] = attendance[r];
@@ -5081,6 +5879,8 @@
           renderResults(); renderResultCards(); renderAdmitCards();
           renderNotices("noticeList", NOTICES); renderNotices("dashNotices", NOTICES.slice(0, 3));
           renderParReports();
+          renderLessonPlans(); renderSyllabus(); renderBooks();
+          attachRebindAfterCloud();
           renderMgmtCounts(); fillNextGr(); renderApprovals();
         } catch (e) { /* screens also refresh on navigation */ }
       }
