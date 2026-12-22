@@ -75,62 +75,36 @@
       :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
 
       /* ---------- Layout ---------- */
-      .scrim { display: none; }
-      .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
-      .sidebar {
-        background: var(--teal-dark);
-        color: #eafaf5;
-        padding: 20px 14px 24px;
-        position: sticky; top: 0; height: 100vh;
-        display: flex; flex-direction: column; gap: 4px;
-        overflow-y: auto;
-      }
-      @media (prefers-color-scheme: dark) { .sidebar { background: #0b2420; } }
-      .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 16px; }
-      .brand-mark {
-        width: 44px; height: 44px; flex: none; border-radius: 12px;
-        background: var(--amber); color: #173b35;
-        display: grid; place-items: center;
-        font-family: "Fraunces", serif; font-weight: 700; font-size: 19px;
-      }
-      .brand b { display: block; font-size: 16.5px; line-height: 1.2; letter-spacing: .2px; }
-      .brand span { font-size: 12px; opacity: .75; font-weight: 600; }
-      .nav-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .55; padding: 14px 10px 6px; }
-      .nav-btn {
-        display: flex; align-items: center; gap: 11px; width: 100%;
-        background: transparent; border: 0; color: inherit; text-align: left;
-        padding: 9px 10px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
-        min-height: 42px;
-      }
-      .nav-btn svg { width: 20px; height: 20px; flex: none; opacity: .85; }
-      .nav-btn:hover { background: rgba(255,255,255,.09); }
-      .nav-btn.active { background: var(--amber); color: #173b35; }
-      .nav-btn.active svg { opacity: 1; }
-      .side-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 12.5px; opacity: .8; line-height: 1.55; }
-      .side-foot b { opacity: 1; }
+      .shell { min-height: 100vh; }
 
-      .main { padding: 22px 26px 56px; min-width: 0; max-width: 1240px; width: 100%; margin: 0 auto; }
-      .topbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-      .topbar .grow { flex: 1; min-width: 180px; }
-      .date-line { color: var(--ink-3); font-weight: 700; font-size: 13.5px; }
-      .demo-chip {
-        display: inline-flex; align-items: center; gap: 7px;
-        background: var(--amber-soft); color: var(--ink);
-        border: 1.5px dashed var(--amber); border-radius: 999px;
-        padding: 5px 13px; font-size: 12.5px; font-weight: 800;
+.main { padding: 22px 26px 56px; min-width: 0; max-width: 1240px; width: 100%; margin: 0 auto; }
+      /* Slim bar above every post-login screen: back-to-remote (inside
+         sections only), signed-in user chip, logout. Sticky, so the back
+         button stays reachable while scrolling a section. */
+      .topbar {
+        position: sticky; top: 10px; z-index: 40;
+        display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+        margin-bottom: 16px; padding: 6px;
+        background: rgba(8, 17, 38, .55);
+        border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
+        backdrop-filter: blur(14px) saturate(1.3);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
       }
-      .demo-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
-      .cloud-chip {
-        display: inline-flex; align-items: center; gap: 7px;
-        background: var(--surface); color: var(--ink);
-        border: 1px solid var(--line); border-radius: 999px;
-        padding: 5px 13px; font-size: 12.5px; font-weight: 800;
-        box-shadow: var(--shadow); white-space: nowrap;
+      .topbar .grow { flex: 1; min-width: 8px; }
+      .topbar .admin-chip { box-shadow: none; min-width: 0; }
+      .topbar .admin-chip > span { min-width: 0; }
+      .topbar .admin-chip b, .topbar .admin-chip span span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .back-remote, .topbar .logout-btn { flex: none; }
+      .back-remote { min-height: 40px; border-radius: 999px; }
+      .back-remote[hidden] { display: none; }
+      .logout-btn { border-radius: 999px; min-height: 40px; }
+      @media (max-width: 560px) {
+        .topbar { gap: 8px; margin-bottom: 12px; }
+        .logout-btn .logout-label { display: none; }
+        .admin-chip { padding-right: 10px; }
+        .admin-chip b { max-width: 36vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       }
-      .cloud-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
-      .cloud-chip.synced i { background: var(--green); }
-      .cloud-chip.offline i { background: var(--red); }
-      .admin-chip { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 6px; box-shadow: var(--shadow); }
+.admin-chip { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 6px; box-shadow: var(--shadow); }
       .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex: none; }
       .admin-chip b { font-size: 13.5px; display: block; line-height: 1.15; }
       .admin-chip span { font-size: 11.5px; color: var(--ink-3); font-weight: 700; }
@@ -454,7 +428,13 @@
       body:not(.logged-in) .shell { display: none; }
       .login-card { background: var(--surface); color: var(--ink); border-radius: 18px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.45); width: 100%; max-width: 540px; padding: 28px 28px 24px; }
       .login-brand { text-align: center; margin-bottom: 20px; }
-      .login-brand .brand-mark { margin: 0 auto 12px; width: 58px; height: 58px; font-size: 24px; border-radius: 15px; }
+      .login-brand .brand-mark {
+        margin: 0 auto 12px; width: 58px; height: 58px; font-size: 24px; border-radius: 15px;
+        display: grid; place-items: center;
+        font-family: "Fraunces", Georgia, serif; font-weight: 700;
+        background: linear-gradient(135deg, #2dd4bf, #0ea5a4); color: #04241f;
+        box-shadow: 0 10px 22px rgba(45, 212, 191, .4);
+      }
       .login-brand h1 { font-size: 27px; margin-bottom: 4px; }
       .login-brand p { margin: 0; color: var(--ink-2); font-weight: 700; font-size: 13.5px; }
       .login-brand .login-sub { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); font-weight: 600; }
@@ -491,7 +471,6 @@
       }
 
       /* ---------- Responsive ---------- */
-      .menu-btn { display: none; }
       @media (max-width: 1020px) {
         .stats { grid-template-columns: repeat(2, 1fr); }
         .teacher-grid { grid-template-columns: repeat(2, 1fr); }
@@ -500,17 +479,6 @@
         .form-grid { grid-template-columns: repeat(2, 1fr); }
       }
       @media (max-width: 760px) {
-        .shell { grid-template-columns: 1fr; }
-        .sidebar {
-          position: static; width: auto; height: auto; overflow: visible;
-          padding: 14px 12px 12px;
-        }
-        .brand { padding-bottom: 10px; }
-        .sidebar .nav-label, .sidebar .session-block, .side-foot { display: none; }
-        #mainNav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-        #mainNav .nav-btn { justify-content: center; padding: 8px 4px; font-size: 13px; min-height: 44px; gap: 7px; }
-        #mainNav .nav-btn svg { width: 17px; height: 17px; }
-        .scrim { display: none; }
         .main { padding: 16px 14px 48px; }
         .banner { grid-template-columns: 1fr; }
         .banner img { min-height: 150px; max-height: 190px; order: -1; }
@@ -568,7 +536,7 @@
       }
 
       /* ---------- Frosted glass surfaces ---------- */
-      .card, .stat, .table-card, .form-card, .teacher, .class-card, .admin-chip, .cloud-chip, .print-bar {
+      .card, .stat, .table-card, .form-card, .teacher, .class-card, .admin-chip, .print-bar {
         background: var(--surface);
         border: 1px solid rgba(255, 255, 255, .22);
         backdrop-filter: blur(14px) saturate(1.3);
@@ -636,7 +604,6 @@
       .notice, .entry-item, .book-card { background: rgba(255, 255, 255, .05); }
       .entry-item .meta span { background: rgba(255, 255, 255, .07); }
       .att-chip { background: rgba(255, 255, 255, .07); color: var(--ink); }
-      .demo-chip { background: rgba(245, 158, 11, .14); color: var(--ink); border-color: rgba(245, 158, 11, .6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
       .report-preview { background: rgba(245, 158, 11, .13); }
       .toast {
         background: rgba(8, 17, 38, .92); color: #f2f6ff;
@@ -644,22 +611,7 @@
         backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       }
 
-      /* ---------- Sidebar ---------- */
-      .sidebar {
-        background: linear-gradient(180deg, rgba(13, 27, 62, .85), rgba(8, 26, 46, .9));
-        border-right: 1px solid rgba(255, 255, 255, .16);
-        backdrop-filter: blur(16px) saturate(1.3);
-        -webkit-backdrop-filter: blur(16px) saturate(1.3);
-        color: #eaf2ff;
-      }
-      .brand-mark {
-        background: linear-gradient(135deg, #2dd4bf, #0ea5a4); color: #04241f;
-        box-shadow: 0 10px 22px rgba(45, 212, 191, .4);
-      }
-      .nav-btn:hover { background: rgba(255, 255, 255, .1); }
-      .nav-btn.active { background: var(--amber); color: #231300; box-shadow: 0 10px 20px -8px rgba(245, 158, 11, .55); }
-
-      /* ---------- Buttons & controls ---------- */
+/* ---------- Buttons & controls ---------- */
       .btn {
         background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #03211d;
         box-shadow: 0 12px 24px -10px rgba(13, 148, 136, .6);
@@ -850,6 +802,7 @@
         }
       }
       @media (max-width: 480px) {
+        .remote-stage { gap: 14px; }
         .remote { border-radius: 84px 84px 38px 38px; padding: 26px 16px 20px; }
         .remote-btn { font-size: 13.5px; min-height: 62px; }
         .remote-grid.mgmt .remote-btn { font-size: 17px; min-height: 80px; }
@@ -857,11 +810,7 @@
         .remote-ok { width: 92px; height: 92px; }
       }
 
-      /* ---------- Management role: no tabs / sidebar — remote only ---------- */
-      body.role-management .sidebar { display: none !important; }
-      body.role-management .shell { grid-template-columns: 1fr; }
-      body.role-management .menu-btn { display: none !important; }
-      body.role-management .scrim { display: none !important; }
+      /* ---------- Management role: remote only ---------- */
       .mgmt-back { display: none; align-items: center; gap: 6px; margin-bottom: 14px; }
       body.role-management .mgmt-back { display: inline-flex; }
 
@@ -1090,54 +1039,13 @@
     </div>
 
     <div class="shell">
-      <div class="scrim" id="scrim"></div>
-      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">S</div>
-          <div><b>Shizcon School</b><span>English Medium · Play Group – Class 5</span></div>
-        </div>
-        <div class="nav-label">Menu</div>
-        <nav id="mainNav">
-          <button class="nav-btn active" data-view="remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 6h.01M10 11h.01M14 11h.01M10 15h.01M14 15h.01"/></svg>Remote</button>
-          <button class="nav-btn" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
-          <button class="nav-btn" data-view="grbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>GR Book</button>
-          <button class="nav-btn" data-view="students"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Students</button>
-          <button class="nav-btn" data-view="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Attendance</button>
-          <button class="nav-btn" data-view="fees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Fees</button>
-          <button class="nav-btn" data-view="teachers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Teachers</button>
-          <button class="nav-btn" data-view="classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M10 10h.01M14 10h.01"/></svg>Classes</button>
-          <button class="nav-btn" data-view="timetable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Timetable</button>
-          <button class="nav-btn" data-view="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>Results</button>
-          <button class="nav-btn" data-view="result-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Result Cards</button>
-          <button class="nav-btn" data-view="admit-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.4 1.7-2 3-2s2.4.6 3 2"/><path d="M14.5 9.5H18M14.5 13H18"/></svg>Admit Cards</button>
-          <button class="nav-btn" data-view="notices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-4 7 4 7z"/><path d="M11.6 13.4 13 20"/></svg>Notices</button>
-          <div class="t-nav-sep" id="teacherNavSep">Teacher Workspace</div>
-          <button class="nav-btn" data-view="t-create-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/><path d="M12 5v6M9 8h6"/></svg>Create Result</button>
-          <button class="nav-btn" data-view="t-attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Mark Attendance</button>
-          <button class="nav-btn" data-view="t-books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Subject Books</button>
-          <button class="nav-btn" data-view="t-syllabus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Syllabus</button>
-          <button class="nav-btn" data-view="t-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>Assign Test</button>
-          <button class="nav-btn" data-view="t-parents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Parents Report</button>
-          <button class="nav-btn" data-view="t-lesson-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>Lesson Plan</button>
-        </nav>
-        <div class="nav-label">Session</div>
-        <div class="session-block" style="padding:0 10px;font-size:13.5px;font-weight:700;line-height:1.9;">
-          Academic Year<br /><b style="font-size:14.5px;">2026 – 27</b><br />
-          Term<br /><b style="font-size:14.5px;">Term 2 · Mid-Term Done</b>
-        </div>
-        <div class="side-foot"><b>Demo preview</b> — sample records are shown so you can try every screen. In the full version, your real students, teachers and fees are saved and managed here.</div>
-      </aside>
 
       <div class="main">
         <div class="topbar">
-          <button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-          <div class="grow">
-            <div class="date-line" id="todayLine">Tuesday, 24 November 2026</div>
-          </div>
-          <span class="demo-chip"><i></i>Demo Preview</span>
-          <span class="cloud-chip" id="cloudChip" role="status"><i></i><span id="cloudChipText">Cloud: Connecting…</span></span>
+          <button class="btn ghost small back-remote" id="backRemoteBtn" type="button" data-goto="remote" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Remote</button>
+          <div class="grow"></div>
           <div class="admin-chip"><span class="avatar" id="userAvatar" aria-hidden="true">AR</span><span><b id="userName">Admin — Shizcon</b><span id="userRole">Principal Office</span></span></div>
-          <button class="btn ghost small logout-btn" id="logoutBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button>
+          <button class="btn ghost small logout-btn" id="logoutBtn" type="button" aria-label="Logout"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="logout-label">Logout</span></button>
         </div>
 
         <!-- ============ REMOTE HOME (first screen after login) ============ -->
@@ -1642,7 +1550,7 @@
           <div class="att-summary"><span class="att-chip p"><b id="tattP">0</b>Present</span><span class="att-chip a"><b id="tattA">0</b>Absent</span><span class="att-chip l"><b id="tattL">0</b>Leave</span><span class="att-chip"><b id="tattPct">0%</b>Attendance</span></div>
           <div class="table-card" id="tattList"></div>
           <p class="count-line" id="tattSavedLine"></p>
-          <p class="count-line">This is the teacher marking desk. The shared Attendance register stays available in the Attendance menu as before.</p>
+          <p class="count-line">This is the teacher marking desk. The shared Attendance register stays available in the Attendance section as before.</p>
         </section>
 
         <!-- ============ TEACHER: SUBJECT BOOKS ============ -->
@@ -2205,7 +2113,7 @@
         // Warm the OCR engine in the background from login on, so a register
         // scan later never waits for the engine and reading data to load.
         try { warmOcrEngine(); } catch (e) { /* warm-up is best-effort */ }
-        // Management gets no sidebar / tabs at all — just its remote buttons
+        // Every role lands on the remote; Management also gets its Back buttons
         document.body.classList.toggle("role-management", roleKey === "management");
         $("loginError").classList.remove("show");
         $("loginPassword").value = "";
@@ -2213,12 +2121,7 @@
         $("userAvatar").textContent = r.initials;
         $("userAvatar").style.background = r.color;
         $("userName").textContent = r.name;
-        $("userRole").textContent = r.label + " · Shizcon School";
-        // Sidebar shows only this role's sections
-        document.querySelectorAll(".nav-btn").forEach(function (b) {
-          b.style.display = r.views.indexOf(b.dataset.view) > -1 ? "" : "none";
-        });
-        var sep = $("teacherNavSep"); if (sep) sep.style.display = roleKey === "teacher" ? "" : "none";
+        $("userRole").textContent = r.label;
         renderRemote(roleKey, r); // first screen after login: the school remote
         // Role limits: the Owner and Management can add students; only the Owner posts notices
         $("admissionCard").style.display = (roleKey === "owner" || roleKey === "management") ? "" : "none";
@@ -2588,11 +2491,7 @@
             '<span class="legend-chip rb-' + d.color + '">' + esc(d.label) + "</span><span>" + esc(d.desc) + "</span></button>";
         }).join("");
         var r = profile || ROLES[roleKey];
-        $("remoteWho").textContent = "Assalam-o-Alaikum, " + (r.name || r.label) + " — ye aap ka " + r.label +
-          " remote hai. Jo button dabayein ge, wahi section khul jayega. " +
-          (roleKey === "management"
-            ? "Wapas remote par aane ke liye Back to Management dabayein."
-            : "Wapas remote par aane ke liye menu mein Remote dabayein.");
+        $("remoteWho").textContent = "Assalam-o-Alaikum, " + (r.name || r.label) + " — button dabayein, section khul jayega.";
         var ok = REMOTE_OK[roleKey];
         $("remoteOkCap").textContent = ok ? ok.cap : "";
         $("remoteOk").dataset.remoteView = ok ? ok.view : "";
@@ -2619,8 +2518,9 @@
         if (currentRole && !roleCan(name)) name = ROLES[currentRole].home; // roles only open their own sections
         document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
         $("view-" + name).classList.add("active");
-        document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.view === name); });
-        $("sidebar").classList.remove("open"); $("scrim").classList.remove("show");
+        // Back-to-remote bar button: hidden on the remote home itself,
+        // always visible inside every section (no dead ends).
+        $("backRemoteBtn").hidden = name === "remote";
         window.scrollTo({ top: 0 });
         /* Notice Board / Parents Report khulte hi taaza data: pehle local
            copy render, phir cloud se fresh copy (throttled) — is liye jo
@@ -2631,14 +2531,9 @@
         if (name === "notices" || name === "t-parents") { try { cloudRefreshThrottled(); } catch (e) { /* offline */ } }
         if (name === "remote" && currentRole === "management") renderMgmtCounts(); // taaza counts remote buttons par
       }
-      $("mainNav").addEventListener("click", function (e) {
-        var b = e.target.closest(".nav-btn"); if (b) showView(b.dataset.view);
-      });
       document.querySelectorAll("[data-goto]").forEach(function (el) {
         el.addEventListener("click", function () { showView(el.dataset.goto); });
       });
-      $("menuBtn").addEventListener("click", function () { $("sidebar").classList.add("open"); $("scrim").classList.add("show"); });
-      $("scrim").addEventListener("click", function () { $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); });
 
       /* ================= Dashboard ================= */
       function renderClassRows() {
@@ -4084,7 +3979,7 @@
         if (ocrLastFile) startOcrScan(ocrLastFile);
       });
       /* Warm the OCR engine the moment the GR Book is opened — by whichever
-         route (sidebar button, remote button, feature link) — so the
+         route (remote button, feature link) — so the
          engine and its reading data are already loaded by the time a photo
          is attached, instead of that wait landing inside the first scan. */
       document.addEventListener("click", function (e) {
@@ -5037,16 +4932,9 @@
       var cloudKnownIds = {};
       CLOUD_COLLECTIONS.forEach(function (c) { cloudKnownIds[c] = {}; });
 
-      function cloudSetStatus(state) {
-        var chip = document.getElementById("cloudChip");
-        var txt = document.getElementById("cloudChipText");
-        if (!chip || !txt) return;
-        chip.classList.remove("synced", "offline");
-        if (state === "synced") { chip.classList.add("synced"); txt.textContent = "Cloud: Synced"; }
-        else if (state === "offline") { chip.classList.add("offline"); txt.textContent = "Cloud: Offline — saved on this device"; }
-        else if (state === "syncing") { txt.textContent = "Cloud: Syncing…"; }
-        else { txt.textContent = "Cloud: Connecting…"; }
-      }
+      /* Cloud status chip removed from the UI — sync keeps running
+         silently in the background. */
+      function cloudSetStatus(state) { /* silent */ }
       function cloudDocId(s) { return String(s == null ? "" : s).replace(/\//g, "_").trim(); }
       function cloudHash(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = ((h << 5) - h + str.charCodeAt(i)) | 0; } return Math.abs(h).toString(36); }
       /* Plain-data copy of a record, safe for Firestore: drops undefined
@@ -5322,7 +5210,6 @@
       Object.keys(EXAMS).forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; $("acExam").appendChild(o); });
       fillClassSelect($("acClass"), false); $("acClass").value = "Class 3";
       renderResultCards(); renderAdmitCards();
-      $("todayLine").textContent = new Date(2026, 10, 24).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       renderClassRows(); renderClassGrid(); renderStudents(); renderGrBook(); renderAttendance();
       renderFees(); updateFeeStats(); fillTeacherClassSelect(); renderTeachers(); renderBudget(); renderTimetable(); renderResults();
       renderNotices("noticeList", NOTICES);
