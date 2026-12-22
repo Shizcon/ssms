@@ -893,7 +893,7 @@
       .rb-black { background: #1f2430; color: #ffffff; }
       .rb-teal { background: #0d9488; color: #ffffff; }
       .rb-amber { background: #f59e0b; color: #2a1802; }
-      /* Management: its three modules as three big full-width buttons */
+      /* Management: its two modules as two big full-width buttons */
       .remote-grid.mgmt { grid-template-columns: 1fr; }
       .remote-grid.mgmt .remote-btn { min-height: 88px; font-size: 19px; border-radius: 20px; }
       .remote-brand {
@@ -1068,8 +1068,8 @@
         body.role-owner .remote-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
       }
       body.role-owner .remote-btn:active { transform: scale(.97); }
-      /* Dashboard — aakhri button poori chaudi patti, sab se numayan */
-      body.role-owner .remote-grid.owner .remote-btn:last-child {
+      /* Dashboard — pehla button poori chaudi patti, sab se numayan */
+      body.role-owner .remote-grid.owner .remote-btn:first-child {
         grid-column: 1 / -1; min-height: 68px; font-size: 16px;
         background: linear-gradient(92deg, #14b8a6, #2563eb); color: #fff;
       }
@@ -2841,8 +2841,8 @@
           views: ["remote", "dashboard", "students", "attendance", "fees", "teachers", "classes", "timetable", "results", "notices", "t-parents", "result-cards", "admit-cards", "grbook"], home: "remote",
           sees: "Login ke baad pehle School Remote khulta hai — Fees, Attendance, Results, Notices, Parents Report, HR/Payroll, Timetable, GR Book, Students, Teachers, Admit Cards aur baaki sab sections ke bare rang-birange button. Dashboard par account approvals bhi hain." },
         management: { label: "Management", email: "management@shizcon.edu", name: "School Manager", sub: "Management · School Office", initials: "SM", color: "#2563eb",
-          views: ["remote", "students", "teachers", "grbook"], home: "remote",
-          sees: "The Management remote — three big buttons only, no tabs or side menu: HR (Teachers & Staff), Admin (student list & new admission) and GR Book (the General Register of all students). Tap a button to open it; Back to Management returns to the remote." },
+          views: ["remote", "students", "grbook"], home: "remote",
+          sees: "The Management remote — two big buttons only, no tabs or side menu: Admin (student list & new admission) and GR Book (the General Register of all students). Tap a button to open it; Back to Management returns to the remote." },
         superadmin: { label: "Super Admin", email: "superadmin@shizcon.edu", name: "Super Admin", sub: "Super Admin · Full Detail", initials: "SA", color: "#16265c",
           views: ["sa", "sa-detail", "dashboard", "students", "attendance", "fees", "teachers", "classes", "timetable", "results", "notices", "t-parents", "result-cards", "admit-cards", "grbook", "t-create-result", "t-attendance", "t-books", "t-syllabus", "t-test", "t-lesson-plan"], home: "sa",
           sees: "Super Admin panel — navy sidebar menu ke saath poori school ki detail: Admission, Students, Staff, Fees, Accounting, Salary, Attendance, Timetable, Reports aur Settings. Dashboard par income/expense ke colorful cards aur charts hain, aur upar Search Student se kisi bhi student ki profile khulti hai." }
@@ -3192,10 +3192,12 @@
          role ke kisi asal section ko kholta hai — koi dead/fake button
          nahi (SSMS mein AI ya Accounts module hai hi nahi, is liye un ke
          button bhi nahi). Power button = Logout, OK = role ka main
-         section. Management ke teen button wahi purane hain: HR (blue),
-         Admin (teal), GR Book (amber). */
+         section. Management ke do button hain: Admin (teal) aur
+         GR Book (amber) — HR Management se hata diya gaya hai. Owner
+         ke remote par Dashboard sab se pehla button hai. */
       var REMOTE_BUTTONS = {
         owner: [
+          { view: "dashboard", label: "Dashboard", color: "green", desc: "School overview & account approvals" },
           { view: "fees", label: "Fees", color: "yellow", desc: "Challans, installments & fee status" },
           { view: "attendance", label: "Attendance", color: "green", desc: "Daily register — present, absent, leave" },
           { view: "results", label: "Results", color: "blue", desc: "Mid-Term results, class by class" },
@@ -3208,8 +3210,7 @@
           { view: "teachers", label: "Teachers", color: "green", desc: "Teacher profiles & staff", hrTab: false },
           { view: "admit-cards", label: "Admit Cards", color: "blue", desc: "Exam admit cards, print-ready" },
           { view: "result-cards", label: "Result Cards", color: "black", desc: "A4 result cards, print-ready" },
-          { view: "classes", label: "Classes", color: "yellow", desc: "Play Group to Matric — rooms & strength" },
-          { view: "dashboard", label: "Dashboard", color: "green", desc: "School overview & account approvals" }
+          { view: "classes", label: "Classes", color: "yellow", desc: "Play Group to Matric — rooms & strength" }
         ],
         teacher: [
           { view: "t-attendance", label: "Mark Attendance", color: "green", desc: "Aaj ka class register" },
@@ -3244,7 +3245,6 @@
           { view: "admit-cards", label: "Admit Card", color: "blue", desc: "Exam admit card print karein" }
         ],
         management: [
-          { view: "teachers", label: "HR", color: "blue", desc: "Teachers & staff", subId: "mgmtHrLine", sub: "Teachers & staff" },
           { view: "students", label: "Admin", color: "teal", desc: "Student list · New Admission", subId: "mgmtStudentsLine", sub: "Student list · New Admission" },
           { view: "grbook", label: "GR Book", color: "amber", desc: "General Register · All students", subId: "mgmtGrLine", sub: "General Register · All students" }
         ],
@@ -3480,7 +3480,6 @@
       function renderMgmtCounts() {
         // Ye lines sirf Management remote ke buttons par hain — baaki roles
         // ke remote par ye ids maujood nahi, is liye pehle check karein.
-        if ($("mgmtHrLine")) $("mgmtHrLine").textContent = (TEACHERS.length + STAFF.length) + " staff · Teachers, profiles & salary budget";
         if ($("mgmtStudentsLine")) $("mgmtStudentsLine").textContent = STUDENTS.length + " students · List & New Admission";
         if ($("mgmtGrLine")) $("mgmtGrLine").textContent = (STUDENTS.length + REGISTER.length) + " entries · Admission & Withdraw Register";
       }
