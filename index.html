@@ -1248,7 +1248,7 @@
 
       /* ---------- Sidebar ---------- */
       .sa-sidebar {
-        position: fixed; left: 0; top: 0; bottom: 0; width: 252px; z-index: 70;
+        position: fixed; left: 0; top: 0; bottom: 0; width: 252px; z-index: 90;
         flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
         background: linear-gradient(180deg, #12204e 0%, #0b173a 100%);
         color: #c9d4f2; box-shadow: 4px 0 24px rgba(8, 17, 46, .35);
@@ -1269,7 +1269,28 @@
         padding: 14px 16px 6px; font-size: 11px; font-weight: 900;
         letter-spacing: .14em; color: #7e90c4;
       }
-      .sa-nav { padding: 0 8px 14px; }
+      .sa-nav { padding: 0 8px 14px; counter-reset: sa-section; }
+      /* Owner ki tartib walay group headings: 1 Admin Detail,
+         2 Student, 3 Account and Profit, 4 HR, 5 Others, 6 Settings */
+      .sa-menu-heading {
+        counter-increment: sa-section;
+        display: flex; align-items: center; gap: 8px;
+        margin: 17px 10px 6px; color: #f5a623;
+        font-size: 12.5px; font-weight: 900; letter-spacing: .09em;
+        text-transform: uppercase; line-height: 1.25;
+      }
+      .sa-menu-heading:first-child { margin-top: 5px; }
+      .sa-menu-heading::before {
+        content: counter(sa-section);
+        display: grid; place-items: center; flex: none;
+        width: 20px; height: 20px; border-radius: 50%;
+        background: #e91e63; color: #fff;
+        font-size: 11.5px; font-weight: 900; letter-spacing: 0;
+      }
+      .sa-menu-heading::after {
+        content: ""; flex: 1; min-width: 12px; height: 1px;
+        background: rgba(255, 255, 255, .18);
+      }
       .sa-nav button {
         width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
         background: none; border: 0; border-left: 3px solid transparent; border-radius: 0 8px 8px 0;
@@ -1294,8 +1315,17 @@
       }
       .sa-side-foot b { color: #fff; font-size: 14px; }
       .sa-backdrop {
-        position: fixed; inset: 0; z-index: 68; background: rgba(6, 12, 32, .55);
+        position: fixed; inset: 0; z-index: 88; background: rgba(6, 12, 32, .55);
       }
+      /* Drawer band karne ka wazeh ✕ — sirf phone/tablet drawer par;
+         desktop par sidebar hamesha khuli rehti hai, ✕ ki zaroorat nahi. */
+      .sa-close-btn {
+        display: none; margin-left: auto; flex: none; width: 42px; height: 42px;
+        border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16);
+        color: #fff; font-size: 20px; font-weight: 900; line-height: 1;
+        place-items: center; cursor: pointer;
+      }
+      .sa-close-btn:hover, .sa-close-btn:focus-visible { background: #e91e63; }
 
       /* ---------- Top bar ---------- */
       .sa-topbar {
@@ -1305,10 +1335,12 @@
         box-shadow: 0 6px 20px -8px rgba(8, 17, 46, .55);
       }
       .sa-burger {
-        display: none; background: rgba(255, 255, 255, .12); color: #fff; border: 0;
-        border-radius: 8px; width: 42px; height: 42px; flex: none; place-items: center;
+        display: none; background: #e91e63; color: #fff; border: 0;
+        border-radius: 99px; height: 42px; flex: none; align-items: center; gap: 7px;
+        padding: 0 15px 0 12px; font-weight: 900; font-size: 14.5px; cursor: pointer;
+        box-shadow: 0 6px 16px -6px rgba(233, 30, 99, .8);
       }
-      .sa-burger svg { width: 22px; height: 22px; }
+      .sa-burger svg { width: 21px; height: 21px; flex: none; }
       .sa-search { position: relative; display: flex; flex: 0 1 340px; min-width: 0; }
       .sa-search input {
         flex: 1; min-width: 0; height: 40px; border: 0; border-radius: 6px 0 0 6px;
@@ -1620,13 +1652,39 @@
         .sa-cards { grid-template-columns: repeat(3, 1fr); }
         .sa-adm-grid { grid-template-columns: repeat(3, 1fr); }
       }
+      /* Desktop par upar wali navy button bar (Search / English /
+         Main Campus / Log Out) kabhi clip na ho: chhoti desktop
+         width ya browser zoom par pehle naam, phir mail icon
+         chhupta hai — pills aur Log Out hamesha nazar aate hain. */
+      @media (min-width: 901px) {
+        .sa-topbar { overflow: visible; }
+        .sa-topbar > * { min-width: 0; }
+        /* Rang-birangi quick button strip dashboard ke upar chipki
+           rehti hai — scroll par bhi "above button tab" maujood. */
+        .sa-quick { position: sticky; top: 68px; z-index: 60; }
+      }
+      @media (max-width: 1280px) and (min-width: 901px) {
+        .sa-user b { display: none; }
+        .sa-search { flex-basis: 260px; }
+      }
+      @media (max-width: 1120px) and (min-width: 901px) {
+        #saMailBtn { display: none; }
+        .sa-pill { padding: 8px 11px; }
+        .sa-search { flex-basis: 190px; }
+        .sa-topbar { gap: 7px; padding: 0 10px; }
+      }
       @media (max-width: 900px) {
         body.role-superadmin .main { margin-left: 0; padding: 74px 12px 22px; }
-        .sa-sidebar { transform: translateX(-106%); width: 272px; }
+        .sa-sidebar { transform: translateX(-106%); width: min(304px, 88vw); }
         body.role-superadmin.sa-open .sa-sidebar { transform: translateX(0); }
         body.role-superadmin.sa-open .sa-backdrop { display: block; }
+        /* List khuli ho to peeche wala page na ghume — sirf list scroll ho */
+        body.role-superadmin.sa-open { overflow: hidden; }
+        .sa-close-btn { display: grid; }
+        .sa-nav button { min-height: 46px; }
+        .sa-sub button { min-height: 42px; }
         .sa-topbar { left: 0; padding: 0 10px; gap: 7px; }
-        .sa-burger { display: grid; }
+        .sa-burger { display: inline-flex; }
         .sa-pill { display: none; }
         #saMailBtn, .sa-user { display: none; }
         .sa-user b { display: none; }
@@ -1642,6 +1700,41 @@
         .sa-quick button { width: calc(25% - 8px); min-width: 64px; flex: 1 1 64px; }
         .sa-toolbar input[type="search"] { min-width: 130px; flex: 1; }
         .sa-toolbar label { flex: 1 1 100%; }
+      }
+      /* Phone par Super Admin ki list/table chaudi sideways-scroll
+         table nahi rehti: har record ek saaf card banta hai, har
+         field ke saath us ka label — Action aur Certificates bhi
+         card ke andar poori chaudi mein, kuch side mein nahi chhupta. */
+      @media (max-width: 760px) {
+        .sa-table-wrap { overflow-x: visible; }
+        table.sa-table { min-width: 0; display: block; }
+        table.sa-table thead { display: none; }
+        table.sa-table tbody { display: block; }
+        table.sa-table tbody tr {
+          display: block; margin: 10px; padding: 8px 4px;
+          border: 1px solid #e7ecf5; border-radius: 12px; background: #fff;
+          box-shadow: 0 6px 18px -12px rgba(8, 17, 46, .4);
+        }
+        table.sa-table tbody tr:nth-child(even) { background: #fbfcff; }
+        table.sa-table td {
+          display: flex; justify-content: space-between; align-items: center;
+          gap: 14px; border: 0; padding: 6px 12px; text-align: right;
+          overflow-wrap: anywhere;
+        }
+        table.sa-table td::before {
+          content: attr(data-l); flex: none; text-align: left;
+          font-size: 11px; font-weight: 900; text-transform: uppercase;
+          letter-spacing: .05em; color: #71807c;
+        }
+        table.sa-table td:first-child { justify-content: flex-start; text-align: left; }
+        table.sa-table td:first-child::before { display: none; }
+        table.sa-table td.sa-empty-cell { justify-content: center; text-align: center; }
+        table.sa-table td.sa-empty-cell::before { display: none; }
+        .sa-person { min-width: 0; }
+        .sa-action-cell { min-width: 0; width: 100%; }
+        .sa-action, .sa-cert { max-width: none; width: 100%; min-height: 42px; }
+        table.sa-table td:has(> .sa-action-cell) { display: block; text-align: left; }
+        table.sa-table td:has(> .sa-action-cell)::before { display: block; margin-bottom: 6px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .sa-sidebar, .sa-nav .sa-chev { transition: none; }
@@ -1811,6 +1904,7 @@
         <div class="sa-side-head">
           <div class="sa-logo" aria-hidden="true">S</div>
           <div><b>Shizcon School</b><span>Super Admin</span></div>
+          <button type="button" class="sa-close-btn" id="saCloseBtn" aria-label="Close Super Admin menu">✕</button>
         </div>
         <div class="sa-nav-label">MAIN NAVIGATION</div>
         <nav class="sa-nav" id="saNav"></nav>
@@ -1818,7 +1912,7 @@
       </aside>
       <div class="sa-backdrop" id="saBackdrop"></div>
       <header class="sa-topbar">
-        <button type="button" class="sa-burger" id="saBurger" aria-label="Open Super Admin menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button type="button" class="sa-burger" id="saBurger" aria-label="Open Super Admin menu list" aria-expanded="false" aria-controls="saSidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
         <form class="sa-search" id="saSearchForm" autocomplete="off">
           <input id="saSearchInput" type="search" placeholder="Search Student.." aria-label="Search student by name, roll or GR number" />
           <button type="submit" class="sa-search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
@@ -6744,14 +6838,13 @@
       function saIcon(name, cls) {
         return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (SA_ICONS[name] || SA_ICONS.dot) + "</svg>";
       }
-      /* Menu — video wala order; har item asal section/detail kholta hai */
+      /* Menu — owner ki tartib: 1 Admin Detail, 2 Student,
+         3 Account and Profit, 4 HR, 5 Others, 6 Settings.
+         Har purana item maujood hai aur asal section/detail kholta hai. */
       var SA_MENU = [
-        { label: "Dashboard", icon: "dash", target: "view:sa", key: "dashboard" },
-        { label: "Admission Management", icon: "admit", key: "g-admission", sub: [
-          { label: "Admit Student", target: "view:students#admission", key: "admit-student" },
-          { label: "GR Book", target: "view:grbook", key: "grbook" },
-          { label: "Admission Reports", target: "detail:admission-reports", key: "admission-reports" }
-        ] },
+        { heading: "Admin Detail" },
+        { label: "Admin Dashboard", icon: "dash", target: "view:sa", key: "dashboard" },
+        { heading: "Student" },
         { label: "Student Management", icon: "students", key: "g-students", sub: [
           { label: "Student Information", target: "detail:student-info", key: "student-info" },
           { label: "Student Promotion", target: "detail:student-promotion", key: "student-promotion" },
@@ -6759,27 +6852,12 @@
           { label: "Student Transfer", target: "detail:student-transfer", key: "student-transfer" },
           { label: "Student Info Reports", target: "detail:student-reports", key: "student-reports" }
         ] },
-        { label: "Parent Accounts", icon: "parents", target: "detail:parent-accounts", key: "parent-accounts" },
-        { label: "Staff Management", icon: "staff", key: "g-staff", sub: [
-          { label: "Staff Information", target: "detail:staff-info", key: "staff-info" },
-          { label: "HR / Payroll", target: "view:teachers#budget", key: "hr-payroll" },
-          { label: "Add Teacher", target: "view:teachers#add-teacher", key: "add-teacher" }
+        { label: "Admission Management", icon: "admit", key: "g-admission", sub: [
+          { label: "Admit Student", target: "view:students#admission", key: "admit-student" },
+          { label: "GR Book", target: "view:grbook", key: "grbook" },
+          { label: "Admission Reports", target: "detail:admission-reports", key: "admission-reports" }
         ] },
-        { label: "ID Card Printing", icon: "idcard", target: "view:admit-cards", key: "admit-cards" },
-        { label: "Accountants", icon: "calc", target: "detail:accountants", key: "accountants" },
-        { label: "Parent Complaints", icon: "chat", target: "detail:parent-complaints", key: "parent-complaints", badge: "reports" },
-        { label: "Notice Board", icon: "notice", target: "view:notices", key: "notices" },
-        { label: "Classes & Sections", icon: "classes", target: "detail:classes-sections", key: "classes-sections" },
-        { label: "Manage Subjects", icon: "book", target: "detail:subjects", key: "subjects" },
-        { label: "Manage Attendance", icon: "att", key: "g-attendance", sub: [
-          { label: "Students Attendance", target: "view:attendance", key: "students-attendance" },
-          { label: "Staff Attendance", target: "detail:staff-attendance", key: "staff-attendance" }
-        ] },
-        { label: "Online Classes", icon: "video", target: "detail:online-classes", key: "online-classes" },
-        { label: "Timetable Management", icon: "clock", key: "g-timetable", sub: [
-          { label: "Add Timetable", target: "detail:add-timetable", key: "add-timetable" },
-          { label: "Manage Timetable", target: "view:timetable", key: "manage-timetable" }
-        ] },
+        { heading: "Account and Profit" },
         { label: "Fee Payment", icon: "fee", target: "detail:fee-payment", key: "fee-payment" },
         { label: "Accounting", icon: "account", key: "g-accounting", sub: [
           { label: "Generate Monthly Fee", target: "view:fees", key: "generate-fee" },
@@ -6787,8 +6865,31 @@
           { label: "SMS To Fee Defaulters", target: "detail:sms-defaulters", key: "sms-defaulters" },
           { label: "Print Balancesheet", target: "detail:balancesheet", key: "balancesheet" }
         ] },
-        { label: "Expense Management", icon: "expense", target: "detail:expenses", key: "expenses" },
+        { heading: "HR" },
+        { label: "Teachers / Staff Management", icon: "staff", key: "g-staff", sub: [
+          { label: "Staff Information", target: "detail:staff-info", key: "staff-info" },
+          { label: "HR Budget / Payroll", target: "view:teachers#budget", key: "hr-payroll" },
+          { label: "Add Teacher", target: "view:teachers#add-teacher", key: "add-teacher" }
+        ] },
         { label: "Salary & Loan Management", icon: "salary", target: "detail:salary-loan", key: "salary-loan" },
+        { label: "Attendance Management", icon: "att", key: "g-attendance", sub: [
+          { label: "Students Attendance", target: "view:attendance", key: "students-attendance" },
+          { label: "Staff Attendance", target: "detail:staff-attendance", key: "staff-attendance" }
+        ] },
+        { label: "Expense Management", icon: "expense", target: "detail:expenses", key: "expenses" },
+        { heading: "Others" },
+        { label: "Parent Accounts", icon: "parents", target: "detail:parent-accounts", key: "parent-accounts" },
+        { label: "Parent Complaints", icon: "chat", target: "detail:parent-complaints", key: "parent-complaints", badge: "reports" },
+        { label: "Notice Board", icon: "notice", target: "view:notices", key: "notices" },
+        { label: "Classes & Sections", icon: "classes", target: "detail:classes-sections", key: "classes-sections" },
+        { label: "Manage Subjects", icon: "book", target: "detail:subjects", key: "subjects" },
+        { label: "Online Classes", icon: "video", target: "detail:online-classes", key: "online-classes" },
+        { label: "Timetable Management", icon: "clock", key: "g-timetable", sub: [
+          { label: "Add Timetable", target: "detail:add-timetable", key: "add-timetable" },
+          { label: "Manage Timetable", target: "view:timetable", key: "manage-timetable" }
+        ] },
+        { label: "ID Card Printing", icon: "idcard", target: "view:admit-cards", key: "admit-cards" },
+        { label: "Accountants", icon: "calc", target: "detail:accountants", key: "accountants" },
         { label: "Reporting Area", icon: "report", key: "g-reports", sub: [
           { label: "Fee Defaulters Report", target: "detail:fee-defaulters", key: "fee-defaulters" },
           { label: "Results Report", target: "view:results", key: "results-report" },
@@ -6796,6 +6897,7 @@
           { label: "Attendance Report", target: "detail:attendance-report", key: "attendance-report" },
           { label: "Admission Report", target: "detail:admission-reports", key: "admission-report-2" }
         ] },
+        { heading: "Settings" },
         { label: "Settings", icon: "settings", target: "detail:settings", key: "settings", badge: "approvals" },
         { label: "Change Password", icon: "lock", target: "detail:change-password", key: "change-password" }
       ];
@@ -6812,6 +6914,10 @@
         var nav = $("saNav");
         if (!nav) return;
         nav.innerHTML = SA_MENU.map(function (item) {
+          if (item.heading) {
+            return '<div class="sa-menu-heading" role="heading" aria-level="2"><span>' +
+              esc(item.heading) + "</span></div>";
+          }
           var badge = item.badge && saBadgeCount(item.badge) > 0
             ? '<span class="sa-menu-badge">' + saBadgeCount(item.badge) + "</span>" : "";
           if (item.sub) {
@@ -6836,7 +6942,16 @@
         if (bell) { var n = saPendingApprovals(); bell.textContent = n; bell.hidden = n === 0; }
         if (mail) { var m = saBadgeCount("reports"); mail.textContent = m; mail.hidden = m === 0; }
       }
-      function saCloseSidebar() { document.body.classList.remove("sa-open"); }
+      function saCloseSidebar() {
+        document.body.classList.remove("sa-open");
+        var b = $("saBurger");
+        if (b) b.setAttribute("aria-expanded", "false");
+      }
+      function saToggleSidebar() {
+        var open = document.body.classList.toggle("sa-open");
+        var b = $("saBurger");
+        if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+      }
       function saGo(target, key) {
         if (key) saActiveKey = key;
         saCloseSidebar();
@@ -7194,7 +7309,11 @@
         var cfg = saCurrentPage.cfg;
         var rows = saCurrentPage.filtered;
         body.innerHTML = rows.length ? rows.map(function (r) {
-          var cells = r.cells.map(function (c) { return "<td>" + c + "</td>"; }).join("");
+          /* data-l = column label, phone par card-style list mein
+             har field ke saath yehi label nazar aata hai */
+          var cells = r.cells.map(function (c, i) {
+            return '<td data-l="' + esc(cfg.cols[i] || "") + '">' + c + "</td>";
+          }).join("");
           if (cfg.hasAction) {
             var opts = (r.actions || []).map(function (a) {
               return '<option value="' + esc(a.v) + '">' + esc(a.label) + "</option>";
@@ -7210,12 +7329,12 @@
                 '" data-sa-cert-id="' + esc(r.cert.id) + '" aria-label="Certificates and Reports">' +
                 '<option value="">Certificates &amp; Reports ▾</option>' + certOpts + "</select>";
             }
-            cells += '<td><span class="sa-action-cell">' + certSel +
+            cells += '<td data-l="Action"><span class="sa-action-cell">' + certSel +
               '<select class="sa-action" data-sa-row-action="' + r.idx + '" aria-label="Action for this row">' +
               '<option value="">Action ▾</option>' + opts + "</select></span></td>";
           }
           return "<tr>" + cells + "</tr>";
-        }).join("") : '<tr><td colspan="' + (cfg.cols.length + (cfg.hasAction ? 1 : 0)) + '" style="text-align:center;font-weight:800;color:#71807c;padding:22px">Koi record nahi mila — search badal kar dekhein.</td></tr>';
+        }).join("") : '<tr><td class="sa-empty-cell" colspan="' + (cfg.cols.length + (cfg.hasAction ? 1 : 0)) + '" style="text-align:center;font-weight:800;color:#71807c;padding:22px">Koi record nahi mila — search badal kar dekhein.</td></tr>';
         var total = (cfg.rows || []).length;
         $("saShowing").textContent = "Showing " + (rows.length ? 1 : 0) + " to " + rows.length + " of " + total + " entries";
       }
@@ -8904,9 +9023,14 @@
           }
         });
         var burger = $("saBurger");
-        if (burger) burger.addEventListener("click", function () { document.body.classList.toggle("sa-open"); });
+        if (burger) burger.addEventListener("click", saToggleSidebar);
+        var closeBtn = $("saCloseBtn");
+        if (closeBtn) closeBtn.addEventListener("click", saCloseSidebar);
         var backdrop = $("saBackdrop");
         if (backdrop) backdrop.addEventListener("click", saCloseSidebar);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && document.body.classList.contains("sa-open")) saCloseSidebar();
+        });
         var logout = $("saLogoutBtn");
         if (logout) logout.addEventListener("click", function () { $("logoutBtn").click(); });
         var lang = $("saLangPill");
