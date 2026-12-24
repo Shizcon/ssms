@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ND5F4DX73Y"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ND5F4DX73Y');
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -16,7 +8,7 @@
     <title>Shizcon School Management System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet" />
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
@@ -1755,13 +1747,20 @@
       .a4-sheet { background: #ffffff; color: #20302c; font-family: "Nunito", system-ui, sans-serif; width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto 20px; padding: 11mm 10mm; box-shadow: 0 6px 28px rgba(10, 40, 35, .28); display: flex; flex-direction: column; }
       .doc-frame { border: 3px solid #0a4f47; border-radius: 6px; padding: 5px; flex: 1; display: flex; }
       .doc-inner { border: 1.5px solid #7fb5ab; border-radius: 4px; padding: 20px 22px; flex: 1; display: flex; flex-direction: column; width: 100%; }
-      .doc-head { display: flex; align-items: center; gap: 14px; border-bottom: 3px double #0a4f47; padding-bottom: 12px; }
       .doc-mark { width: 56px; height: 56px; flex: none; border-radius: 12px; background: #f5a623; color: #173b35; display: grid; place-items: center; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 22px; }
-      .doc-head h2 { font-family: "Fraunces", Georgia, serif; font-size: 27px; color: #0a4f47; margin: 0; line-height: 1.1; }
-      .doc-head p { margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: #5a6b66; }
-      .doc-head .doc-side { margin-left: auto; text-align: right; font-size: 12px; font-weight: 800; color: #0e6e64; line-height: 1.5; }
-      .doc-band { background: #0e6e64; color: #ffffff; text-align: center; font-weight: 900; letter-spacing: .12em; font-size: 15px; padding: 8px 10px; border-radius: 6px; margin: 14px 0 4px; text-transform: uppercase; }
-      .doc-sub { text-align: center; font-weight: 800; color: #43524f; font-size: 13.5px; margin-bottom: 10px; }
+      /* Letterhead header (certificate style): decorative school name,
+         round crest centered below it, one detail line, thin divider —
+         phir script title, signature row, Date of issue aur Note. */
+      .doc-head { text-align: center; border-bottom: 3px double #0a4f47; padding-bottom: 10px; }
+      .doc-head h2 { font-family: "Cinzel Decorative", "Fraunces", Georgia, serif; font-weight: 900; font-size: 31px; letter-spacing: .04em; color: #0a4f47; margin: 0; line-height: 1.15; }
+      .doc-crest { display: block; width: 82px; height: 82px; margin: 6px auto 4px; }
+      .doc-head .doc-detail { margin: 2px 0 0; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: #43524f; text-transform: uppercase; }
+      .doc-head .doc-contact { margin: 3px 0 0; font-size: 11.5px; font-weight: 700; color: #71807c; }
+      .doc-head .doc-contact i { display: inline-block; min-width: 150px; border-bottom: 1.5px dotted #9db3ad; font-style: normal; }
+      .doc-head .doc-contact i.ph { min-width: 110px; }
+      .doc-meta { display: flex; justify-content: space-between; gap: 14px; font-size: 12px; font-weight: 800; color: #0e6e64; margin-top: 8px; }
+      .doc-title { font-family: "Great Vibes", "Fraunces", Georgia, serif; font-size: 40px; line-height: 1.2; text-align: center; color: #0a4f47; margin: 12px 0 0; }
+      .doc-sub { text-align: center; font-weight: 800; color: #43524f; font-size: 13px; margin: 2px 0 10px; }
       .doc-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; margin: 10px 0 14px; font-size: 14px; }
       .doc-info div { border-bottom: 1px dotted #b9cdc7; padding-bottom: 4px; }
       .doc-info span { color: #71807c; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; display: block; }
@@ -1776,10 +1775,15 @@
       .doc-summary b { font-size: 19px; color: #20302c; }
       .doc-remarks { background: #eef3f1; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 14px; }
       .doc-remarks b { color: #0a4f47; }
-      .doc-sigs { display: flex; gap: 22px; margin-top: auto; padding-top: 30px; }
+      .doc-signrow { display: flex; align-items: flex-end; gap: 26px; margin-top: auto; padding-top: 34px; }
+      .doc-issued { flex: none; font-size: 12.5px; font-weight: 800; color: #43524f; line-height: 1.55; padding-bottom: 1px; }
+      .doc-issued b { color: #20302c; }
+      .doc-sigs { display: flex; gap: 22px; flex: 1; }
       .doc-sigs div { flex: 1; text-align: center; font-size: 12.5px; font-weight: 800; color: #43524f; }
       .doc-sigs i { display: block; border-top: 1.5px solid #43524f; margin-bottom: 5px; }
-      .doc-foot { text-align: center; font-size: 11.5px; color: #71807c; font-weight: 700; margin-top: 14px; }
+      .doc-note { font-size: 10.5px; line-height: 1.55; color: #71807c; margin-top: 16px; }
+      .doc-note b { color: #43524f; }
+      .doc-foot { text-align: center; font-size: 11.5px; color: #71807c; font-weight: 700; margin-top: 8px; }
       /* Admit cards — exactly two per A4 sheet: the sheet is one fixed A4 page,
          the two cards share its height equally, and print puts a page break
          after every sheet, so a print run gives 2 cards per page — never 1, never 3. */
@@ -1817,9 +1821,15 @@
         .admit-card { flex: none; }
         .doc-inner { padding: 14px 13px; }
         .doc-head h2 { font-size: 21px; }
+        .doc-crest { width: 64px; height: 64px; }
+        .doc-title { font-size: 31px; }
+        .doc-head .doc-contact i { min-width: 96px; }
+        .doc-head .doc-contact i.ph { min-width: 76px; }
         .doc-summary { grid-template-columns: repeat(3, 1fr); }
         .doc-info { grid-template-columns: 1fr; }
-        .doc-sigs { flex-wrap: wrap; }
+        .doc-signrow { flex-wrap: wrap; gap: 18px; }
+        .doc-sigs { flex-wrap: wrap; flex-basis: 100%; }
+        .doc-sigs div { flex: 1 1 40%; }
       }
       @media print {
         .a4-sheet { width: 210mm; max-width: none; height: 297mm; min-height: 297mm; margin: 0; padding: 11mm 10mm; box-shadow: none; overflow: hidden; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
@@ -6012,8 +6022,45 @@
         if (pct >= 50) return "Below average. Extra effort and daily revision are needed.";
         return "Needs improvement. Parents are requested to meet the class teacher.";
       }
-      function docHeadHTML(sideLine) {
-        return '<div class="doc-head"><span class="doc-mark">S</span><span><h2>Shizcon School</h2><p>English Medium · Play Group to Matric (Class 10)</p></span><span class="doc-side">' + sideLine + "</span></div>";
+      /* Round school crest (inline SVG, taake print/download file mein
+         bhi saath jaye): ring par school ka naam, beech mein khuli
+         kitaab aur sitara. Har sheet ke liye alag id, kyun ke aik
+         page par kai result cards aik saath hote hain. */
+      var docCrestSeq = 0;
+      function docCrestSVG() {
+        var id = "crestRing" + (++docCrestSeq);
+        return '<svg class="doc-crest" viewBox="0 0 120 120" role="img" aria-label="Shizcon School crest">' +
+          '<defs><path id="' + id + '" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>' +
+          '<circle cx="60" cy="60" r="58" fill="#0a4f47" />' +
+          '<circle cx="60" cy="60" r="54.5" fill="none" stroke="#f5a623" stroke-width="1.6" />' +
+          '<circle cx="60" cy="60" r="37" fill="#fdf8ec" stroke="#f5a623" stroke-width="1.6" />' +
+          '<text font-family="Georgia, serif" font-size="10.5" font-weight="bold" letter-spacing="2.6" fill="#ffffff">' +
+          '<textPath href="#' + id + '">SHIZCON SCHOOL · ENGLISH MEDIUM ·</textPath></text>' +
+          '<path d="M60 44 L63.2 52.4 L72 52.6 L65 58 L67.4 66.4 L60 61.4 L52.6 66.4 L55 58 L48 52.6 L56.8 52.4 Z" fill="#f5a623" stroke="#b97a0e" stroke-width="1" />' +
+          '<path d="M60 74 C52 68.5 43 67.5 36 69.5 L36 86 C43 84 52 85 60 90.5 C68 85 77 84 84 86 L84 69.5 C77 67.5 68 68.5 60 74 Z" fill="#ffffff" stroke="#0a4f47" stroke-width="2.2" stroke-linejoin="round" />' +
+          '<path d="M60 74 L60 90.5" stroke="#0a4f47" stroke-width="2" />' +
+          '<path d="M41 74.5 C47 73.2 52.5 74 57 76.5 M41 80 C47 78.7 52.5 79.5 57 82 M79 74.5 C73 73.2 67.5 74 63 76.5 M79 80 C73 78.7 67.5 79.5 63 82" fill="none" stroke="#7fb5ab" stroke-width="1.6" stroke-linecap="round" />' +
+          "</svg>";
+      }
+      /* Letterhead: decorative school name, crest, detail line
+         (address/phone app data mein nahi — khaali line haath se
+         bharne ke liye, number invent nahi hota), divider, aur
+         neeche Ref (left) / Session (right) wali meta line. */
+      function docHeadHTML(metaLeft, metaRight) {
+        return '<div class="doc-head"><h2>Shizcon School</h2>' + docCrestSVG() +
+          '<p class="doc-detail">English Medium · Play Group to Matric (Class 10) · Main Campus</p>' +
+          '<p class="doc-contact">Address: <i>&nbsp;</i> &nbsp;·&nbsp; Phone: <i class="ph">&nbsp;</i></p>' +
+          '<div class="doc-meta"><span>' + metaLeft + "</span><span>" + metaRight + "</span></div></div>";
+      }
+      /* Neeche wali signature row: left par Date of issue, phir
+         signature lines labels ke saath, aur sab se neeche Note. */
+      function docSignRowHTML(sigs) {
+        return '<div class="doc-signrow"><div class="doc-issued">Date of issue:<br /><b>' +
+          esc(fmtDate(todayISO())) + '</b></div><div class="doc-sigs">' +
+          sigs.map(function (s) { return "<div><i></i>" + esc(s) + "</div>"; }).join("") +
+          "</div></div>" +
+          '<div class="doc-note"><b>Note:</b> This is a computer-generated document issued by Shizcon School. ' +
+          "It is valid with the signatures and school stamp above. Any correction or overwriting will make it invalid.</div>";
       }
       function buildResultCard(cls, x) {
         var c = classByName(cls);
@@ -6022,8 +6069,8 @@
           return "<tr><td class='num'>" + (i + 1) + "</td><td><b>" + s[0] + "</b></td><td class='num'>100</td><td class='num'><b>" + s[1] + "</b></td><td class='num'>" + gradeFor(s[1])[0] + "</td></tr>";
         }).join("");
         return '<div class="a4-sheet"><div class="doc-frame"><div class="doc-inner">' +
-          docHeadHTML("Session 2026–27<br />" + esc(cls) + " · " + esc(c.room)) +
-          '<div class="doc-band">Report Card</div>' +
+          docHeadHTML("Ref: SSMS/RC/" + esc(x.roll), "Session 2026–27 · " + esc(cls) + " · " + esc(c.room)) +
+          '<div class="doc-title">Report Card</div>' +
           '<div class="doc-sub">Mid-Term Examination 2026</div>' +
           '<div class="doc-info">' +
           "<div><span>Student Name</span><b>" + esc(x.r.name) + "</b></div>" +
@@ -6042,7 +6089,7 @@
           "<div><span>Position</span><b>" + x.pos + "</b></div>" +
           "</div>" +
           '<div class="doc-remarks"><b>Teacher\'s Remarks:</b> ' + esc(remarkFor(x.pct)) + "</div>" +
-          '<div class="doc-sigs"><div><i></i>Class Teacher</div><div><i></i>Principal</div><div><i></i>Parent\'s Signature</div></div>' +
+          docSignRowHTML(["Prepared by", "Class Teacher", "Principal", "Parent's Signature"]) +
           '<div class="doc-foot">Shizcon School · Mid-Term Result Card · Session 2026–27</div>' +
           "</div></div></div>";
       }
@@ -6182,7 +6229,7 @@
       function standaloneDocHTML() {
         var css = $("docStyles").textContent;
         return '<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>' + esc(printPayload.title) + " — Shizcon School</title>" +
-          '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />' +
+          '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet" />' +
           "<style>" + css +
           "body{margin:0;background:#e8eeec;}" +
           ".doc-bar{max-width:210mm;margin:0 auto 14px;background:#0a4f47;color:#fff;border-radius:0 0 12px 12px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif;}" +
@@ -7707,25 +7754,23 @@
         return '<span style="display:inline-block;min-width:' + (w || 170) + 'px;border-bottom:1.5px dotted #43524f">&nbsp;</span>';
       }
       function saCertPara(html) {
-        return '<p style="font-size:15.5px;line-height:1.85;color:#20302c;margin:0 0 14px;text-align:justify">' + html + "</p>";
+        return '<p style="font-family:Georgia,\'Times New Roman\',serif;font-size:15.5px;line-height:1.85;color:#20302c;margin:0 0 14px;text-align:justify">' + html + "</p>";
       }
-      function saCertSheet(band, sub, side, info, body, sigs) {
+      /* Har certificate/report aik hi letterhead par: upar school
+         name + crest + detail, script title, formal body, neeche
+         Date of issue + signature row + Note. */
+      function saCertSheet(title, sub, ref, info, body, sigs) {
         return '<div class="a4-sheet"><div class="doc-frame"><div class="doc-inner">' +
-          docHeadHTML(side) +
-          '<div class="doc-band">' + esc(band) + "</div>" +
+          docHeadHTML(ref ? "Ref: " + esc(ref) : "", "Session 2026–27") +
+          '<div class="doc-title">' + esc(title) + "</div>" +
           '<div class="doc-sub">' + esc(sub) + "</div>" +
           '<div class="doc-info">' + info.map(function (f) {
             return "<div><span>" + esc(f[0]) + "</span><b>" + f[1] + "</b></div>";
           }).join("") + "</div>" +
           body +
-          '<div class="doc-sigs">' + sigs.map(function (s) {
-            return "<div><i></i>" + esc(s) + "</div>";
-          }).join("") + "</div>" +
+          docSignRowHTML(sigs) +
           '<div class="doc-foot">Shizcon School · English Medium · Play Group to Matric (Class 10) · Session 2026–27</div>' +
           "</div></div></div>";
-      }
-      function saCertDateSide(ref) {
-        return "Session 2026–27<br />Date: " + esc(fmtDate(todayISO())) + (ref ? "<br />Ref: " + esc(ref) : "");
       }
       function saStudentCertData(kind, id) {
         if (kind === "student") {
@@ -7767,7 +7812,7 @@
           title = "Character Certificate — " + d.name;
           file = "character-certificate-" + slug + ".html";
           sheet = saCertSheet("Character Certificate", "Shizcon School · Session 2026–27",
-            saCertDateSide("SSMS/CC/" + d.gr), info,
+            "SSMS/CC/" + d.gr, info,
             saCertPara("This is to certify that <b>" + esc(d.name) + "</b>" +
               (d.father ? ", whose father's / guardian's name is <b>" + esc(d.father) + "</b>," : ",") +
               " is a student of <b>" + esc(d.cls) + (d.section ? " (" + esc(d.section) + ")" : "") + "</b> at Shizcon School" +
@@ -7780,7 +7825,7 @@
               "We wish <b>" + esc(d.name) + "</b> every success in future studies and life.") +
             saCertPara("Conduct: <b>Good</b> &nbsp;&nbsp;·&nbsp;&nbsp; Attendance: " +
               (d.regOnly ? saBlank(150) : "<b>" + esc(saAttText(d.att)) + " (today)</b>")),
-            ["Class Teacher", "Principal", "School Stamp"]);
+            ["Prepared by", "Checked by", "Class Teacher", "Principal"]);
         } else if (type === "attendance") {
           title = "Attendance Report — " + d.name;
           file = "attendance-report-" + slug + ".html";
@@ -7793,14 +7838,14 @@
             ["Attendance Percentage", saBlank(130)]
           ];
           sheet = saCertSheet("Attendance Report", "Session 2026–27 · " + d.cls,
-            saCertDateSide("SSMS/ATT/" + d.gr), info,
+            "SSMS/ATT/" + d.gr, info,
             saCertPara("This report shows the attendance record of <b>" + esc(d.name) + "</b> of <b>" + esc(d.cls) +
               "</b> at Shizcon School. The monthly summary below is completed from the class register.") +
             '<table class="doc-table"><thead><tr><th>Attendance Detail</th><th>Record</th></tr></thead><tbody>' +
             rows.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + r[1] + "</td></tr>"; }).join("") +
             "</tbody></table>" +
             saCertPara("Remarks: " + saBlank(420)),
-            ["Class Teacher", "Principal"]);
+            ["Prepared by", "Class Teacher", "Principal"]);
         } else if (type === "fee") {
           title = "Fee Report — " + d.name;
           file = "fee-report-" + slug + ".html";
@@ -7810,7 +7855,7 @@
                 d.feeStatus === "Paid" ? "<b>Paid</b>" : "<b>Unpaid (" + esc(d.feeStatus) + ")</b>"],
                [saBlank(150), saBlank(110), saBlank(130)], [saBlank(150), saBlank(110), saBlank(130)]];
           sheet = saCertSheet("Fee Report", "Session 2026–27 · " + d.cls,
-            saCertDateSide("SSMS/FEE/" + d.gr),
+            "SSMS/FEE/" + d.gr,
             info.concat([["Monthly Fee", d.regOnly ? saBlank(110) : esc(rs(d.fee))],
                          ["Guardian Phone", d.phone ? esc(d.phone) : saBlank(130)]]),
             saCertPara("This report shows the fee record of <b>" + esc(d.name) + "</b> of <b>" + esc(d.cls) +
@@ -7825,7 +7870,7 @@
             (d.regOnly ? "" : saCertPara("Balance due for November 2026: <b>" +
               esc(d.feeStatus === "Paid" ? "Rs 0 — fee cleared" : rs(d.fee)) + "</b>. Fee due date: 10 November 2026.")) +
             saCertPara("Received by: " + saBlank(200) + " &nbsp;&nbsp; Receipt No.: " + saBlank(140)),
-            ["Accountant", "Principal"]);
+            ["Prepared by", "Accountant", "Principal"]);
         } else if (type === "result") {
           title = "Result Card — " + d.name;
           file = "result-card-" + slug + ".html";
@@ -7839,7 +7884,7 @@
           if (!sheet) {
             var subs = ["English", "Mathematics", "Urdu", "Science"];
             sheet = saCertSheet("Report Card", "Mid-Term Examination 2026",
-              saCertDateSide("SSMS/RC/" + d.gr), info,
+              "SSMS/RC/" + d.gr, info,
               '<table class="doc-table"><thead><tr><th class="num">S.No</th><th>Subject</th><th class="num">Total Marks</th><th class="num">Marks Obtained</th><th class="num">Grade</th></tr></thead><tbody>' +
               subs.map(function (sname, i) {
                 return "<tr><td class='num'>" + (i + 1) + "</td><td><b>" + sname + "</b></td><td class='num'>100</td><td class='num'>" + saBlank(70) + "</td><td class='num'>" + saBlank(60) + "</td></tr>";
@@ -7847,7 +7892,7 @@
               saCertPara("Total Marks: <b>400</b> &nbsp;&nbsp;·&nbsp;&nbsp; Obtained: " + saBlank(90) +
                 " &nbsp;&nbsp;·&nbsp;&nbsp; Percentage: " + saBlank(80) + " &nbsp;&nbsp;·&nbsp;&nbsp; Position: " + saBlank(80)) +
               saCertPara("Teacher's Remarks: " + saBlank(420)),
-              ["Class Teacher", "Principal", "Parent's Signature"]);
+              ["Prepared by", "Class Teacher", "Principal", "Parent's Signature"]);
           }
         }
         if (!sheet) return;
@@ -7873,7 +7918,7 @@
           title = "Experience Certificate — " + o.name;
           file = "experience-certificate-" + slug + ".html";
           sheet = saCertSheet("Experience Certificate", "Shizcon School · Session 2026–27",
-            saCertDateSide("SSMS/EXP/" + emp.key.toUpperCase()), info,
+            "SSMS/EXP/" + emp.key.toUpperCase(), info,
             saCertPara("This is to certify that <b>" + esc(o.name) + "</b> has been serving at Shizcon School as <b>" +
               esc(o.role) + "</b>" +
               (o.joined ? " since <b>" + esc(fmtDate(o.joined)) + "</b>" : " since " + saBlank(150)) +
@@ -7886,12 +7931,12 @@
             saCertPara("We appreciate the services of <b>" + esc(o.name) +
               "</b> to Shizcon School and wish continued success in future endeavours. " +
               "This certificate is issued on request for whatever purpose it may serve."),
-            [/principal/i.test(o.role) ? "School Owner / Management" : "Principal", "School Stamp"]);
+            ["Prepared by", "Checked by", "HR", /principal/i.test(o.role) ? "School Owner / Management" : "Principal"]);
         } else if (type === "salary") {
           title = "Salary Report — " + o.name;
           file = "salary-report-" + slug + ".html";
           sheet = saCertSheet("Salary Report", SALARY_MONTH + " · Session 2026–27",
-            saCertDateSide("SSMS/SAL/" + emp.key.toUpperCase()), info,
+            "SSMS/SAL/" + emp.key.toUpperCase(), info,
             saCertPara("This report shows the salary record of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
               ") at Shizcon School for <b>" + esc(SALARY_MONTH) + "</b>.") +
             '<table class="doc-table"><thead><tr><th>Salary Detail</th><th>Amount / Status</th></tr></thead><tbody>' +
@@ -7903,7 +7948,7 @@
             "<tr><td><b>Net Payable</b></td><td>" + saBlank(150) + "</td></tr>" +
             "</tbody></table>" +
             saCertPara("Paid on: " + saBlank(160) + " &nbsp;&nbsp; Received by: " + saBlank(200)),
-            ["Accountant", "Principal", "Employee's Signature"]);
+            ["Prepared by", "Accountant", "Principal", "Employee's Signature"]);
         } else if (type === "performance") {
           title = "Teacher Performance Report — " + o.name;
           file = "performance-report-" + slug + ".html";
@@ -7921,7 +7966,7 @@
             : ["Work Quality", "Punctuality & Attendance", "Responsibility & Discipline",
                "Behaviour with Students & Staff", "Cooperation with Management"];
           sheet = saCertSheet("Teacher Performance Report", "Session 2026–27 · " + (o.cls || o.role),
-            saCertDateSide("SSMS/PERF/" + emp.key.toUpperCase()), info,
+            "SSMS/PERF/" + emp.key.toUpperCase(), info,
             saCertPara("This report summarises the performance of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
               ") at Shizcon School" + (o.exp ? ", with <b>" + esc(o.exp) + "</b> of experience" : "") +
               ". Attendance today: <b>" + esc(saAttText(att)) + "</b>." +
@@ -7931,7 +7976,7 @@
               return "<tr><td><b>" + esc(cr) + "</b></td><td>" + saBlank(80) + "</td><td>" + saBlank(170) + "</td></tr>";
             }).join("") + "</tbody></table>" +
             saCertPara("Overall Grade: " + saBlank(120) + " &nbsp;&nbsp;·&nbsp;&nbsp; Overall Remarks: " + saBlank(300)),
-            ["Principal", "School Stamp"]);
+            ["Prepared by", "Checked by", "Principal"]);
         } else if (type === "attendance") {
           title = "Attendance Report — " + o.name;
           file = "staff-attendance-report-" + slug + ".html";
@@ -7944,14 +7989,14 @@
             ["Attendance Percentage", saBlank(130)]
           ];
           sheet = saCertSheet("Attendance Report", "Staff · Session 2026–27",
-            saCertDateSide("SSMS/SATT/" + emp.key.toUpperCase()), info,
+            "SSMS/SATT/" + emp.key.toUpperCase(), info,
             saCertPara("This report shows the attendance record of <b>" + esc(o.name) + "</b> (" + esc(o.role) +
               ") at Shizcon School. The monthly summary below is completed from the staff register.") +
             '<table class="doc-table"><thead><tr><th>Attendance Detail</th><th>Record</th></tr></thead><tbody>' +
             arows.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + r[1] + "</td></tr>"; }).join("") +
             "</tbody></table>" +
             saCertPara("Remarks: " + saBlank(420)),
-            ["Principal", "School Stamp"]);
+            ["Prepared by", "Checked by", "Principal"]);
         }
         if (!sheet) return;
         printCards(title, sheet, file,
