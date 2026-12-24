@@ -1756,8 +1756,6 @@
       .doc-crest { display: block; width: 82px; height: 82px; margin: 6px auto 4px; }
       .doc-head .doc-detail { margin: 2px 0 0; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: #43524f; text-transform: uppercase; }
       .doc-head .doc-contact { margin: 3px 0 0; font-size: 11.5px; font-weight: 700; color: #71807c; }
-      .doc-head .doc-contact i { display: inline-block; min-width: 150px; border-bottom: 1.5px dotted #9db3ad; font-style: normal; }
-      .doc-head .doc-contact i.ph { min-width: 110px; }
       .doc-meta { display: flex; justify-content: space-between; gap: 14px; font-size: 12px; font-weight: 800; color: #0e6e64; margin-top: 8px; }
       .doc-title { font-family: "Great Vibes", "Fraunces", Georgia, serif; font-size: 40px; line-height: 1.2; text-align: center; color: #0a4f47; margin: 12px 0 0; }
       .doc-sub { text-align: center; font-weight: 800; color: #43524f; font-size: 13px; margin: 2px 0 10px; }
@@ -1823,8 +1821,6 @@
         .doc-head h2 { font-size: 21px; }
         .doc-crest { width: 64px; height: 64px; }
         .doc-title { font-size: 31px; }
-        .doc-head .doc-contact i { min-width: 96px; }
-        .doc-head .doc-contact i.ph { min-width: 76px; }
         .doc-summary { grid-template-columns: repeat(3, 1fr); }
         .doc-info { grid-template-columns: 1fr; }
         .doc-signrow { flex-wrap: wrap; gap: 18px; }
@@ -6042,14 +6038,14 @@
           '<path d="M41 74.5 C47 73.2 52.5 74 57 76.5 M41 80 C47 78.7 52.5 79.5 57 82 M79 74.5 C73 73.2 67.5 74 63 76.5 M79 80 C73 78.7 67.5 79.5 63 82" fill="none" stroke="#7fb5ab" stroke-width="1.6" stroke-linecap="round" />' +
           "</svg>";
       }
-      /* Letterhead: decorative school name, crest, detail line
-         (address/phone app data mein nahi — khaali line haath se
-         bharne ke liye, number invent nahi hota), divider, aur
-         neeche Ref (left) / Session (right) wali meta line. */
+      /* Letterhead: decorative school name, crest, detail line,
+         owner ki demo contact line (Fayaz ne kaha: "Abhe to mera
+         laga do ye demo hai"), divider, aur neeche Ref (left) /
+         Session (right) wali meta line. */
       function docHeadHTML(metaLeft, metaRight) {
         return '<div class="doc-head"><h2>Shizcon School</h2>' + docCrestSVG() +
           '<p class="doc-detail">English Medium · Play Group to Matric (Class 10) · Main Campus</p>' +
-          '<p class="doc-contact">Address: <i>&nbsp;</i> &nbsp;·&nbsp; Phone: <i class="ph">&nbsp;</i></p>' +
+          '<p class="doc-contact">Nawabshah, Sindh &nbsp;·&nbsp; Phone/WhatsApp: +92 339 4040283 &nbsp;·&nbsp; Email: shizconenterprises@gmail.com</p>' +
           '<div class="doc-meta"><span>' + metaLeft + "</span><span>" + metaRight + "</span></div></div>";
       }
       /* Neeche wali signature row: left par Date of issue, phir
