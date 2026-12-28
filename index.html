@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ND5F4DX73Y"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ND5F4DX73Y');
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -1840,21 +1832,286 @@
         .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
       }
     </style>
+    <style id="loginSchoolTheme">
+      /* ============================================================
+         LOGIN — SCHOOL STYLE THEME (sirf login screen)
+         Warm bright school look: neela aasman, school building
+         banner, gol crest, notebook-paper card, chalkboard-green
+         accents, rang-birange role buttons. Login ke baad ki har
+         screen pehle jaisi hi hai — ye rules sirf .login-screen
+         ke andar lagte hain.
+         ============================================================ */
+      .login-screen {
+        color-scheme: light;
+        --ink: #21312b; --ink-2: #45564e; --ink-3: #6d7f76;
+        --surface: #ffffff; --surface-2: #f0f6f1; --line: #d7e5da;
+        --teal: #0e7a5f; --amber: #f5a623;
+        --red: #c0392b; --red-soft: #fdecea;
+        --green: #177a4c; --green-soft: #e2f4ec;
+        --login-pad: 26px;
+        position: relative; overflow: hidden; isolation: isolate;
+        padding: 26px 16px 40px;
+        background:
+          radial-gradient(340px 240px at 88% 4%, rgba(255, 210, 63, .55), transparent 65%),
+          radial-gradient(420px 300px at 6% 12%, rgba(255, 255, 255, .7), transparent 65%),
+          linear-gradient(180deg, #9fd8f2 0%, #cdeefb 38%, #e8f7ec 74%, #b9e4c3 100%);
+        perspective: none;
+      }
+      .login-hills { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; }
+      .login-hills svg { display: block; width: 100%; height: clamp(90px, 18vh, 170px); }
+      .login-card {
+        position: relative; z-index: 3;
+        width: 100%; max-width: 560px;
+        padding: 0 var(--login-pad) 30px;
+        border-radius: 26px; overflow: hidden;
+        color: var(--ink);
+        background-color: #fffef9;
+        background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(90, 140, 190, .09) 27px 28px);
+        border: 1px solid rgba(255, 255, 255, .9);
+        box-shadow: 0 30px 60px -22px rgba(20, 80, 60, .45), 0 4px 14px rgba(20, 80, 60, .18);
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+        transform: none; will-change: auto;
+      }
+      /* Neeche pencil-box jaisi rang-birangi patti */
+      .login-card::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px;
+        background: linear-gradient(90deg, #ef6f53 0 16.6%, #f5a623 16.6% 33.3%, #ffd23f 33.3% 50%, #2fae6e 50% 66.6%, #3a86c8 66.6% 83.3%, #7c5cbf 83.3% 100%);
+      }
+      .login-scene {
+        display: block;
+        width: calc(100% + var(--login-pad) * 2);
+        margin: 0 calc(var(--login-pad) * -1);
+        height: auto;
+      }
+      .login-brand { text-align: center; margin-bottom: 18px; }
+      .login-crest {
+        display: block; width: 92px; height: 92px;
+        margin: -46px auto 8px; position: relative; z-index: 2;
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px #ffffff, 0 12px 24px -8px rgba(10, 79, 71, .5);
+      }
+      .login-brand h1 {
+        transform: none; color: #0a4f47;
+        font-size: clamp(27px, 7vw, 33px); line-height: 1.18; margin-bottom: 5px;
+      }
+      .login-brand p {
+        margin: 0; color: #0e7a5f; font-weight: 900;
+        font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase;
+      }
+      .login-brand .login-sub {
+        margin-top: 9px; color: var(--ink-2); font-weight: 700;
+        font-size: 15px; letter-spacing: 0; text-transform: none;
+      }
+      /* Feature banner — green chalkboard, lakdi ke frame ke saath */
+      .login-screen .feature-banner {
+        background: linear-gradient(160deg, #1d6b4f, #14503a);
+        border: 5px solid #b07a3f; border-radius: 14px;
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 10px 20px -12px rgba(20, 80, 58, .7);
+        color: #eefaf2; backdrop-filter: none; -webkit-backdrop-filter: none;
+        padding: 11px 14px; margin-bottom: 16px;
+      }
+      .login-screen .feature-banner p { color: #eefaf2; }
+      .login-screen .feature-banner p b { color: #ffe9a8; }
+      .login-screen .feature-banner .feature-tag { background: #ffd23f; color: #4a3200; }
+      /* Login / Sign Up switch */
+      .login-screen .auth-switch { background: #eaf3ec; border: 1.5px solid var(--line); border-radius: 14px; }
+      .login-screen .auth-tab { color: var(--ink-2); font-size: 14.5px; min-height: 44px; border-radius: 11px; }
+      .login-screen .auth-tab.active {
+        background: linear-gradient(135deg, #12a150, #0e7a5f); color: #ffffff;
+        box-shadow: 0 6px 14px -6px rgba(14, 122, 95, .7);
+      }
+      /* Role buttons — har role ka apna school rang */
+      .login-screen .role-tabs { gap: 9px; }
+      .login-screen .role-tab {
+        background: #f0f6f1; border: 2px solid var(--line); color: var(--ink-2);
+        border-radius: 14px; font-size: 13.5px; min-height: 68px;
+        transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      }
+      .login-screen .role-tab:active { transform: scale(.97); }
+      .login-screen .role-tab:nth-child(1) { background: #e0f2ea; border-color: #bfe3d4; color: #0a5c47; }
+      .login-screen .role-tab:nth-child(2) { background: #e3ecfd; border-color: #c3d6f8; color: #1d4fa3; }
+      .login-screen .role-tab:nth-child(3) { background: #fdeae5; border-color: #f6c9bc; color: #b23c22; }
+      .login-screen .role-tab:nth-child(4) { background: #fdf0d5; border-color: #f2d894; color: #8a5c05; }
+      .login-screen .role-tab:nth-child(5) { background: #efe7fd; border-color: #d9c8f5; color: #5b2ea6; }
+      .login-screen .role-tab:nth-child(6) { background: #e4ebf5; border-color: #bccfe4; color: #1e3a5f; }
+      .login-screen .role-tab.active { color: #ffffff; box-shadow: 0 10px 20px -10px rgba(20, 60, 45, .65); }
+      .login-screen .role-tab.active:nth-child(1) { background: #0e7a5f; border-color: #0e7a5f; }
+      .login-screen .role-tab.active:nth-child(2) { background: #2563eb; border-color: #2563eb; }
+      .login-screen .role-tab.active:nth-child(3) { background: #d94f30; border-color: #d94f30; }
+      .login-screen .role-tab.active:nth-child(4) { background: #f5a623; border-color: #f5a623; color: #3a2703; }
+      .login-screen .role-tab.active:nth-child(5) { background: #7c3aed; border-color: #7c3aed; }
+      .login-screen .role-tab.active:nth-child(6) { background: #1e3a5f; border-color: #1e3a5f; }
+      /* Demo box — peeli sticky note */
+      .login-screen .login-demo {
+        background: #fff3c4; border: 1.5px dashed #e0a100; color: #4a3a08;
+        border-radius: 12px; padding: 12px 15px; font-size: 14px;
+        transform: rotate(-.4deg);
+        box-shadow: 0 8px 16px -10px rgba(160, 110, 0, .55);
+      }
+      .login-screen .role-note { background: #e0f2ea; border: 1px solid #bfe3d4; color: var(--ink-2); }
+      .login-screen .role-note b { color: var(--ink); }
+      /* Form — bare, saaf khane */
+      .login-screen .login-form label { color: var(--ink-2); font-size: 13.5px; }
+      .login-screen .login-form input,
+      .login-screen .login-form select {
+        background: #ffffff; border: 2px solid #cfded4; color: var(--ink);
+        border-radius: 12px; padding: 12px 14px; min-height: 50px; font-size: 16px;
+      }
+      .login-screen .login-form input::placeholder { color: #9db3a8; }
+      .login-screen .login-form input:focus,
+      .login-screen .login-form select:focus {
+        border-color: #12a150; box-shadow: 0 0 0 4px rgba(18, 161, 80, .18); outline: none;
+      }
+      .login-screen .login-error { background: var(--red-soft); color: var(--red); font-size: 14px; padding: 11px 14px; border-radius: 12px; }
+      .login-screen .signup-success { background: var(--green-soft); color: var(--green); font-size: 14px; padding: 11px 14px; border-radius: 12px; }
+      .login-screen .login-form .btn[type="submit"] {
+        transform: none; min-height: 54px; font-size: 16.5px; border-radius: 14px;
+        background: linear-gradient(135deg, #12a150, #0e7a5f); color: #ffffff;
+        box-shadow: 0 14px 24px -12px rgba(14, 122, 95, .8);
+      }
+      .login-screen #tryDemoBtn {
+        background: #ffb703; border: 2px dashed #b97a08; color: #3a2703;
+        min-height: 52px; font-size: 15.5px; border-radius: 14px;
+        box-shadow: 0 12px 22px -12px rgba(185, 122, 8, .8);
+      }
+      .login-screen .login-note { color: var(--ink-3); font-size: 12.5px; }
+      @media (max-width: 480px) {
+        .login-screen { --login-pad: 18px; padding: 16px 12px 30px; }
+        .login-card { padding-bottom: 28px; border-radius: 22px; }
+        .login-crest { width: 82px; height: 82px; margin-top: -41px; }
+        .login-screen .role-tabs { grid-template-columns: repeat(2, 1fr); }
+        .login-screen .role-tab { flex-direction: row; justify-content: center; min-height: 54px; font-size: 14.5px; }
+        .login-screen .auth-tab { font-size: 13.5px; padding: 9px 4px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .login-screen .role-tab { transition: none; }
+      }
+    </style>
   </head>
   <body>
-    <!-- QUAID DAY GREETING 25 Dec 2026 (temporary, remove after 25 Dec: delete this block) -->
-    <div id="quaid-strip-25dec" role="banner" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:linear-gradient(90deg,#01411c,#046a38 55%,#01411c);color:#fff;text-align:center;padding:8px 42px 8px 12px;font-family:Nunito,system-ui,sans-serif;font-size:14px;font-weight:800;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)">🇵🇰 25 December — Quaid-e-Azam Day &nbsp;·&nbsp; Faith, Unity, Discipline &nbsp;·&nbsp; Shizcon School ki taraf se khiraj-e-tehseen<button type="button" aria-label="Band karein" onclick="document.getElementById('quaid-strip-25dec').remove()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:0;color:#fff;width:28px;height:28px;min-height:28px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer">×</button></div>
-    <script>(function(){var d=new Date();if(!(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===25)){var e=document.getElementById('quaid-strip-25dec');if(e)e.remove();}})();</script>
-    <!-- /QUAID DAY GREETING 25 Dec 2026 -->
     <!-- ============ LOGIN (first screen) ============ -->
-    <div class="login-screen" id="loginScreen" data-tilt-stage>
-      <div class="glass-shape cube-scene" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="glass-shape g-sphere" aria-hidden="true"></div>
-      <div class="glass-shape g-ring" aria-hidden="true"></div>
-      <div class="login-card tilt-card">
+    <div class="login-screen" id="loginScreen">
+      <div class="login-hills" aria-hidden="true">
+        <svg viewBox="0 0 1440 170" preserveAspectRatio="none" focusable="false">
+          <path d="M0 96 C 240 40, 420 130, 720 92 C 1020 54, 1200 128, 1440 84 L1440 170 L0 170 Z" fill="#8fd0a0" opacity=".55" />
+          <path d="M0 132 C 260 88, 520 156, 820 124 C 1080 96, 1260 150, 1440 122 L1440 170 L0 170 Z" fill="#5cb878" opacity=".65" />
+        </svg>
+      </div>
+      <div class="login-card">
+        <!-- School scene: building, jhanda, darakht, kitaabein, pencil, basta -->
+        <svg class="login-scene" viewBox="0 0 560 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lsSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8fd3f4" /><stop offset=".62" stop-color="#cdeefb" /><stop offset="1" stop-color="#eaf8ec" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="560" height="205" fill="url(#lsSky)" />
+          <g stroke="#f5a623" stroke-width="4" stroke-linecap="round">
+            <path d="M492 4v10M524 14l-7 8M460 14l7 8M532 44h-11M452 44h11" />
+          </g>
+          <circle cx="492" cy="44" r="25" fill="#ffd23f" stroke="#f5a623" stroke-width="3" />
+          <g fill="#ffffff" opacity=".95">
+            <ellipse cx="86" cy="42" rx="42" ry="17" /><ellipse cx="118" cy="32" rx="30" ry="15" />
+            <ellipse cx="392" cy="30" rx="34" ry="13" /><ellipse cx="418" cy="22" rx="22" ry="11" />
+            <ellipse cx="196" cy="24" rx="26" ry="10" />
+          </g>
+          <g fill="none" stroke="#3a6ea8" stroke-width="2.6" stroke-linecap="round">
+            <path d="M150 58q7-7 14 0q7-7 14 0" /><path d="M338 52q6-6 12 0q6-6 12 0" />
+          </g>
+          <path d="M0 168 C 120 146, 220 172, 340 160 C 440 150, 510 166, 560 158 L560 205 L0 205 Z" fill="#7cc98f" />
+          <path d="M0 184 C 140 168, 300 190, 440 180 C 500 176, 535 184, 560 180 L560 205 L0 205 Z" fill="#4da866" />
+          <!-- Side wings -->
+          <g>
+            <rect x="118" y="104" width="92" height="66" fill="#ffe3ae" />
+            <polygon points="108,106 220,106 202,84 126,84" fill="#ef6f53" />
+            <rect x="350" y="104" width="92" height="66" fill="#ffe3ae" />
+            <polygon points="340,106 452,106 434,84 358,84" fill="#ef6f53" />
+            <g fill="#bfe6f7" stroke="#0e7a5f" stroke-width="2.4">
+              <rect x="132" y="118" width="22" height="28" rx="4" /><rect x="168" y="118" width="22" height="28" rx="4" />
+              <rect x="370" y="118" width="22" height="28" rx="4" /><rect x="406" y="118" width="22" height="28" rx="4" />
+            </g>
+            <g stroke="#0e7a5f" stroke-width="1.6"><path d="M143 118v28M132 132h22M179 118v28M168 132h22M381 118v28M370 132h22M417 118v28M406 132h22" /></g>
+          </g>
+          <!-- Main building -->
+          <rect x="208" y="82" width="144" height="88" fill="#fff3d6" />
+          <polygon points="196,84 364,84 332,54 228,54" fill="#e4572e" />
+          <polygon points="228,54 332,54 352,84 208,84" fill="#ef6f53" />
+          <rect x="238" y="88" width="84" height="17" rx="4" fill="#0e7a5f" />
+          <text x="280" y="101" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="900" letter-spacing="3" fill="#ffffff">SCHOOL</text>
+          <circle cx="280" cy="122" r="13" fill="#ffffff" stroke="#0a4f47" stroke-width="3" />
+          <path d="M280 122v-8M280 122l6 4" stroke="#0a4f47" stroke-width="2.6" stroke-linecap="round" />
+          <g fill="#bfe6f7" stroke="#0e7a5f" stroke-width="2.4">
+            <rect x="222" y="112" width="24" height="32" rx="4" /><rect x="314" y="112" width="24" height="32" rx="4" />
+          </g>
+          <g stroke="#0e7a5f" stroke-width="1.6"><path d="M234 112v32M222 128h24M326 112v32M314 128h24" /></g>
+          <path d="M262 170v-24a18 18 0 0 1 36 0v24Z" fill="#0e7a5f" />
+          <circle cx="292" cy="158" r="2.6" fill="#ffd23f" />
+          <rect x="254" y="170" width="52" height="6" rx="3" fill="#d9c9a3" />
+          <polygon points="262,176 298,176 316,205 244,205" fill="#f2d492" />
+          <!-- Jhanda -->
+          <rect x="278.4" y="14" width="3.2" height="42" fill="#8a6d3b" />
+          <path d="M281.6 15h34l-7 8 7 8h-34Z" fill="#0e7a5f" />
+          <rect x="281.6" y="15" width="8" height="16" fill="#ffffff" />
+          <circle cx="300" cy="23" r="4.4" fill="#ffffff" /><circle cx="301.8" cy="22.2" r="3.8" fill="#0e7a5f" />
+          <!-- Darakht -->
+          <g>
+            <rect x="64" y="138" width="9" height="34" rx="4" fill="#8a5a33" />
+            <circle cx="68" cy="116" r="30" fill="#2fae6e" /><circle cx="46" cy="130" r="20" fill="#4da866" /><circle cx="90" cy="130" r="20" fill="#3a9e5f" />
+            <circle cx="56" cy="110" r="4" fill="#ef6f53" /><circle cx="80" cy="122" r="4" fill="#ffd23f" /><circle cx="66" cy="132" r="4" fill="#ef6f53" />
+            <rect x="487" y="138" width="9" height="34" rx="4" fill="#8a5a33" />
+            <circle cx="491" cy="116" r="30" fill="#2fae6e" /><circle cx="469" cy="130" r="20" fill="#3a9e5f" /><circle cx="513" cy="130" r="20" fill="#4da866" />
+            <circle cx="480" cy="108" r="4" fill="#ffd23f" /><circle cx="502" cy="124" r="4" fill="#ef6f53" />
+          </g>
+          <!-- Kitaabon ka dhair (left) -->
+          <g transform="rotate(-4 96 188)">
+            <rect x="62" y="180" width="68" height="13" rx="3" fill="#2563eb" /><rect x="66" y="183" width="56" height="7" rx="2" fill="#ffffff" opacity=".85" />
+            <rect x="68" y="167" width="58" height="13" rx="3" fill="#ef6f53" /><rect x="72" y="170" width="46" height="7" rx="2" fill="#ffffff" opacity=".85" />
+            <rect x="74" y="154" width="48" height="13" rx="3" fill="#f5a623" /><rect x="78" y="157" width="36" height="7" rx="2" fill="#ffffff" opacity=".85" />
+          </g>
+          <!-- ABC blocks -->
+          <g font-family="Nunito, sans-serif" font-size="15" font-weight="900" text-anchor="middle">
+            <rect x="140" y="176" width="26" height="26" rx="5" fill="#ffd23f" stroke="#d99a06" stroke-width="2" />
+            <text x="153" y="195" fill="#8a5c05">A</text>
+            <rect x="168" y="180" width="24" height="24" rx="5" fill="#7cc3f0" stroke="#3a86c8" stroke-width="2" transform="rotate(8 180 192)" />
+            <text x="180" y="197" fill="#1d4fa3">B</text>
+          </g>
+          <!-- Basta / backpack (right) -->
+          <g>
+            <path d="M452 150a16 16 0 0 1 32 0" fill="none" stroke="#b23c22" stroke-width="5" />
+            <rect x="444" y="148" width="48" height="52" rx="14" fill="#ef6f53" />
+            <path d="M444 168a14 14 0 0 1 14-14h20a14 14 0 0 1 14 14v6H444Z" fill="#d94f30" />
+            <rect x="456" y="176" width="24" height="17" rx="6" fill="#ffd23f" stroke="#d99a06" stroke-width="2" />
+            <circle cx="468" cy="167" r="3.4" fill="#ffffff" />
+          </g>
+          <!-- Pencil -->
+          <g transform="rotate(24 512 190)">
+            <rect x="503" y="150" width="17" height="44" fill="#ffb703" />
+            <rect x="503" y="150" width="5.5" height="44" fill="#f59e0b" />
+            <polygon points="503,194 520,194 511.5,210" fill="#f2d492" />
+            <polygon points="507.8,202.5 515.2,202.5 511.5,210" fill="#37474f" />
+            <rect x="503" y="141" width="17" height="10" rx="3" fill="#f7a8b8" />
+            <rect x="503" y="149" width="17" height="4" fill="#b0bec5" />
+          </g>
+          <!-- Phool -->
+          <g>
+            <circle cx="216" cy="192" r="4" fill="#ef6f53" /><circle cx="216" cy="192" r="1.8" fill="#ffd23f" />
+            <circle cx="352" cy="196" r="4" fill="#f7a8b8" /><circle cx="352" cy="196" r="1.8" fill="#ffffff" />
+            <circle cx="410" cy="188" r="4" fill="#ffd23f" /><circle cx="410" cy="188" r="1.8" fill="#ef6f53" />
+          </g>
+        </svg>
         <div class="login-brand">
-          <div class="brand-mark" aria-hidden="true">S</div>
-          <h1>Shizcon School</h1>
+          <svg class="login-crest" viewBox="0 0 120 120" role="img" aria-label="Shizcon School crest">
+            <defs><path id="loginCrestRing" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <circle cx="60" cy="60" r="58" fill="#0a4f47" />
+            <circle cx="60" cy="60" r="54.5" fill="none" stroke="#f5a623" stroke-width="1.6" />
+            <circle cx="60" cy="60" r="37" fill="#fdf8ec" stroke="#f5a623" stroke-width="1.6" />
+            <text font-family="Georgia, serif" font-size="10.5" font-weight="bold" letter-spacing="2.6" fill="#ffffff"><textPath href="#loginCrestRing">SHIZCON SCHOOL · ENGLISH MEDIUM ·</textPath></text>
+            <path d="M60 44 L63.2 52.4 L72 52.6 L65 58 L67.4 66.4 L60 61.4 L52.6 66.4 L55 58 L48 52.6 L56.8 52.4 Z" fill="#f5a623" stroke="#b97a0e" stroke-width="1" />
+            <path d="M60 74 C52 68.5 43 67.5 36 69.5 L36 86 C43 84 52 85 60 90.5 C68 85 77 84 84 86 L84 69.5 C77 67.5 68 68.5 60 74 Z" fill="#ffffff" stroke="#0a4f47" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M60 74 L60 90.5" stroke="#0a4f47" stroke-width="2" />
+            <path d="M41 74.5 C47 73.2 52.5 74 57 76.5 M41 80 C47 78.7 52.5 79.5 57 82 M79 74.5 C73 73.2 67.5 74 63 76.5 M79 80 C73 78.7 67.5 79.5 63 82" fill="none" stroke="#7fb5ab" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <h1>Welcome to Shizcon School</h1>
           <p>English Medium · Play Group to Matric (Class 10)</p>
           <p class="login-sub">Sign in to open your school dashboard. Choose who you are:</p>
         </div>
