@@ -1997,6 +1997,14 @@
     </style>
   </head>
   <body>
+<!-- Happy New Year 2027 banner - auto expires 2 Jan 2027 PKT. Replace SSMS. -->
+<div id="ny2027-banner" style="display:none;position:relative;z-index:9999;background:linear-gradient(90deg,#0b1e3a,#123a6d,#0b1e3a);color:#ffd75e;text-align:center;padding:10px 38px 10px 12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:1.35;box-sizing:border-box;width:100%">
+<span>&#127878; SSMS ki taraf se Happy New Year 2027! &#127878;</span>
+<button aria-label="Close" onclick="document.getElementById('ny2027-banner').style.display='none'" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1">&times;</button>
+</div>
+<script>
+(function(){var now=new Date();var pkt=new Date(now.getTime()+(now.getTimezoneOffset()+300)*60000);var end=new Date(2027,0,2,0,0,0);if(pkt<end){var b=document.getElementById('ny2027-banner');if(b)b.style.display='block';}})();
+</script>
     <!-- ============ LOGIN (first screen) ============ -->
     <div class="login-screen" id="loginScreen">
       <div class="login-hills" aria-hidden="true">
